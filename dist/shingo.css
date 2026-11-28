@@ -1,12 +1,12 @@
 /* Shingō kit · generated from web/shingo.css */
-@import url("https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=IBM+Plex+Mono:wght@400;500&family=BIZ+UDGothic:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=BIZ+UDGothic:wght@700&display=swap");
 
 /* ==========================================================================
    SHINGŌ 信号 — industrial print system (web reference implementation)
 
    Direction: sci-fi industrial. Content is PRINTED on a striped ground,
-   set in wide, short, hard type (Shingo Grid in three weights and a stencil
-   cut, Anybody, IBM Plex Mono),
+   set in wide, short, hard type (Shingo Grid: three weights, a text cut and a
+   stencil; IBM Plex Mono for telemetry),
    like a technical garment print: hard edges, 45° chamfers, hazard bars,
    chevrons, barcodes, corner brackets, mono telemetry, one coral signal.
 
@@ -35,6 +35,11 @@
 @font-face { font-family: "Shingo Grid"; src: url("fonts/ShingoGrid-Medium.woff2") format("woff2"); font-weight: 100 649; font-display: swap; }
 @font-face { font-family: "Shingo Grid"; src: url("fonts/ShingoGrid-Bold.woff2") format("woff2"); font-weight: 650 849; font-display: swap; }
 @font-face { font-family: "Shingo Grid"; src: url("fonts/ShingoGrid-Heavy.woff2") format("woff2"); font-weight: 850 900; font-display: swap; }
+/* the text cut, for sentences: lighter, on a narrower body, spaced more openly. Regular answers 100–599,
+   its bold 600–900; the italic sets the French asides. */
+@font-face { font-family: "Shingo Grid Text"; src: url("fonts/ShingoGrid-Text.woff2") format("woff2"); font-weight: 100 599; font-style: normal; font-display: swap; }
+@font-face { font-family: "Shingo Grid Text"; src: url("fonts/ShingoGrid-TextBold.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Shingo Grid Text"; src: url("fonts/ShingoGrid-TextItalic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
 /* the stencil cut of the Heavy: capitals and figures bridged on the system's diagonal (lowercase sets in capitals) */
 @font-face { font-family: "Shingo Grid Stencil"; src: url("fonts/ShingoGrid-Stencil.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
@@ -70,18 +75,18 @@
 
 :root {
   /* ---- type: wide, short, hard ---- */
-  /* One face of our own, in three weights (web/fonts, tools/font.py). Shingo Grid is a cut-plate grotesque:
+  /* One family of our own (web/fonts, tools/font.py). Shingo Grid is a cut-plate grotesque:
      cap height .7 em, every corner a round letter would curve through cut at 45° top-left and bottom-right
      (the plates' own cut), the other two square. Capitals, lowercase, figures (tnum for columns), arrows.
      Heavy 900: display, screen titles and big figures. Bold 700/800: subheads and inline wordmarks.
-     Medium 600: labels, buttons, chips and tabs. */
-  --f-display: "Shingo Grid", "Anybody", "Arial Black", sans-serif;   /* 900: display, titles 32, figures */
-  --f-title: "Shingo Grid", "Anybody", "Arial", sans-serif;           /* 700–800: subheads, inline wordmarks */
-  --f-cap: "Shingo Grid", "Anybody", "Arial", sans-serif;             /* 600 caps: labels, buttons */
-  --f-sans: "Anybody", "Helvetica Neue", Arial, sans-serif;                  /* 100% / 500: body */
+     Medium 600: labels, buttons, chips and tabs. Text: sentences and inputs; its italic, French asides. */
+  --f-display: "Shingo Grid", "Arial Black", sans-serif;              /* 900: display, titles 32, figures */
+  --f-title: "Shingo Grid", "Arial", sans-serif;                      /* 700–800: subheads, inline wordmarks */
+  --f-cap: "Shingo Grid", "Arial", sans-serif;                        /* 600 caps: labels, buttons */
+  --f-sans: "Shingo Grid Text", "Helvetica Neue", Arial, sans-serif;  /* 500: body copy, inputs (700 for emphasis) */
   --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;      /* 500: telemetry */
-  --f-stencil: "Shingo Grid Stencil", "Shingo Grid", "Anybody", sans-serif;  /* the Heavy, bridged: serials, stamps */
-  --f-fr: "Anybody", "Helvetica Neue", sans-serif;                           /* italic 500: French asides */
+  --f-stencil: "Shingo Grid Stencil", "Shingo Grid", sans-serif;      /* the Heavy, bridged: serials, stamps */
+  --f-fr: "Shingo Grid Text", "Helvetica Neue", sans-serif;           /* italic: French asides */
   --f-jp: "BIZ UDGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; /* 700: signage kanji */
 
   /* ---- geometry ---- */
@@ -261,7 +266,7 @@
      footer   .u-foot  the imprint: print rule, wide-caps line, mono ref, barcode
    POSTER screens (launch, onboarding, lock screen, empty state) compose freely.
    Type: display 40+ and titles 32 in Shingo Grid Heavy; subheads in Shingo Grid Bold and labels
-         in Shingo Grid Medium (caps, 10–15); body Anybody 15; telemetry IBM Plex Mono 11;
+         in Shingo Grid Medium (caps, 10–15); body Shingo Grid Text 15; telemetry IBM Plex Mono 11;
          numerals as Shingo Grid figure readouts or the stencil cut; kanji in BIZ UDGothic.
    Coral: one signal block or one primary action per screen, plus small states.
    Languages: Japanese in the masthead tag (or a seal); French in the span rule. */
@@ -466,6 +471,11 @@
    tonal so content stays legible. Dividers vary by screen kind:
    hazard = system and safety, ticks = data, slash run = money and content. */
 .motif { display: block; width: 100%; height: auto; color: var(--ground-hi); overflow: visible; }
+/* type inside the sprite's symbols (motifs, posters, diagrams): display, subhead, telemetry, kanji */
+.xp-d { font-family: var(--f-display); font-weight: 900; letter-spacing: -.004em; }
+.xp-t { font-family: var(--f-title); font-weight: 700; }
+.xp-m { font-family: var(--f-mono); font-weight: 500; letter-spacing: .04em; }
+.xp-j { font-family: var(--f-jp); font-weight: 700; }
 .sg-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
 .div-ticks { height: 14px; border-top: var(--hair) solid var(--ground-hi);
   background: linear-gradient(90deg, var(--ground-hi) 0 1.5px, transparent 1.5px) 0 0 / 10% 12px repeat-x,

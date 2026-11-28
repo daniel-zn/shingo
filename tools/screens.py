@@ -331,9 +331,9 @@ S['N'] = fig('N', 'Lock screen', 'The manifesto, after reference 2: the only pla
         <div style="display:flex;gap:14px;align-items:center"><div class="slab-cut" style="flex:1;height:56px"></div><svg width="58" height="58" style="color:var(--ground-hi)"><use href="#g-reg"/></svg></div>
         <div class="yearspan sg-num" style="font-size:21px">20<i></i>26</div>
         <div style="display:grid;gap:3px">
-          <div class="sg-wordmark" style="font-size:20px">Signal engineering</div>
-          <div class="sg-jp sg-justify" style="font-size:22px">信号工学</div>
-          <div class="sg-wordmark" style="font-size:20px">Ingénierie du signal</div>
+          <div class="sg-wordmark" style="font-size:20px">Future engineering</div>
+          <div class="sg-jp sg-justify" style="font-size:22px">未来工学</div>
+          <div class="sg-wordmark" style="font-size:20px">Ingénierie du futur</div>
         </div>
         <svg viewBox="0 0 300 230" style="width:84%;height:auto;align-self:center;margin-top:2px"><use href="#g-chevrons"/></svg>
         <div class="hazard"></div>
@@ -342,7 +342,7 @@ S['N'] = fig('N', 'Lock screen', 'The manifesto, after reference 2: the only pla
       </div>
       <span class="cut" style="bottom:40px;left:44px;width:50px;height:50px;--c:10px;background:color-mix(in srgb, var(--ground-hi) 14%, transparent);display:grid;place-items:center"><svg width="20" height="20" style="color:var(--ground-hi)"><use href="#g-plus"/></svg></span>
       <span class="cut" style="bottom:40px;right:44px;width:50px;height:50px;--c:10px;background:color-mix(in srgb, var(--ground-hi) 14%, transparent);display:grid;place-items:center"><svg width="22" height="22" style="color:var(--ground-hi)"><use href="#g-reticle"/></svg></span>
-      {pk.rail("Signal engineering · rev 2611 · eyes only", style="position:absolute;right:7px;top:236px;bottom:300px")}
+      {pk.rail("Future engineering · rev 2611 · eyes only", style="position:absolute;right:7px;top:236px;bottom:300px")}
       <i class="home"></i>
     </div></div>''', tier='poster')
 

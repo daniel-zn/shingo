@@ -36,7 +36,7 @@ ROLES = {"ground": "striped background", "ground-2": "stripe highlight", "ground
 
 def resolve(svg, mode):
     """Replace var(--x) with the literal colour for one mode (for standalone files)."""
-    fonts = {"f-display": "'Shingo Grid', Anybody, sans-serif", "f-title": "'Shingo Grid', Anybody, sans-serif", "f-cap": "'Shingo Grid', Anybody, sans-serif", "f-sans": "Anybody, sans-serif",
+    fonts = {"f-display": "'Shingo Grid', sans-serif", "f-title": "'Shingo Grid', sans-serif", "f-cap": "'Shingo Grid', sans-serif", "f-sans": "'Shingo Grid Text', sans-serif",
              "f-mono": "'IBM Plex Mono', monospace", "f-jp": "'BIZ UDGothic', 'Hiragino Sans', sans-serif", "f-stencil": "'Shingo Grid Stencil', 'Shingo Grid', sans-serif"}
     return re.sub(r"var\(--([a-z0-9-]+)\)", lambda m: PALETTE[mode].get(m.group(1)) or fonts[m.group(1)], svg)
 
@@ -589,7 +589,7 @@ def keyart(mode):
       <div class="ka-stack">{stack}</div>
       <div class="yearspan sg-num ka-year">20<i></i>26</div>
       <div class="ka-body">
-        <div class="ka-plate"><b>Signal engineering</b><div class="sg-jp sg-justify">信号工学</div><b>Ingénierie du signal</b></div>
+        <div class="ka-plate"><b>Future engineering</b><div class="sg-jp sg-justify">未来工学</div><b>Ingénierie du futur</b></div>
         <div class="ka-chev"><svg viewBox="0 0 300 230"><use href="#g-chevrons"/></svg></div>
         <div class="ka-data">{data}</div>
         <div class="ka-side"><div><div class="sg-num">09</div><div class="sg-mono" style="margin-top:1.6cqw">UNIT · SECTOR 04</div></div>
@@ -654,9 +654,9 @@ def _xp_slash():
 
 def _xp_signal():
     body = ('<use href="#g-chevrons" x="40" y="62" width="320" height="246" style="color:var(--ground-hi)"/>'
-            '<text x="24" y="352" class="xp-t" font-size="19" fill="var(--ground-hi)">SIGNAL ENGINEERING</text>'
-            '<text x="24" y="382" class="xp-j" font-size="19" fill="var(--ground-hi)" textLength="230" lengthAdjust="spacing">信号工学</text>'
-            '<text x="24" y="410" class="xp-t" font-size="19" fill="var(--ground-hi)">INGÉNIERIE DU SIGNAL</text>'
+            '<text x="24" y="352" class="xp-t" font-size="19" fill="var(--ground-hi)">FUTURE ENGINEERING</text>'
+            '<text x="24" y="382" class="xp-j" font-size="19" fill="var(--ground-hi)" textLength="230" lengthAdjust="spacing">未来工学</text>'
+            '<text x="24" y="410" class="xp-t" font-size="19" fill="var(--ground-hi)">INGÉNIERIE DU FUTUR</text>'
             '<polygon points="400,318 400,462 256,462" fill="var(--coral)"/>'
             '<text x="24" y="450" class="xp-m" font-size="9" fill="var(--ground-dim)">REF: OPSEC/AHI · SP C53</text>')
     return _xp_frame("04", "SIGNAL", "信号", "ENGLISH · 日本語 · FRANÇAIS", body)
@@ -843,8 +843,7 @@ def console():
 '''
 
 
-FONTS_URL = ("https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900"
-             "&family=IBM+Plex+Mono:wght@400;500&family=BIZ+UDGothic:wght@700&display=swap")
+FONTS_URL = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=BIZ+UDGothic:wght@700&display=swap"
 
 
 def embed_fonts(css):
@@ -938,15 +937,24 @@ def typeface_card():
               ("Accented lowercase", [c for c in grid if c >= 0xC0 and chr(c).isalpha() and not chr(c).isupper()]),
               ("Punctuation and symbols", [c for c in grid if not chr(c).isalnum() or chr(c) in "²³"])]
     cell = lambda c: f'<div><b>{html.escape(chr(c))}</b><span>U+{c:04X}</span></div>'
-    use = {"Heavy": "display 40+, titles 32, figures", "Bold": "subheads, inline wordmarks", "Medium": "labels, buttons, chips, tabs"}
-    line = {"Heavy": "Relay fleet 09", "Bold": "Night transit · Axiom signal systems", "Medium": "Future engineering · time in zone · kill switch → 0123456789"}
-    out = [f'  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Shingo Grid · three weights and a stencil, every character</span>'
+    W = F.WEIGHTS
+    spec = lambda k: f'stem {W[k]["SV"]} · bar {W[k]["SH"]}'
+    rows = [  # name, strokes, use, style, sample
+        ("Heavy 900", spec("Heavy"), "display 40+, titles 32, figures", "font-weight:900", "Relay fleet 09"),
+        ("Bold 700", spec("Bold"), "subheads, inline wordmarks", "font-weight:700", "Night transit · Axiom signal systems"),
+        ("Medium 500", spec("Medium"), "labels, buttons, chips, tabs", "font-weight:500", "Future engineering · time in zone · kill switch → 0123456789"),
+        ("Text 400", spec("Text"), "body copy, inputs", "font-family:var(--f-sans);font-weight:500;text-transform:none",
+         "Most of what keeps you safe online is invisible. Packets leave your phone and arrive unread."),
+        ("Text Italic", f"the Text, leaning 1 in {round(1 / F.SLANT)}", "French asides", "font-family:var(--f-fr);font-style:italic;font-weight:500;text-transform:none",
+         "« Le réseau le plus sûr est celui qu’on n’entend pas. »"),
+        ("Text Bold 700", spec("TextBold"), "emphasis in a sentence", "font-family:var(--f-sans);font-weight:700;text-transform:none", "The kill switch pauses traffic if the tunnel drops."),
+        ("Stencil 900", f"the Heavy, bridged · slit {F.BRIDGE}", "serials, stamps", "font-family:var(--f-stencil);font-weight:900", "Unit 09 · AX-04 · 0941·2611"),
+    ]
+    out = [f'  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Shingo Grid · every cut, every character</span>'
            f'<span class="sg-mono">{len(grid)} characters in each weight, read from the font file · a cut-plate grotesque: cuts top-left and bottom-right only · tools/font.py</span></div>',
            '  <div class="tf-card"><div class="tf-hero sg-display">Radar Axiom</div>',
-           '<div class="tf-group"><h4>Weights<span>one set of drawings; strokes per 1000 units</span></h4><div class="tf-weights">'
-           + "".join(f'<div><span class="sg-mono">{w} {v["cls"]}<br>stem {v["SV"]} · bar {v["SH"]}<br>{use[w]}</span><b style="font-weight:{v["cls"]}">{line[w]}</b></div>'
-                     for w, v in F.WEIGHTS.items())
-           + f'<div><span class="sg-mono">Stencil 900<br>the Heavy, bridged · slit {F.BRIDGE}<br>serials, stamps</span><b style="font-family:var(--f-stencil);font-weight:900">Unit 09 · AX-04 · 0941·2611</b></div>'
+           '<div class="tf-group"><h4>Cuts<span>one set of drawings; strokes per 1000 units</span></h4><div class="tf-weights">'
+           + "".join(f'<div><span class="sg-mono">{n}<br>{st}<br>{us}</span><b style="{css}">{sample}</b></div>' for n, st, us, css, sample in rows)
            + '</div></div>']
     for name, cs in groups:
         out.append(f'<div class="tf-group"><h4>{name}<span>{len(cs)}</span></h4><div class="tf-grid">{"".join(cell(c) for c in cs)}</div></div>')

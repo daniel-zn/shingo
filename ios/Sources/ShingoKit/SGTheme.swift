@@ -92,21 +92,22 @@ public enum SGFont {
     public static func number(_ size: CGFloat) -> Font { .custom("ShingoGrid-Heavy", size: size) }
     /// Shingo Grid Medium: labels in caps ("FUTURE ENGINEERING"), buttons, chips, tabs.
     public static func cap(_ size: CGFloat) -> Font { .custom("ShingoGrid-Medium", size: size) }
-    /// Anybody Medium: body and row labels.
-    public static func body(_ size: CGFloat = 15) -> Font { .custom("Anybody-Medium", size: size) }
-    /// Anybody Expanded Bold: emphasised lines (the trilingual stack).
-    public static func bodyBold(_ size: CGFloat = 15) -> Font { .custom("AnybodyExpanded-Bold", size: size) }
+    /// Shingo Grid Text: body copy, row labels and inputs. The family's cut for sentences: lighter,
+    /// on a narrower body, spaced more openly.
+    public static func body(_ size: CGFloat = 15) -> Font { .custom("ShingoGrid-Text", size: size) }
+    /// Shingo Grid Text Bold: emphasis inside a sentence.
+    public static func bodyBold(_ size: CGFloat = 15) -> Font { .custom("ShingoGrid-TextBold", size: size) }
     /// IBM Plex Mono Medium: telemetry and metadata.
     public static func mono(_ size: CGFloat = 11) -> Font { .custom("IBMPlexMono-Medium", size: size) }
     /// Shingo Grid Stencil: the Heavy, bridged on the system's diagonal. Stamped numerals, serials,
     /// stamps; capitals and figures (lowercase sets in capitals). Once per screen.
     public static func stencil(_ size: CGFloat) -> Font { .custom("ShingoGrid-Stencil", size: size) }
 
-    /// Call once at launch (e.g. in your App init). Registers the bundled OFL fonts
+    /// Call once at launch (e.g. in your App init). Registers the bundled fonts (Shingo Grid, MIT; IBM Plex Mono, OFL)
     /// so you don't need UIAppFonts entries in Info.plist.
     public static func register() {
-        let names = ["ShingoGrid-Heavy", "ShingoGrid-Bold", "ShingoGrid-Medium", "AnybodyExtraExpanded-ExtraBold", "AnybodyExpanded-Bold", "AnybodyExpanded-SemiBold", "Anybody-Medium",
-                     "Anybody-MediumItalic", "ShingoGrid-Stencil", "IBMPlexMono-Medium"]
+        let names = ["ShingoGrid-Heavy", "ShingoGrid-Bold", "ShingoGrid-Medium", "ShingoGrid-Text", "ShingoGrid-TextItalic", "ShingoGrid-TextBold",
+                     "ShingoGrid-Stencil", "IBMPlexMono-Medium"]
         for name in names {
             guard let url = Bundle.module.url(forResource: name, withExtension: "ttf") else { continue }
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)

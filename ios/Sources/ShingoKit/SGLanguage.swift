@@ -7,13 +7,13 @@ import SwiftUI
 public extension SGFont {
     /// Japanese signage gothic. Hiragino Sans ships with iOS (the web uses BIZ UDGothic).
     static func jp(_ size: CGFloat, bold: Bool = true) -> Font { .custom(bold ? "HiraginoSans-W6" : "HiraginoSans-W3", size: size) }
-    /// French asides: Anybody Medium Italic (bundled).
-    static func fr(_ size: CGFloat) -> Font { .custom("Anybody-MediumItalic", size: size) }
+    /// French asides: Shingo Grid Text Italic (bundled).
+    static func fr(_ size: CGFloat) -> Font { .custom("ShingoGrid-TextItalic", size: size) }
 }
 
 public extension View {
     func sgJP(_ size: CGFloat, bold: Bool = true) -> some View { font(SGFont.jp(size, bold: bold)).tracking(size * 0.04) }
-    func sgFR(_ size: CGFloat = 13) -> some View { font(SGFont.fr(size)).tracking(-size * 0.02) }
+    func sgFR(_ size: CGFloat = 13) -> some View { font(SGFont.fr(size)) }
 }
 
 // MARK: - Vertical Japanese (tategaki)
@@ -139,13 +139,13 @@ public struct ManifestoExample: View {
                 }
                 YearSpan()
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("SIGNAL ENGINEERING").font(SGFont.bodyBold(23))
-                    HStack { ForEach(Array("信号工学"), id: \.self) { Text(String($0)).sgJP(22); if $0 != "学" { Spacer() } } }
-                    Text("INGÉNIERIE DU SIGNAL").font(SGFont.bodyBold(23))
+                    Text("Future engineering").sgWordmark(20)
+                    HStack { ForEach(Array("未来工学"), id: \.self) { Text(String($0)).sgJP(22); if $0 != "学" { Spacer() } } }
+                    Text("Ingénierie du futur").sgWordmark(20)
                 }
                 ChevronStack().padding(.horizontal, 24)
                 HazardBar()
-                Text("AXIOM SIGNAL SYSTEMS").font(SGFont.bodyBold(15))
+                Text("Axiom signal systems").sgWordmark(15)
                 Barcode(axis: .horizontal, color: SG.groundHi).frame(height: 30)
             }
             .foregroundStyle(SG.groundHi)

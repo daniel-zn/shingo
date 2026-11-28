@@ -2,7 +2,7 @@
 
     python3 tools/font.py
 
-A cut-plate grotesque in three weights. Its skeleton is the square, wide-shouldered one
+A cut-plate grotesque: three weights, a text cut and a stencil. Its skeleton is the square, wide-shouldered one
 Orbitron made familiar; its corners are the system's own. Every glyph is a plate: bars and
 stems of one weight, and wherever a letter would curve the corner is cut at 45° the way every
 button, tag and card in Shingō is cut: top-left and bottom-right only, so every cut in a
@@ -11,6 +11,8 @@ line of type rises left to right. The other two corners stay square.
     Heavy  900  display 40+, screen titles, big figures
     Bold   700  subheads and inline wordmarks
     Medium 500  labels, buttons, chips, tabs (caps, 10 to 13 px)
+    Text   400  sentences: body copy, row labels, inputs (with an italic and a bold)
+    Stencil     the Heavy, bridged: serials and stamps
 
 The rules, in the order the drawings apply them:
 
@@ -28,15 +30,16 @@ The rules, in the order the drawings apply them:
 - Turned letters agree: the rule survives a half turn, so 6/9, b/q, d/p, n/u, M/W are
   each other rotated.
 
-One set of drawings makes every weight: positions are shared, strokes come from the weight's
-row in WEIGHTS, and details that follow the stroke (notches, points, accents) scale with it.
+One set of drawings makes every cut: positions are shared, strokes come from the cut's row in
+WEIGHTS, details that follow the stroke (notches, points, accents) scale with it, and the text
+cut scales the widths that do not follow from the O to its narrower body.
 Glyphs are built as unions of bars, stems and 45° strokes with the cuts subtracted
 (skia-pathops), on whole font units, so every edge is level, upright or exactly 45°.
 
-Writes ios/Sources/ShingoKit/Resources/Fonts/ShingoGrid-<Weight>.ttf and
-web/fonts/ShingoGrid-<Weight>.woff2. Capitals, a full lowercase, figures (proportional by
-default, tabular under `tnum`), punctuation, arrows, € $ % and the accents for English,
-French and Portuguese.
+Writes ios/Sources/ShingoKit/Resources/Fonts/ShingoGrid-<Cut>.ttf and
+web/fonts/ShingoGrid-<Cut>.woff2 for every entry in CUTS. All of ASCII, a full lowercase,
+figures (proportional by default, tabular under `tnum`), arrows, € $ %, the accents for
+English, French and Portuguese, and Œ œ Æ æ ø.
 """
 import math
 import pathlib
@@ -66,21 +69,34 @@ WEIGHTS = {
     # the label weight sets caps at 10 to 13 px, so its bars stay close to its stems
     "Medium": dict(cls=500, SV=120, SH=112, SD=116, LV=114, LH=94, LD=106, CUT=134, LCUT=106, FACET=46, LFACET=40,
                    SB=68, SPACE=270, WO=750, WFIG=700, LO=590),
+    # the text cut reads in sentences at 13 to 20 px: lighter, set on a narrower body (WS scales the widths
+    # that do not follow from the O), about square in the lowercase, and spaced more openly
+    "Text": dict(cls=400, SV=104, SH=92, SD=98, LV=100, LH=84, LD=92, CUT=116, LCUT=92, FACET=44, LFACET=40,
+                 SB=70, SPACE=250, WO=640, WFIG=600, LO=530, WS=.84, QB=.62),
+    # emphasis inside a sentence: the text cut's body with the Bold's strokes
+    "TextBold": dict(cls=700, SV=140, SH=124, SD=132, LV=134, LH=104, LD=122, CUT=120, LCUT=96, FACET=52, LFACET=46,
+                     SB=62, SPACE=250, WO=650, WFIG=610, LO=540, WS=.84, QB=.62),
 }
 # the Heavy's own numbers, for the tools that draw its construction (print_kit.py, posters.py)
 SV, SH, SD, CUT, WO, WFIG = (WEIGHTS["Heavy"][k] for k in ("SV", "SH", "SD", "CUT", "WO", "WFIG"))
 
 
 class Face:
-    """One weight's numbers. `t(v)` scales a detail drawn for the Heavy to this weight's stroke."""
+    """One cut's numbers. `t(v)` scales a detail drawn for the Heavy to this cut's stroke, `w(v)` a width to its body."""
 
     def __init__(self, name):
         self.name = name
         self.__dict__.update(WEIGHTS[name])
         self.s = self.SV / WEIGHTS["Heavy"]["SV"]
+        self.ws = WEIGHTS[name].get("WS", 1)
+        self.qb = WEIGHTS[name].get("QB", 1)        # bearing of quotes and apostrophes, as a share of SB
 
     def t(self, v):
         return round(v * self.s)
+
+    def w(self, v):
+        """Scale a width that does not follow from the O (dashes, the ampersand, the m) to this cut's body."""
+        return round(v * self.ws)
 
 
 # ---- geometry kernel -----------------------------------------------------------------
@@ -379,7 +395,7 @@ def figures(F):
     sl = clipbox(band(W // 2 - ts // 2 - M, 0, H, ts), SV - 2, W - SV + 2, SH - 2, H - SH + 2)
     g["0"] = (W, [p.box(0, 0, W, H), solid(sl)])
     # 1: a stem and a flag whose end is cut right through at 45°
-    fa = 200
+    fa = F.w(200)
     g["1"] = (fa + SV, [([R(fa, 0, fa + SV, H), R(0, H - SH, fa + SV, H)], [tri(0, H, 1, -1, SH)], [])])
     g["2"] = (W, [p.path([R(0, H - SH, W, H), R(W - SV, mb, W, H), R(0, mb, W, mt), R(0, 0, SV, mt), R(0, 0, W, SH)],
                          ((0, 0, W, mt), "tl"), ((0, mb, W, H), "br"))])
@@ -402,7 +418,7 @@ def figures(F):
     g["8"] = (W, [([R(0, H - SH, W, H), R(0, 0, W, SH), R(0, 0, SV, H), R(W - SV, 0, W, H), R(0, mb, W, mt)],
                    c8 + c8b + [tri(W, M, -1, 1, n), tri(0, M, 1, -1, n)], f8 + f8b)])
     # the tabular 1 stands on a foot, so it fills its cell
-    foot = 500
+    foot = F.w(500)
     x1 = (foot - SV) // 2
     g["1.tnum"] = (foot, [([R(x1, 0, x1 + SV, H), R(x1 - fa, H - SH, x1 + SV, H), R(0, 0, foot, SH)], [tri(x1 - fa, H, 1, -1, SH)], [])])
     return g
@@ -428,12 +444,13 @@ def punctuation(F, caps, figs):
     g["·"] = (md, [solid(R(0, M - md // 2, md, M - md // 2 + md))])
     bl = 2 * t(110)
     g["•"] = (bl, [solid(R(0, M - bl // 2, bl, M + bl // 2))])
-    g["-"] = (380, [solid(R(0, mb, 380, mt))])
-    g["–"] = (560, [solid(R(0, mb, 560, mt))])
-    g["—"] = (860, [solid(R(0, mb, 860, mt))])
-    g["_"] = (600, [solid(R(0, -40 - t(130), 600, -40))])
+    wd = F.w                                   # widths that do not follow from the O
+    g["-"] = (wd(380), [solid(R(0, mb, wd(380), mt))])
+    g["–"] = (wd(560), [solid(R(0, mb, wd(560), mt))])
+    g["—"] = (wd(860), [solid(R(0, mb, wd(860), mt))])
+    g["_"] = (wd(600), [solid(R(0, -40 - t(130), wd(600), -40))])
     g["!"] = (dot, [solid(R(0, dot + 80, dot, H), R(0, 0, dot, dot))])
-    wq = 640
+    wq = wd(640)
     xs = wq // 2 - SV // 2 - 20
     g["?"] = (wq, [p.path([R(0, H - SH, wq, H), R(wq - SV, mb, wq, H), R(xs, mb, wq, mt), R(xs, dot + 80, xs + SV, mt)], ((xs, mb, wq, H), "br")),
                    solid(R(xs, 0, xs + SV, dot))])
@@ -460,6 +477,7 @@ def punctuation(F, caps, figs):
     fs = 150
     ws = H + T - 2 * fs
     g["/"] = (ws, [solid(clipbox(band(-fs, 0, H, T), 0, ws, 0, H))])
+    g["\\"] = (ws, [solid(mirror(clipbox(band(-fs, 0, H, T), 0, ws, 0, H), ws))])
     # percent: two small plate rings with the slash squeezed between them on tall facets
     dq, dst = 256, t(84)
     rp = Pen(dst, dst, dst, 76)
@@ -467,12 +485,14 @@ def punctuation(F, caps, figs):
     xp = dq + gapp - (H - dq)                  # the slash clears the upper ring by gapp
     wpc = 2 * (dq + gapp) + T - (H - 2 * dq)
     g["%"] = (wpc, [solid(clipbox(band(xp, 0, H, T), dq // 2, wpc - dq // 2, 0, H)), rp.box(0, H - dq, dq, H), rp.box(wpc - dq, 0, wpc, dq)])
-    g["+"] = (520, [solid(R(0, mb, 520, mt), R(260 - SH // 2, M - 260, 260 + SH // 2, M + 260))])
-    g["−"] = (520, [solid(R(0, mb, 520, mt))])
+    pm = 2 * wd(260)                            # plus, minus, equals and divide share one width
+    hp = pm // 2
+    g["+"] = (pm, [solid(R(0, mb, pm, mt), R(hp - SH // 2, M - hp, hp + SH // 2, M + hp))])
+    g["−"] = (pm, [solid(R(0, mb, pm, mt))])
     eq = t(128)
-    g["="] = (520, [solid(R(0, M + 46, 520, M + 46 + eq), R(0, M - 46 - eq, 520, M - 46))])
+    g["="] = (pm, [solid(R(0, M + 46, pm, M + 46 + eq), R(0, M - 46 - eq, pm, M - 46))])
     dd = 2 * t(70)
-    g["÷"] = (520, [solid(R(0, mb, 520, mt), R(260 - dd // 2, mt + t(70), 260 + dd // 2, mt + t(70) + dd), R(260 - dd // 2, mb - t(70) - dd, 260 + dd // 2, mb - t(70)))])
+    g["÷"] = (pm, [solid(R(0, mb, pm, mt), R(hp - dd // 2, mt + t(70), hp + dd // 2, mt + t(70) + dd), R(hp - dd // 2, mb - t(70) - dd, hp + dd // 2, mb - t(70)))])
     # times: a small X on facets
     th, tt, tf = 400, diag(t(124)), t(44)
     tw = th + tt - 2 * tf
@@ -487,11 +507,23 @@ def punctuation(F, caps, figs):
     # numero: the N and the ordinal ring
     wn = caps["N"][0]
     g["№"] = (wn + t(70) + dg, caps["N"][1] + [each(ring, lambda q: shift(q, wn + t(70))), solid(shift(under, wn + t(70)))])
-    bw, top, bot = 330, H + 60, -150           # brackets: square; parentheses: brackets with the plate cuts
+    bw, top, bot = wd(330), H + 60, -150           # brackets: square; parentheses: brackets with the plate cuts
     g["["] = (bw, [solid(R(0, bot, SV, top), R(0, top - SH, bw, top), R(0, bot, bw, bot + SH))])
     g["]"] = (bw, [solid(R(bw - SV, bot, bw, top), R(0, top - SH, bw, top), R(0, bot, bw, bot + SH))])
     g["("] = (bw, [p.box(0, bot, bw, top, "tbl", "tl")])
     g[")"] = (bw, [p.box(0, bot, bw, top, "tbr", "br")])
+    # braces: the parentheses with a nib at the waist; the bar: a stem the brackets' height
+    nb = t(90)
+    g["{"] = (bw + nb, [each(g["("][1][0], lambda q: shift(q, nb)), solid(R(0, M - t(62), nb + SV, M + t(62)))])
+    g["}"] = (bw + nb, [g[")"][1][0], solid(R(bw - SV, M - t(62), bw + nb, M + t(62)))])
+    g["|"] = (t(130), [solid(R(0, bot, t(130), top))])
+    # the marks that also stand alone: circumflex, grave and tilde, drawn as the accents are
+    mk = accents(F)
+    g["^"] = (460, [solid(*[shift(q, 230, H - 150) for q in mk["circ"]])])
+    gx = min(x for q in mk["grave"] for x, _ in q)
+    g["`"] = (max(x for q in mk["grave"] for x, _ in q) - gx, [solid(*[shift(q, -gx, H - 150) for q in mk["grave"]])])
+    tx = min(x for q in mk["tilde"] for x, _ in q)
+    g["~"] = (max(x for q in mk["tilde"] for x, _ in q) - tx, [solid(*[shift(q, -tx, M - 60) for q in mk["tilde"]])])
     # angle brackets: two 45° strokes meeting in a point, free ends on facets
     aa = 250
     aw = T + aa - f
@@ -507,6 +539,8 @@ def punctuation(F, caps, figs):
     gs = T + t(40)
     g["«"] = (gw + gs, [solid(gu, gd, shift(gu, gs), shift(gd, gs))])
     g["»"] = (gw + gs, [solid(*[mirror(q, gw + gs) for q in (gu, gd, shift(gu, gs), shift(gd, gs))])])
+    g["‹"] = (gw, [solid(gu, gd)])
+    g["›"] = (gw, [solid(mirror(gu, gw), mirror(gd, gw))])
     # arrows: a bar with the angle bracket's point; the upright ones are the level one turned a quarter
     wa = H
     head = [shift(mirror(q, gw), wa - gw) for q in (gu, gd)]
@@ -525,26 +559,27 @@ def punctuation(F, caps, figs):
     xa = lambda rising: shift(clipbox(band(-af, 0, sa, ta, rising), 0, sa + ta - 2 * af, 0, sa), (sa - (sa + ta - 2 * af)) // 2, H - sa)
     g["*"] = (sa, [solid(R(sa // 2 - ah, H - sa, sa // 2 + ah, H), R(0, ca - ah, sa, ca + ah), xa(True), xa(False))])
     hb, hu = t(124), 2 * round(t(140) / 2)
-    g["#"] = (760, [solid(R(0, M + 60, 760, M + 60 + hb), R(0, M - 60 - hb, 760, M - 60), R(240 - hu // 2, 30, 240 + hu // 2, H - 30), R(520 - hu // 2, 30, 520 + hu // 2, H - 30))])
+    wh, h1, h2 = wd(760), wd(240), wd(520)
+    g["#"] = (wh, [solid(R(0, M + 60, wh, M + 60 + hb), R(0, M - 60 - hb, wh, M - 60), R(h1 - hu // 2, 30, h1 + hu // 2, H - 30), R(h2 - hu // 2, 30, h2 + hu // 2, H - 30))])
     # euro: the C with two bars through its stem
-    we, eb = 740, t(104)
-    g["€"] = (we, [p.box(70, 0, we, H, "tbl", "tl"), solid(R(0, M + 30, 470, M + 30 + eb), R(0, M - 30 - eb, 470, M - 30))])
+    we, eb = wd(740), t(104)
+    g["€"] = (we, [p.box(70, 0, we, H, "tbl", "tl"), solid(R(0, M + 30, wd(470), M + 30 + eb), R(0, M - 30 - eb, wd(470), M - 30))])
     # dollar: the S with a bar showing above and below it
     ws_, sb_ = WO - 30, t(62)
     g["$"] = (ws_, [p.path([R(0, H - SH, ws_, H), R(0, mb, SV, H), R(0, mb, ws_, mt), R(ws_ - SV, 0, ws_, mt), R(0, 0, ws_, SH)],
                            ((0, 0, ws_, H), "tl"), ((0, 0, ws_, H), "br")),
                     solid(R(ws_ // 2 - sb_, H - 2, ws_ // 2 + sb_, H + 84), R(ws_ // 2 - sb_, -84, ws_ // 2 + sb_, 2))])
     # ampersand: a small plate loop over an open bowl, a 45° leg from the waist to the baseline
-    wa_ = 780
-    lx0, lx1, ly0 = 80, 560, 374 - SH // 2     # the loop
+    wa_ = wd(780)
+    lx0, lx1, ly0 = wd(80), wd(560), 374 - SH // 2     # the loop
     loop = p.box(lx0, ly0, lx1, H, c=110)
-    bx1 = 640                                  # the bowl: open to the right, bottom bar full
+    bx1 = wd(640)                                  # the bowl: open to the right, bottom bar full
     bowl = p.path([R(0, ly0, lx1, ly0 + SH), R(0, 0, SV, ly0 + SH), R(0, 0, bx1, SH)], ((0, 0, bx1, ly0 + SH), "tl", 110))
     leg = clipbox(band(wa_ + f - T - (ly0 + SH // 2), 0, ly0 + SH // 2, T, rising=False), 0, wa_, 0, ly0 + SH)
     g["&"] = (wa_, [loop, bowl, solid(leg)])
     # at: a plate frame open at the lower right, a solid core, the tail running out along the baseline
     core = t(190)
-    g["@"] = (WO, [p.box(0, 0, WO, H, "tbl", "tl"), solid(R(WO - SV, 250, WO, H), R(300, 250, WO, 250 + core), R(300, 250, 300 + core, 450), R(300, 0, WO, SH))])
+    g["@"] = (WO, [p.box(0, 0, WO, H, "tbl", "tl"), solid(R(WO - SV, 250, WO, H), R(wd(300), 250, WO, 250 + core), R(wd(300), 250, wd(300) + core, 450), R(wd(300), 0, WO, SH))])
     # superiors: the figures at six tenths, hung from the cap line
     for ch, src in (("²", "2"), ("³", "3")):
         o, h = resolve(figs[src][1])
@@ -586,32 +621,32 @@ def lowercase(F):
     hc = F.LCUT - 22
     def hook(xr, x0):
         return p.path([R(xr - LV, DSC, xr, X), R(x0, DSC, xr, DSC + LH)], ((x0 - LV, DSC, xr, X), "br", hc))
-    g["g"] = (wo, [p.box(0, 0, wo, X, "tbl", "tl"), hook(wo, 70)])
+    g["g"] = (wo, [p.box(0, 0, wo, X, "tbl", "tl"), hook(wo, F.w(70))])
     # n u h m r: the arch's top-left and the cup's bottom-right are cut; n is the u turned
     wn = wo - 20
     g["n"] = (wn, [p.box(0, 0, wn, X, "tlr", "tl")])
     g["u"] = (wn, [p.box(0, 0, wn, X, "lbr", "br")])
     g["h"] = (wn, [solid(R(0, 0, LV, ASC), R(0, X - LH, wn, X), R(wn - LV, 0, wn, X))])
-    wm = wo + 290
+    wm = wo + F.w(290)
     marc = p.box(0, 0, wm, X, "tlr", "tl")
     mstem = R(wm // 2 - LV // 2, 0, wm // 2 + LV // 2, X)
     g["m"] = (wm, [marc, solid(mstem)])
     g["w"] = (wm, [each(marc, lambda q: turn(q, wm, X)), solid(mstem)])
-    wr = LV + 240
+    wr = LV + F.w(240)
     g["r"] = (wr, [p.box(0, 0, wr, X, "tl", "tl")])
     # i j l: stems; the points are stem-wide squares
     gap, dh = 64, t(136)
     dot = lambda x: R(x, X + gap, x + LV, X + gap + dh)
     g["ı"] = (LV, [solid(R(0, 0, LV, X))])
     g["i"] = (LV, [solid(R(0, 0, LV, X), dot(0))])
-    wj = LV + 140
+    wj = LV + F.w(140)
     g["j"] = (wj, [hook(wj, 0), solid(dot(wj - LV))])
     g["l"] = (LV, [solid(R(0, 0, LV, ASC))])
     # t f: a stem crossed at the x-height; the t stands on a square foot, the f's head is cut
-    xs = 70
-    wt = xs + LV + 150
+    xs = F.w(70)
+    wt = xs + LV + F.w(150)
     g["t"] = (wt, [solid(R(xs, 0, xs + LV, ASC - 60), R(0, X - LH, wt, X), R(xs, 0, wt, LH))])
-    wf = xs + LV + 170
+    wf = xs + LV + F.w(170)
     g["f"] = (wf, [p.box(xs, 0, wf, ASC, "tl", "tl", c=c2), solid(R(0, X - LH, wf - 30, X))])
     # k v x y z: the capitals' diagonals at x-height
     M = X // 2
@@ -626,9 +661,40 @@ def lowercase(F):
                     [[(LV, X + 10), (LV, yi), (wv // 2, yi - (wv // 2 - LV)), (wv - LV, yi), (wv - LV, X + 10)]], [])])
     wx = X + T - 2 * f
     g["x"] = (wx, [solid(clipbox(band(-f, 0, X, T), 0, wx, 0, X), clipbox(band(-f, 0, X, T, rising=False), 0, wx, 0, X))])
-    g["y"] = (wn, [p.box(0, 0, wn, X, "lb", ""), hook(wn, 70)])
+    g["y"] = (wn, [p.box(0, 0, wn, X, "lb", ""), hook(wn, F.w(70))])
     wz = X - 2 * LH + T
     g["z"] = (wz, [solid(R(0, X - LH, wz, X), R(0, 0, wz, LH), band(0, LH - 2, X - LH + 2, T))])
+    return g
+
+
+# ---- ligatures -----------------------------------------------------------------------
+def ligatures(F):
+    """Œ œ Æ æ and ø, for French and the north. A ligature shares one stem: the O or A keeps its
+    top-left cut and gives up its bottom-right one, where the E takes over."""
+    SV, SH, WO, t = F.SV, F.SH, F.WO, F.t
+    LV, LH, wo = F.LV, F.LH, F.LO
+    p, q = Pen(SV, SH, F.SD, F.CUT), Pen(LV, LH, F.LD, F.LCUT)
+    M = H // 2
+    mb, mt = M - SH // 2, M + SH // 2
+    g = {}
+    ow, ea = WO - 90, WO - 90 - SV              # the O's part, and the E's arms beyond the shared stem
+    arms = lambda x: [R(x - SV, H - SH, x + ea, H), R(x - SV, 0, x + ea, SH)]
+    g["Œ"] = (ow + ea, [p.box(0, 0, ow, H, cuts="tl"), solid(*arms(ow), R(ow - SV, mb, ow + ea - 60, mt))])
+    g["Æ"] = (ow + ea, [p.box(0, 0, ow, H, "tlr", "tl"), solid(*arms(ow), R(0, mb, ow + ea - 60, mt))])
+    # lowercase: the o or the two-storey a, and the e on the same stem
+    lb = (X - LH) // 2
+    lt = lb + LH
+    c2 = F.LCUT - 18
+    ew = wo - 40
+    def e_on(x):
+        return [R(x, X - LH, x + ew, X), R(x + ew - LV, lb, x + ew, X), R(x, lb, x + ew, lt), R(x, 0, x + ew, LH)]
+    o2 = wo - 40
+    g["œ"] = (o2 - LV + ew, [q.box(0, 0, o2, X, cuts="tl"), solid(*e_on(o2 - LV))])
+    a2 = wo - 60
+    g["æ"] = (a2 - LV + ew, [q.path([R(30, X - LH, a2, X), R(a2 - LV, 0, a2, X), R(0, lb, a2, lt), R(0, 0, LV, lt), R(0, 0, a2, LH)], ((0, 0, a2, lt), "tl", c2)),
+                             solid(*e_on(a2 - LV))])
+    sl = diag(t(104))
+    g["ø"] = (wo, [q.box(0, 0, wo, X), solid(clipbox(band(wo // 2 - sl // 2 - X // 2 - 50, -50, X + 50, sl), -30, wo + 30, -50, X + 50))])
     return g
 
 
@@ -674,6 +740,7 @@ def glyphs(F):
     g.update(figs)
     g.update(punctuation(F, caps, figs))
     g.update(lowercase(F))
+    g.update(ligatures(F))
     marks = accents(F)
     rs = F.t(84)
     ring = Pen(rs, rs, rs, 70).box(-125, 0, 125, 230)
@@ -847,7 +914,12 @@ KERN[("/", "/")] = -150
 
 
 # ---- build ---------------------------------------------------------------------------
-def build(weight="Heavy"):
+SLANT = 0.2        # the italic's lean: 1 across for 5 up (11.3°), to the right, as every diagonal rises
+# every font file the family ships: (weight, italic)
+CUTS = [("Heavy", False), ("Bold", False), ("Medium", False), ("Text", False), ("Text", True), ("TextBold", False), ("Stencil", False)]
+
+
+def build(weight="Heavy", italic=False):
     is_stencil = weight == "Stencil"
     F = Face("Heavy" if is_stencil else weight)
     SB = F.SB
@@ -861,7 +933,8 @@ def build(weight="Heavy"):
                 trims[ch] = trims[base]
         for ch in ("Ç", "Ø"):
             trims[ch] = trims[{"Ç": "C", "Ø": "O"}[ch]]
-        g = {ch: v for ch, v in g.items() if not (len(ch) == 1 and ch.islower())}      # unicase: a–z are set in the capitals
+        # unicase: a–z are set in the capitals; the ligatures would close a counter, so they are left out
+        g = {ch: v for ch, v in g.items() if not (len(ch) == 1 and ch.islower()) and ch not in "ŒÆ"}
     digits = "0123456789"
     tn1 = g.pop("1.tnum")
     names = {ch: ("uni%04X" % ord(ch)) for ch in g}
@@ -872,6 +945,8 @@ def build(weight="Heavy"):
         pen = TTGlyphPen(None)
         for pts, outer in [(c, True) for c in outers] + [(c, False) for c in holes]:
             pts = [(x + dx, y) for x, y in pts]
+            if italic:                              # sheared about half the x-height, so a line keeps its place
+                pts = [(round(x + (y - X / 2) * SLANT), y) for x, y in pts]
             # TrueType: filled contours run clockwise, holes counter-clockwise (y up)
             if (area(pts) < 0) != outer:
                 pts = pts[::-1]
@@ -897,6 +972,10 @@ def build(weight="Heavy"):
         if ch in digits:                                # figures: the plain bearing, so columns and readouts keep step
             lsb = rsb = SB
             ink[ch] = (outers, holes, x0, x1)
+        if ch in "'’‘`":                           # an apostrophe sits inside a word: l’été, I’ll
+            lsb = rsb = SB * F.qb
+            if ch == "’" and F.qb < 1:              # the letter after it usually opens with a cut corner, so it leans in
+                rsb = SB * (F.qb - .35)
         lsb, rsb = round(lsb), round(rsb)
         pen_glyphs[names[ch]] = draw(outers, holes, lsb - x0)
         metrics[names[ch]] = (lsb + (x1 - x0) + rsb, lsb)
@@ -921,19 +1000,26 @@ def build(weight="Heavy"):
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=930, descent=-250)
     family = "Shingo Grid"
-    fb.setupNameTable({"familyName": f"{family} {weight}", "styleName": "Regular", "typographicFamily": family, "typographicSubfamily": weight,
-                       "uniqueFontIdentifier": f"ShingoGrid-{weight}-2", "fullName": f"{family} {weight}", "psName": f"ShingoGrid-{weight}",
-                       "version": "Version 2.100", "copyright": "Shingo Grid. MIT licence, see LICENSE."})
+    style = weight + ("Italic" if italic else "")
+    # the text cut is a little family of its own (regular, italic, bold), so apps link its styles
+    text_bold = weight == "TextBold"
+    group = "Text" if text_bold else weight
+    linked = " ".join(x for x in ("Bold" if text_bold else "", "Italic" if italic else "") if x) or "Regular"
+    fb.setupNameTable({"familyName": f"{family} {group}", "styleName": linked, "typographicFamily": family,
+                       "typographicSubfamily": " ".join(x for x in (group, "" if linked == "Regular" else linked) if x),
+                       "uniqueFontIdentifier": f"ShingoGrid-{style}-2", "fullName": f"{family} {group}" + ("" if linked == "Regular" else f" {linked}"),
+                       "psName": f"ShingoGrid-{style}", "version": "Version 2.100", "copyright": "Shingo Grid. MIT licence, see LICENSE."})
     fb.setupOS2(sTypoAscender=930, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
-                sCapHeight=H, sxHeight=X, usWeightClass=F.cls, achVendID="SHGO", fsSelection=0x40)
-    fb.setupPost()
+                sCapHeight=H, sxHeight=X, usWeightClass=F.cls, achVendID="SHGO",
+                fsSelection=(0x01 if italic else 0) | (0x20 if text_bold else 0) or 0x40)
+    fb.setupPost(italicAngle=-math.degrees(math.atan(SLANT)) if italic else 0)
     kern = "\n".join(f"  pos {names[l]} {names[r]} {v};" for (l, r), v in KERN.items() if l in names and r in names)
     from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
     addOpenTypeFeaturesFromString(fb.font, "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nfeature kern {\n" + kern + "\n} kern;\n"
                                    + "feature tnum {\n" + "".join(f"  sub {names[d]} by {names[d]}.tnum;\n" for d in digits) + "} tnum;\n")
     from fontTools.misc.timeTools import timestampFromString
     ts = timestampFromString("Fri Nov 27 00:00:00 2026")     # fixed, so rebuilds are byte-identical
-    fb.setupHead(unitsPerEm=UPM, macStyle=0, created=ts, modified=ts)
+    fb.setupHead(unitsPerEm=UPM, macStyle=(2 if italic else 0) | (1 if text_bold else 0), created=ts, modified=ts)
     return fb.font
 
 
@@ -941,12 +1027,13 @@ def main():
     ios = ROOT / "ios" / "Sources" / "ShingoKit" / "Resources" / "Fonts"
     web = ROOT / "web" / "fonts"
     web.mkdir(parents=True, exist_ok=True)
-    for weight in list(WEIGHTS) + ["Stencil"]:
-        f = build(weight)
-        f.save(ios / f"ShingoGrid-{weight}.ttf")
+    for weight, italic in CUTS:
+        f = build(weight, italic)
+        name = f"ShingoGrid-{weight}{'Italic' if italic else ''}"
+        f.save(ios / f"{name}.ttf")
         f.flavor = "woff2"
-        f.save(web / f"ShingoGrid-{weight}.woff2")
-        print(f"ShingoGrid-{weight}: {len(f.getGlyphOrder())} glyphs, woff2 {(web / f'ShingoGrid-{weight}.woff2').stat().st_size // 1024} KB")
+        f.save(web / f"{name}.woff2")
+        print(f"{name}: {len(f.getGlyphOrder())} glyphs, woff2 {(web / f'{name}.woff2').stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

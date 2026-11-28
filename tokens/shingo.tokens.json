@@ -263,12 +263,12 @@
     },
     "body": {
       "$type": "fontFamily",
-      "$value": "Anybody",
+      "$value": "Shingo Grid Text",
       "$extensions": {
         "shingo": {
-          "width": "100%",
-          "weight": 500,
-          "ios": "Anybody-Medium"
+          "weight": 400,
+          "ios": "ShingoGrid-Text",
+          "use": "body copy, row labels, inputs; set at 500 on the web (100–599 resolve to the regular)"
         }
       }
     },
@@ -308,11 +308,11 @@
     },
     "french": {
       "$type": "fontFamily",
-      "$value": "Anybody Italic",
+      "$value": "Shingo Grid Text Italic",
       "$extensions": {
         "shingo": {
-          "weight": 500,
-          "ios": "Anybody-MediumItalic",
+          "weight": 400,
+          "ios": "ShingoGrid-TextItalic",
           "use": "italic asides"
         }
       }
