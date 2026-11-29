@@ -302,20 +302,36 @@ public struct SGKeycapStyle: ButtonStyle {
 public struct SGRockerStyle: ToggleStyle {
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
-        HStack {
-            configuration.label
-            Spacer(minLength: 12)
-            HStack(spacing: 0) {
-                Text("I").frame(width: 36, height: 28).background(configuration.isOn ? SG.groundHi : .clear)
-                    .foregroundStyle(configuration.isOn ? SG.ground : SG.groundDim)
-                Text("O").frame(width: 36, height: 28).background(configuration.isOn ? .clear : SG.groundHi)
-                    .foregroundStyle(configuration.isOn ? SG.groundDim : SG.ground)
+        BodyView(configuration: configuration)
+    }
+
+    private struct BodyView: View {
+        let configuration: Configuration
+        @Environment(\.sgThemeMode) private var themeMode
+        // Inner single-corner cut for a uniform 4 pt diagonal gap inside the 7 pt housing bevel:
+        // innerCut = outerCut - inset * (2 - sqrt(2)) ≈ 4.66 pt.
+        private static let innerCut: CGFloat = 7 - 4 * (2 - CGFloat(2).squareRoot())
+
+        var body: some View {
+            let p = SGPalette.resolved(for: themeMode)
+            HStack {
+                configuration.label
+                Spacer(minLength: 12)
+                HStack(spacing: 4) {
+                    Text("I").frame(width: 36, height: 28)
+                        .background(TagCut(cut: Self.innerCut, corner: .topLeading).fill(configuration.isOn ? p.groundHi : .clear))
+                        .foregroundStyle(configuration.isOn ? p.ground : p.groundDim)
+                    Text("O").frame(width: 36, height: 28)
+                        .background(TagCut(cut: Self.innerCut, corner: .bottomTrailing).fill(configuration.isOn ? .clear : p.groundHi))
+                        .foregroundStyle(configuration.isOn ? p.groundDim : p.ground)
+                }
+                .font(SGFont.mono(14))
+                .padding(4)
+                .background(ChamferRect(cut: 7).fill(p.ground2))
+                .overlay(ChamferRect(cut: 7).strokeBorder(p.groundDim, lineWidth: SG.hair))
+                .onTapGesture { configuration.isOn.toggle(); SGHaptics.throwSwitch() }
+                .accessibilityAddTraits(.isButton)
             }
-            .font(SGFont.mono(14))
-            .padding(4)
-            .background(ChamferRect(cut: 7).fill(SG.ground3))
-            .onTapGesture { configuration.isOn.toggle(); SGHaptics.throwSwitch() }
-            .accessibilityAddTraits(.isButton)
         }
     }
 }
