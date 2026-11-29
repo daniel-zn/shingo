@@ -321,10 +321,10 @@ def _sector(B):
             a, b = pp[-1]
             o.append(poly(cut(a - 4, b - 4, a + 4, b + 4, 2), HI))
     # callouts, leaders along the gutters
-    calls = [((1, 0), "B-01", ["HELD · DOCK 2", "SINCE 06:10"]),
+    calls = [((1, 0), "B-01", ["HELD · DOCK 2", "SINCE 6:10 AM"]),
              ((5, 2), "F-03", ["LIT · LOAD 82%", "ROUTE R-1 END"]),
-             ((2, 5), "C-06", ["CAUTION · VENT", "CHECK 11:30"]),
-             ((7, 7), "H-08", ["OFFLINE · NO LINK", "LAST 02:14"])]
+             ((2, 5), "C-06", ["CAUTION · VENT", "CHECK 11:30 AM"]),
+             ((7, 7), "H-08", ["OFFLINE · NO LINK", "LAST 2:14 AM"])]
     for (col, r), title, rows in calls:
         x, y = gx + p * col + c, gy + p * r
         ly = y - 2
@@ -363,10 +363,11 @@ def _sector(B):
 def _transit():
     o = []
     o.append(text(24, 60, "LOCAL TIME · LISBON", 6))
-    o.append(text(22, 112, "09:41", 62, "xp-d", HI))
+    o.append(text(22, 112, "9:41", 62, "xp-d", HI))
+    o.append(text(180, 112, "AM", 17, "xp-t", HI))
     o.append(text(376, 66, "SUN · W47", 6, anchor="end"))
     o.append(text(376, 86, "22 NOV", 15, "xp-d", HI, "end"))
-    o.append(text(376, 98, "UTC +00:00", 6, anchor="end"))
+    o.append(text(376, 98, "WET · UTC+0", 6, anchor="end"))
     o.append(text(376, 112, ":36", 12, "xp-d", SIG, "end"))
     # slash-step progress
     nstep, h, w = 16, 14, 12
@@ -375,13 +376,13 @@ def _transit():
         x = 24 + i * pitch
         o.append(poly(f"{n(x)},{n(138)} {n(x + w)},{n(138)} {n(x + w + h)},{n(124)} {n(x + h)},{n(124)}", HI if i < 9 else G3))
     o.append(text(24, 152, "BOARDING · 9 / 16", 6))
-    o.append(text(376, 152, "GATE CLOSES 09:52", 6, anchor="end"))
+    o.append(text(376, 152, "GATE CLOSES 9:52 AM", 6, anchor="end"))
     # board
     o.append(rect(24, 160, 352, 1.5, HI))
     for x, s, a in [(32, "Nº", None), (52, "DESTINATION", None), (192, "PLAT", "middle"), (216, "DEPART", None), (290, "STATUS", None)]:
         o.append(text(x, 171, s, 5.8, anchor=a))
     o.append(rect(24, 175, 352, .8, G3))
-    rows = [("OSAKA", "VIA LYON · R-12", "04", "09:52", "ok"), ("PORTO", "VIA COIMBRA · R-07", "02", "09:58", "ok"),
+    rows = [("OSAKA", "VIA LYON · R-12", "04", "9:52", "ok"), ("PORTO", "VIA COIMBRA · R-07", "02", "9:58", "ok"),
             ("LYON", "VIA MADRID · R-02", "07", "10:06", "warn"), ("SEOUL", "VIA OSAKA · R-09", "11", "10:15", "ok"),
             ("REYKJAVIK", "VIA LISBON · R-14", "03", "10:21", "fault"), ("MARSEILLE", "VIA LYON · R-05", "09", "10:34", "warn"),
             ("BERLIN", "VIA LYON · R-03", "05", "10:47", "ok")]
@@ -393,7 +394,8 @@ def _transit():
         o.append(text(52, y + 15, city, 10.5, "xp-t", HI))
         o.append(text(52, y + 24, via, 5.6))
         o.append(text(192, y + 20, plat, 13, "xp-d", HI, "middle"))
-        o.append(text(216, y + 20, t, 13, "xp-d", HI))
+        o.append(text(254, y + 20, t, 13, "xp-d", HI, "end"))       # times set flush right, the marker after them
+        o.append(text(258, y + 20, "AM", 6.5, "xp-t", HI))
         mx, my = 290, y + 9
         if st == "ok":
             o.append(rect(mx, my, 8, 8, HI))
@@ -409,7 +411,7 @@ def _transit():
     o.append(poly(cut(24, 400, 376, 458, 10), HI))
     o.append(text(36, 414, "TICKET · SINGLE · 2ND CLASS", 5.8, fill=GR))
     o.append(text(36, 438, "LIS–OSA", 20, "xp-d", GR))
-    o.append(text(36, 450, "SEAT 04A · CAR 3 · PLAT 04 · 09:52", 5.8, fill=GR))
+    o.append(text(36, 450, "SEAT 04A · CAR 3 · PLAT 04 · 9:52 AM", 5.8, fill=GR))
     for y in range(404, 456, 5):
         o.append(rect(282, y, 2, 2.5, GR))
     o.append(text(294, 414, "STUB", 5.8, fill=GR))

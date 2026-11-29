@@ -162,6 +162,20 @@ public struct SGSearchField: View {
     }
 }
 
+// MARK: Clock
+
+/// Times of day are 12-hour: "9:41 AM", never 24-hour (README rule 16). Use it for telex
+/// timestamps and anywhere a clock time prints; mirrors `window.shingo.clock(date)`.
+public enum SGClock {
+    private static let formatter: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "h:mm a"
+        return f
+    }()
+    public static func string(_ date: Date = Date()) -> String { formatter.string(from: date) }
+}
+
 // MARK: Telex
 
 /// A notification that types itself in like a teleprinter.

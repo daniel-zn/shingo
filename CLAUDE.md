@@ -37,5 +37,6 @@ node tools/screenshot.js docs 1
 - A glyph is drawn once for every weight: give positions as they are and put anything that should thin with the stroke through `F.t()`. After a change, check the Heavy against the lighter weights and the stencil's bridges (`stencil()` lists them per glyph).
 - Font weights on the web pick the cut: 100–649 Medium, 650–849 Bold, 850–900 Heavy. Anything set in `--f-display` asks for 900. Sentences use `--f-sans` (Shingo Grid Text: 100–599 regular, 600–900 bold, italic for French).
 - Display type may print screened, keyline or tone (`.imp-*`, rule 20); at most one such line per screen, never for text that must be read at a glance.
+- Clock times are 12-hour (`9:41 AM`, `2 PM`; `.sg-mer` for the marker beside big figures, `shingo.clock()` / `SGClock` for strings). Never write a 24-hour time. Timers, countdowns and durations keep `mm:ss`.
 - After a visual change, rebuild, screenshot both modes and look at the result before committing.
 - The Swift sources have not been compiled in CI (no toolchain here); keep to iOS 17 SwiftUI API.

@@ -9,7 +9,9 @@ import SwiftUI
 
 /// Big figures in Shingo Grid: timers, counters, balances. `height` is the slot the readout fills:
 /// the figures are set at that size, so their caps stand 0.7 × height tall. Characters at the
-/// indexes in `hot` print in coral. (Replaces the retired seven-segment display.)
+/// indexes in `hot` print in coral. A clock time passes its marker as `meridiem` ("AM" / "PM"):
+/// clocks are 12-hour, and the marker sits small on the baseline after the figures (`.sg-mer`).
+/// Timers and countdowns keep mm:ss and take none. (Replaces the retired seven-segment display.)
 public struct SGReadout: View {
     public var text: String
     public var height: CGFloat
@@ -17,8 +19,10 @@ public struct SGReadout: View {
     /// Values that tick (timers, counters) take the tabular figures (the footed 1) in fixed
     /// cells so they never jump; static values set on the figures' own widths.
     public var tabular: Bool
-    public init(_ text: String, height: CGFloat = 48, hot: Set<Int> = [], tabular: Bool = false) {
-        self.text = text; self.height = height; self.hot = hot; self.tabular = tabular
+    /// "AM" or "PM" for a clock time; nil for everything else.
+    public var meridiem: String?
+    public init(_ text: String, height: CGFloat = 48, hot: Set<Int> = [], tabular: Bool = false, meridiem: String? = nil) {
+        self.text = text; self.height = height; self.hot = hot; self.tabular = tabular; self.meridiem = meridiem
     }
     public var body: some View {
         let size = height
@@ -29,10 +33,14 @@ public struct SGReadout: View {
                     .foregroundStyle(hot.contains(i) ? SG.coral : SG.groundHi)
                     .frame(width: tabular && ch.isNumber ? size * SGFace.figureCell : nil)
             }
+            if let meridiem {
+                // a quarter of the figures, never under 10 pt, in the label weight
+                Text(meridiem).sgCap(max(10, size * 0.24)).foregroundStyle(SG.groundHi).padding(.leading, size * 0.11)
+            }
         }
         .frame(height: size * SGFace.capHeight)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(text))
+        .accessibilityLabel(Text(meridiem.map { "\(text) \($0)" } ?? text))
     }
 }
 

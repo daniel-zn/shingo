@@ -24,7 +24,7 @@ Source of truth, in this order: `README.md` (rules 1–20), `tokens/tokens.json`
 5. Utility screens follow the grammar: masthead `.u-hd` (code, title, ONE tag, span rule) → ONE hero → divider (`.hazard` system, ticks data, slash money/content) → `.u-body` → imprint `.u-foot`. Poster screens (launch, onboarding, lock, empty) compose freely.
 6. One backdrop per screen (`<svg class="sg-bg"><use href="#g-bg-…"/></svg>` / `SGMonolith`). Default to a monolith: one oversized mass that bleeds off the edges, printed quietly in the stripe's own tone (ground-2 solid / half-tone, holes show the stripes), chosen by subject from the 22 in `tools/monoliths.py`. It should be felt before it is seen. Line compositions only as heroes or insets, never as a screen backdrop. Coral never draws guides, dashed outlines, frames or annotations; those print in `--ground-dim`. A content motif (`#g-m-*`) only if the subject has one.
 7. States: `.state--ok` solid square, `--warn` hatch, `--fault` coral X, `--off` dim X, `--busy` marching hatch (`SGState`). Never colour alone.
-8. Lists are spec tables (`.stable` / `SGSpecTable`). Checkboxes `.xcheck`, radios `.dradio`, steppers `.stepper`, search `.search`, select `.selectf`.
+8. Lists are spec tables (`.stable` / `SGSpecTable`). Clock times are 12-hour, `9:41 AM`, never 24-hour (`.sg-mer` marker after big figures / `SGReadout(_:meridiem:)`; `shingo.clock()` / `SGClock` for strings); timers and durations keep `mm:ss`. Checkboxes `.xcheck`, radios `.dradio`, steppers `.stepper`, search `.search`, select `.selectf`.
 9. Notifications are telex (`.telex`, `window.shingo.telex()` / `SGTelex`). Loading is hatch (`.skel--run` / `SGSkeleton`). No spinners, no shimmer.
 10. Motion is never eased. Slides (tickers, marching hazard/hatch, the wipe band) move continuously and linearly; state changes (blinks, fills, pulses) use `steps()`. Text decodes from class-keeping glyph noise on arrival (titles → labels → data), on change (new values) and on touch (control labels); never paragraphs, inputs or readouts. Respect reduced motion.
 11. English runs the UI. At most one Japanese accent (vertical tag `.sg-jp-v` or seal `.hanko`) and one French aside (`.sg-fr`, usually in the span rule) per screen. Use `tokens/lexicon.json`.
@@ -48,7 +48,7 @@ Source of truth, in this order: `README.md` (rules 1–20), `tokens/tokens.json`
 - [ ] No radius, shadow, gradient, image, tilt or texture; all diagonals "/".
 - [ ] Only kit fonts; hero numbers as Shingo Grid figure readouts; at most one screened, keyline or tone line.
 - [ ] Grammar order intact; one tag; one hero; one backdrop.
-- [ ] State shapes, spec tables, telex and hatch used where relevant.
+- [ ] State shapes, spec tables, telex and hatch used where relevant; every clock time 12-hour with AM or PM.
 - [ ] Slides linear and continuous, state changes stepped, all off under reduced motion; no horizontal scroll at 390 px.
 
 If a need is not covered, extrapolate from the alphabet (cut plate, tag, nested bar, slash, hazard, notch frame, hard X, diamond, chevrons, brackets, cell run, wedge) rather than importing a new style, then add it to `web/shingo.css`, `ShingoKit` and the gallery together.

@@ -87,11 +87,15 @@ def seg7(text, height=48, hot="", ghost=False, cls=""):
     set at font-size = height, so their caps stand .7 × height tall. Characters at indexes in
     `hot` print in coral. Static readouts set on the figures' own widths; readouts that tick
     (cls "live-down" / "live-up", or "sg-fig--tab") take the tabular figures in fixed .84em cells
-    so the value never jumps. (The name stays for compatibility: the seven-segment face is retired.)"""
+    so the value never jumps. A clock time ends in " AM" or " PM" (clocks are 12-hour): the marker is set
+    small on the baseline after the figures. (The name stays for compatibility: the seven-segment face is retired.)"""
     hs = set(hot.split(",")) if hot else set()
+    label, mer = text, ""
+    if text[-3:] in (" AM", " PM"):
+        text, mer = text[:-3], f'<i class="sg-mer">{text[-2:]}</i>'
     cells = "".join(f'<b class="{"hot" if str(i) in hs else ""}{" p" if not ch.isdigit() else ""}">{ch}</b>' for i, ch in enumerate(text))
-    return (f'<span class="sg-fig {cls}" data-hot="{hot}" role="img" aria-label="{text}" '
-            f'style="font-size:{height:.0f}px">{cells}</span>')
+    return (f'<span class="sg-fig {cls}" data-hot="{hot}" role="img" aria-label="{label}" '
+            f'style="font-size:{height:.0f}px">{cells}{mer}</span>')
 
 readout = seg7
 
@@ -329,7 +333,7 @@ def _m_dip():
 def _m_barbs():
     o = []
     speeds = [10, 15, 25, 35, 50, 30]
-    hours = ["14", "15", "16", "17", "18", "19"]
+    hours = ["2 PM", "3 PM", "4 PM", "5 PM", "6 PM", "7 PM"]
     for i, (v, h) in enumerate(zip(speeds, hours)):
         x = 26 + i * 58
         col = "var(--coral)" if v >= 50 else "currentColor"
@@ -342,7 +346,7 @@ def _m_barbs():
             o.append(f'<path d="M{x} {y+16}L{x+16} {y}" stroke="{col}" stroke-width="2.5"/>'); y += 8; rem -= 10
         if rem >= 5:
             o.append(f'<path d="M{x} {y+16}L{x+8} {y+8}" stroke="{col}" stroke-width="2.5"/>')
-        o.append(f'<text x="{x}" y="106" text-anchor="middle" class="xp-m" font-size="8.5" fill="var(--ground-dim)">{h}:00</text>')
+        o.append(f'<text x="{x}" y="106" text-anchor="middle" class="xp-m" font-size="8.5" fill="var(--ground-dim)">{h}</text>')
         o.append(f'<text x="{x+12}" y="84" class="xp-m" font-size="8.5" fill="currentColor">{v}</text>')
     return o
 
@@ -647,7 +651,8 @@ def _xp_slash():
     o.append(f'<polygon points="{_chamf(200, 260, 162, 74, 18)}" fill="var(--ground)"/>')
     o.append(f'<polygon points="{_chamf(200, 260, 162, 74, 18)}" fill="none" stroke="var(--ground-hi)" stroke-width="1.5"/>')
     # SVG text, not seg7(): the readout's HTML spans would break the parser out of the <svg>
-    o.append('<text x="56" y="290" class="xp-d" font-size="70" fill="var(--ground-hi)">09<tspan fill="var(--coral)">:</tspan>41</text>')
+    o.append('<text x="56" y="290" class="xp-d" font-size="70" fill="var(--ground-hi)">9<tspan fill="var(--coral)">:</tspan>41</text>'
+             '<text x="235" y="290" class="xp-t" font-size="19" fill="var(--ground-hi)">AM</text>')
     o.append('<text x="56" y="210" class="xp-m" font-size="9" fill="var(--ground-dim)">LOCAL TIME · LIS</text>')
     return _xp_frame("03", "SLASH", "斜線", "ONE ANGLE · RISING LEFT TO RIGHT", "".join(o))
 
@@ -753,7 +758,7 @@ def explorations():
     <figure><div class="mo"><div class="cells cells--tall mo-cells">{cells}</div><div class="sg-mono mo-lbl">SYNCING RELAYS</div></div><figcaption><b>Cell fill</b><span>Indeterminate progress. Cells fill in order, then reset.</span></figcaption></figure>
     <figure><div class="mo"><svg class="mo-scope" viewBox="0 0 200 200"><use href="#g-scope"/><g class="mo-sweep"><polygon points="100,100 196,100 190,72" fill="var(--coral)"/></g></svg></div><figcaption><b>Step sweep</b><span>Scanning. The sweep turns in eight 45° steps.</span></figcaption></figure>
     <figure><div class="mo"><div class="hazard hazard--run" style="width:76%"></div><div class="sg-mono mo-lbl">WRITING FIRMWARE<i class="caret"></i></div></div><figcaption><b>March</b><span>Busy. Hazard stripes march along the one diagonal.</span></figcaption></figure>
-    <figure><div class="mo mo-wipe" style="position:relative"><div class="mo-view"><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Protected</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">SINCE 08:14 · LIS-04</div></div><div class="mo-view" hidden><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Run log</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">W46 · 42.6 KM</div></div><div class="mo-view" hidden><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Wallet</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">€8,214.60</div></div></div><figcaption><b>Print wipe</b><span>Between views a hazard band slides across on the diagonal, and the new title resolves from glyph noise.</span></figcaption></figure>
+    <figure><div class="mo mo-wipe" style="position:relative"><div class="mo-view"><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Protected</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">SINCE 8:14 AM · LIS-04</div></div><div class="mo-view" hidden><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Run log</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">W46 · 42.6 KM</div></div><div class="mo-view" hidden><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Wallet</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">€8,214.60</div></div></div><figcaption><b>Print wipe</b><span>Between views a hazard band slides across on the diagonal, and the new title resolves from glyph noise.</span></figcaption></figure>
     <figure><div class="mo"><div style="display:grid;gap:6px;justify-items:center">{seg7("02:47", 54, "2", cls="live-down")}<span class="sg-mono mo-lbl" style="color:var(--ground-dim)">ROUND 3 · WORK</span></div></div><figcaption><b>Live readout</b><span>Readouts re-render digit by digit: timers count, counters climb, coordinates drift.</span></figcaption></figure>
   </div>
 </section>'''

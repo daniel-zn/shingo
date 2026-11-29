@@ -99,7 +99,7 @@ S['B'] = fig('B', 'Passcode', 'Lock tumblers align on the shear line as digits g
 
 # ---------------------------------------------------------------- C dashboard
 S['C'] = fig('C', 'Dashboard', 'Status as the title. The hero is the tunnel backdrop, cut plates receding to a coral core, with uptime set large. 保護中 means protected.', utility(f'''
-      {mast('Protected', 'since 08:14', 'lis-04', jp('保護中'))}
+      {mast('Protected', 'since 8:14 AM', 'lis-04', jp('保護中'))}
       <div class="u-hero u-hero--pad" style="height:212px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end"><div class="t-right"><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Tunnel uptime</div><div class="sg-display" style="font-size:52px;color:var(--ground-hi);margin-top:6px">82%</div></div></div>
       {DIV}
       <section class="u-body">
@@ -144,8 +144,8 @@ S['E'] = fig('E', 'Wallet', 'The card is the one plate: solid print with securit
         <div><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Available balance</div><div class="sg-num" style="font-size:40px;margin-top:6px;color:var(--ground-hi)">€8,214.60</div></div>
         <div class="itabs"><button type="button">Week</button><button type="button" aria-pressed="true">Month</button><button type="button">Year</button></div>
         <div>
-          <div class="row"><svg width="18" height="18" style="color:var(--coral)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Night Train Co.</span><span class="sg-mono">TRAVEL · 14:02</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">−€118.00</span></div>
-          <div class="row"><svg width="18" height="18" style="transform:rotate(180deg);color:var(--ground-hi)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Salary · Nov</span><span class="sg-mono">INCOME · 09:00</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">+€3,940.00</span></div>
+          <div class="row"><svg width="18" height="18" style="color:var(--coral)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Night Train Co.</span><span class="sg-mono">TRAVEL · 2:02 PM</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">−€118.00</span></div>
+          <div class="row"><svg width="18" height="18" style="transform:rotate(180deg);color:var(--ground-hi)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Salary · Nov</span><span class="sg-mono">INCOME · 9:00 AM</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">+€3,940.00</span></div>
         </div>
       </section>''', tab=tabbar([('i-wallet', 'wallet'), ('i-spend', 'spend'), ('i-send', 'send'), ('i-me', 'me')], 0)))
 
@@ -188,7 +188,7 @@ S['G'] = fig('G', 'Radar scan', 'An octagonal scope in a cut frame is the hero. 
       </section>''', tab=tabbar(TAB_VPN, 2)))
 
 # ---------------------------------------------------------------- H inbox
-rows = [('LS', 'Lena Sato', 'ROUTE MAP FOR FRIDAY IS ATTACHED', '09:12', True, ''), ('OP', 'Ops desk', 'KEY ROTATION COMPLETE · 3 DEVICES', '08:40', True, ''),
+rows = [('LS', 'Lena Sato', 'ROUTE MAP FOR FRIDAY IS ATTACHED', '9:12 AM', True, ''), ('OP', 'Ops desk', 'KEY ROTATION COMPLETE · 3 DEVICES', '8:40 AM', True, ''),
         ('RK', 'Rui Kemp', 'OK — SEE YOU AT THE NORTH GATE', 'MON', False, ''), ('09', 'Unit 09', 'WEEKLY REPORT · 14 PAGES', 'SUN', False, ' av--line'),
         ('AM', 'Ada Mensah', 'PHOTOS FROM THE FIELD TRIP', 'SAT', False, '')]
 rowhtml = ''.join(f'<div class="row"><span class="av{c}">{i}</span><span><span class="sg-label" style="display:block">{n}</span><span class="sg-mono">{m}</span></span>'
@@ -235,14 +235,14 @@ S['J'] = fig('J', 'ID credential', 'The badge is the hero plate: a cut fingerpri
 # ---------------------------------------------------------------- K alert
 S['K'] = fig('K', 'Alert sheet', 'Interruptions get the only large coral surface: a sheet with a 45° cut corner and a hazard strip. Nothing else competes.', f'''<div class="phone"><div class="scr u tex">
       {SB}
-      {mast('Protected', 'since 08:14', 'lis-04', jp('保護中'))}
+      {mast('Protected', 'since 8:14 AM', 'lis-04', jp('保護中'))}
       <div class="u-hero u-hero--pad" style="height:212px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end"><div class="t-right"><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Tunnel uptime</div><div class="sg-display" style="font-size:52px;color:var(--ground-hi);margin-top:6px">82%</div></div></div>
       {DIV}
       <section class="u-body"></section>
       <i class="dim" style="position:absolute;inset:0;z-index:5"></i>
       <div class="u-sheet" style="z-index:10">
         <div class="hazard" style="--hz:#0c0c0a;margin-right:40px"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><svg width="44" height="44"><use href="#g-warn"/></svg><span class="sg-mono t-right">ERR 0X09<br>14:22:07</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><svg width="44" height="44"><use href="#g-warn"/></svg><span class="sg-mono t-right">ERR 0X09<br>2:22:07 PM</span></div>
         <h3 class="sg-wordmark" style="margin:0;font-size:22px">Connection<br>dropped</h3>
         <p class="sg-mono" style="margin:0;font-size:12px;line-height:1.5">LISBON-04 STOPPED RESPONDING. THE KILL SWITCH HAS PAUSED ALL TRAFFIC UNTIL YOU RECONNECT OR PICK ANOTHER SERVER.</p>
         <button class="btn btn--ink btn--block" type="button">Reconnect</button>
@@ -327,7 +327,7 @@ S['N'] = fig('N', 'Lock screen', 'The manifesto, after reference 2: the only pla
       {SB}
       <div style="top:64px;left:28px;right:28px;display:flex;flex-direction:column;gap:11px;color:var(--ground-hi)">
         <div style="display:flex;align-items:flex-end;gap:8px"><span class="u-code" style="position:static">SK·09·LIS</span><span class="sg-display" style="font-size:54px">AXIOM</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sg-fr" style="font-size:14px">lundi 16 novembre</span><span class="sg-num" style="font-size:14px">9:41</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sg-fr" style="font-size:14px">lundi 16 novembre</span><span class="sg-num" style="font-size:14px">9:41<i class="sg-mer">AM</i></span></div>
         <div style="display:flex;gap:14px;align-items:center"><div class="slab-cut" style="flex:1;height:56px"></div><svg width="58" height="58" style="color:var(--ground-hi)"><use href="#g-reg"/></svg></div>
         <div class="yearspan sg-num" style="font-size:21px">20<i></i>26</div>
         <div style="display:grid;gap:3px">
@@ -401,7 +401,7 @@ S['U'] = fig('U', 'Route', 'A street map drawn on the system grid: streets run l
       <div class="u-hero u-hero--pad"><div class="chamfer brackets map"><svg class="cmp" viewBox="0 0 80 82" aria-hidden="true" style="position:absolute;left:12px;top:12px;width:58px;height:60px;inset:auto;z-index:1;color:var(--ground-hi)"><use href="#g-m-compass"/></svg><svg viewBox="0 0 342 236" preserveAspectRatio="none" aria-hidden="true"><g stroke="var(--ground-3)" stroke-width="1.2"><path d="M0 40H342"/><path d="M0 96H342"/><path d="M0 160H342"/><path d="M0 210H342"/><path d="M52 0V236"/><path d="M128 0V236"/><path d="M206 0V236"/><path d="M286 0V236"/><path d="M-20 236L236 -20"/><path d="M110 256L366 0"/></g><polygon points="214,104 280,104 280,150 228,150 214,136" fill="var(--ground-2)"/><polygon points="60,170 112,170 112,204 74,204 60,190" fill="var(--ground-2)"/><polyline points="24,212 92,212 148,156 210,156 270,96 318,96" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linejoin="miter"/><rect x="18" y="206" width="12" height="12" fill="var(--ground-hi)" transform="rotate(45 24 212)"/><rect x="311" y="89" width="14" height="14" fill="var(--coral)" transform="rotate(45 318 96)"/><text x="30" y="232" class="xp-m" font-size="8.5" fill="var(--ground-dim)">ALFAMA</text><text x="232" y="128" class="xp-m" font-size="8.5" fill="var(--ground-dim)">PARK</text><text x="270" y="82" class="xp-m" font-size="8.5" fill="var(--ground-hi)">NORTH GATE</text></svg></div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body">
-        <div class="stats3"><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Distance</span><b class="sg-num">4.8 km</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Arrive</span><b class="sg-num">10:22</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Climb</span><b class="sg-num">+96 m</b></div></div>
+        <div class="stats3"><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Distance</span><b class="sg-num">4.8 km</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Arrive</span><b class="sg-num">10:22<i class="sg-mer">AM</i></b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Climb</span><b class="sg-num">+96 m</b></div></div>
         <div class="spec spec--ground"><span>Next</span><i></i><span>"/" onto Rua da Sé · 200 m</span></div>
         <button class="btn btn--coral btn--block" type="button">Start route<svg><use href="#g-i-send"/></svg></button>
       </section>""", tab=tabbar([('i-today', 'today'), ('i-log', 'log'), ('i-routes', 'routes'), ('i-me', 'me')], 2)))
@@ -412,10 +412,10 @@ S['V'] = fig('V', 'Thread', 'Messages as cut plates: incoming in outline, outgoi
       <div class="u-div div-slash" style="margin-top:20px"></div>
       <section class="u-body u-body--end">
         <div class="thread">
-          <div class="msg msg--in chamfer">Route map for Friday is attached. North gate at 10:30?<small>09:12 · AES-256</small></div>
-          <div class="msg msg--out">Works. I'll bring the second key.<small>09:14 · read</small></div>
-          <div class="msg msg--in chamfer">Relay 3 was slow yesterday. Take the Alfama route.<small>09:15</small></div>
-          <div class="msg msg--out">Copied. Leaving at 10:05.<small>09:16 · sent</small></div>
+          <div class="msg msg--in chamfer">Route map for Friday is attached. North gate at 10:30 AM?<small>9:12 AM · AES-256</small></div>
+          <div class="msg msg--out">Works. I'll bring the second key.<small>9:14 AM · read</small></div>
+          <div class="msg msg--in chamfer">Relay 3 was slow yesterday. Take the Alfama route.<small>9:15 AM</small></div>
+          <div class="msg msg--out">Copied. Leaving at 10:05 AM.<small>9:16 AM · sent</small></div>
           <div class="typing"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
         </div>
         <div class="composer" style="margin-top:auto"><div class="chamfer">Message · sealed</div><button class="btn btn--coral btn--icon" type="button" aria-label="Send"><svg><use href="#g-i-send"/></svg></button></div>
@@ -425,7 +425,7 @@ S['V'] = fig('V', 'Thread', 'Messages as cut plates: incoming in outline, outgoi
 S['W'] = fig('W', 'Conditions', 'A big figure temperature over rain bands, wind and humidity as cell runs, wind barbs for the next six hours, and ice as the one fault lamp.', utility(f"""
       {mast('Conditions', '<span class="sg-fr">conditions extérieures</span>', 'lis', meta('17<br>NOV'))}
       <div class="u-hero u-hero--pad"><div style="display:flex;align-items:flex-start;gap:10px">{seg7("-04", 96)}<span class="sg-cap" style="font-size:16px;color:var(--ground-hi);padding-top:6px">°C</span></div>
-        <div class="sg-mono" style="margin-top:10px;color:var(--ground-dim)">FEELS -09 · DEW -07 · SLEET FROM 14:00</div></div>
+        <div class="sg-mono" style="margin-top:10px;color:var(--ground-dim)">FEELS -09 · DEW -07 · SLEET FROM 2 PM</div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body u-body--end">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -441,7 +441,7 @@ S['W'] = fig('W', 'Conditions', 'A big figure temperature over rain bands, wind 
 S['X'] = fig('X', 'Live activity', 'The system surfaces in the same print: an expanded Dynamic Island and a Live Activity plate tracking a transfer, with slash steps and a figure countdown.', f"""<div class="phone"><div class="scr tex">
       <svg class="sg-bg" aria-hidden="true"><use href="#g-bg-ramp"/></svg>
       <div class="island-x"><svg width="18" height="18" style="color:var(--coral)"><use href="#g-mark"/></svg><span class="sg-mono" style="color:#dcdfd5">SENDING €240 · LENA SATO</span><span class="sg-num" style="font-size:16px;color:#dcdfd5">0:12</span></div>
-      <div style="top:150px;left:0;right:0;text-align:center;color:var(--ground-hi)"><div class="sg-fr" style="font-size:16px">mardi 17 novembre</div><div class="sg-display" style="font-size:92px;margin-top:8px">09:41</div></div>
+      <div style="top:150px;left:0;right:0;text-align:center;color:var(--ground-hi)"><div class="sg-fr" style="font-size:16px">mardi 17 novembre</div><div class="sg-display" style="font-size:92px;margin-top:8px">9:41<i class="sg-mer">AM</i></div></div>
       <div class="la">
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="sg-wordmark" style="font-size:14px">Axiom · transfer</span><span class="sg-mono">Nº 0917</span></div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="sg-cap" style="font-size:10px">Arrives in</div>{seg7("00:12", 32, "2", cls="live-down")}</div><div class="t-right"><div class="sg-cap" style="font-size:10px">To Lena Sato</div><div class="sg-num" style="font-size:26px">€240.00</div></div></div>
@@ -477,7 +477,7 @@ S['Y'] = fig('Y', 'Briefing', 'Field-operations print: the unit code in block le
       <div class="u-div hazard"></div>
       <section class="u-body u-body--end" style="gap:14px">
         <div class="smx"><div><b>System verified</b><span>Status – active</span></div><div><b>Protocol synced</b><span>Status – stable</span></div><div><b>Unit calibrated</b><span>Status – online</span></div><div><b>Relay certified</b><span>Status – operational</span></div></div>
-        <p class="sg-mono" style="margin:0;line-height:1.75;color:var(--on-ground)">TEAM <span class="redact" style="width:46px"></span> MOVES AT 10:05 VIA THE ALFAMA ROUTE. KEYS ROTATE AT <span class="redact" style="width:34px"></span>. RELAY 3 STAYS <span class="redact" style="width:62px"></span> UNTIL CLEARED.</p>
+        <p class="sg-mono" style="margin:0;line-height:1.75;color:var(--on-ground)">TEAM <span class="redact" style="width:46px"></span> MOVES AT 10:05 AM VIA THE ALFAMA ROUTE. KEYS ROTATE AT <span class="redact" style="width:34px"></span>. RELAY 3 STAYS <span class="redact" style="width:62px"></span> UNTIL CLEARED.</p>
         <div class="banner"><span>Signal integration</span><span>----</span><span>Relay ops</span></div>
         <div class="restrict" style="margin-top:auto">Internal use only / authorized personnel / LIS – 2026</div>
       </section>"""))

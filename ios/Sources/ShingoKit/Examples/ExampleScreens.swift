@@ -76,7 +76,7 @@ public struct DashboardExample: View {
 
     public var body: some View {
         SGUtilityScreen("Protected",
-                        span: (Text("since 08:14"), Text("lis-04")),
+                        span: (Text("since 8:14 AM"), Text("lis-04")),
                         tag: .japanese("保護中"), backdrop: .tunnel) {
             // the tunnel backdrop is the hero; uptime is set large beside it
             VStack(alignment: .trailing, spacing: 6) {

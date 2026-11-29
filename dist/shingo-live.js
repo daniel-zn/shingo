@@ -10,7 +10,8 @@
    Scope: .scr (phone screen), .con (console) or any element with data-sg-live.
    Decode: regions decode on arrival (.scr, .con, [data-sg-live], [data-decode-view]); controls on hover;
    values on change ([data-decode-change]); opt a node out with [data-no-decode].
-   API: window.shingo.{telex(stack, state, msg, time), wipe(el, fn), scramble(region), decode(el, weight), decodeOnChange(el)}. */
+   Clock times are 12-hour ("9:41 AM"); timers and countdowns keep mm:ss.
+   API: window.shingo.{telex(stack, state, msg, time), clock(date), wipe(el, fn), scramble(region), decode(el, weight), decodeOnChange(el)}. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -150,6 +151,13 @@
     scr.addEventListener('pointerleave', function () { show(null); });
   }
 
+  /* ---------- clock: times of day are 12-hour, "9:41 AM", never 24-hour ---------- */
+  function clock(d) {
+    d = d || new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    return ((h + 11) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
+  }
+
   /* ---------- telex: type a notification in ---------- */
   function telex(stack, state, msg, time) {
     var t = document.createElement('div');
@@ -165,20 +173,20 @@
     (function type() { m.textContent = msg.slice(0, ++i) + (i < msg.length ? '▮' : ''); if (i < msg.length) setTimeout(type, 14 + Math.random() * 30); else scramble(t.querySelector('.telex-t'), 'data'); })();
   }
   window.shingoTelex = telex;
-  window.shingo = { telex: telex, wipe: function (el, fn) { wipe(el, fn); }, scramble: function (el) { scrambleScreen(el); },
+  window.shingo = { telex: telex, clock: clock, wipe: function (el, fn) { wipe(el, fn); }, scramble: function (el) { scrambleScreen(el); },
     decode: function (el, weight) { scramble(el, weight); }, decodeOnChange: decodeOnChange, reduce: reduce };
   var FEED = [['ok', 'Relay 04 sealed · keys rotated'], ['warn', 'Relay 03 latency 212 ms · rerouting'], ['ok', 'Unit AX-04 firmware 4.2.1 verified'],
               ['fault', 'Relay 07 lost · kill switch engaged'], ['ok', 'Relay 07 restored · 31 ms'], ['busy', 'Syncing ledger · 7 / 10 packets']];
   document.querySelectorAll('[data-telex-feed]').forEach(function (stack) {
-    var k = 0, h = 9, mnt = 41;
-    function next() { var f = FEED[k++ % FEED.length]; mnt = (mnt + 1 + Math.floor(Math.random() * 3)) % 60; telex(stack, f[0], f[1], '0' + h + ':' + (mnt < 10 ? '0' : '') + mnt); }
+    var k = 0, at = new Date(2026, 10, 17, 9, 41);
+    function next() { var f = FEED[k++ % FEED.length]; at = new Date(at.getTime() + (1 + Math.floor(Math.random() * 3)) * 60000); telex(stack, f[0], f[1], clock(at)); }
     next(); next();
     if (!reduce) setInterval(next, 3200);
   });
   document.querySelectorAll('[data-telex-send]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var stack = document.getElementById(btn.getAttribute('data-telex-send')), f = FEED[Math.floor(Math.random() * FEED.length)], d = new Date();
-      telex(stack, f[0], f[1], (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes());
+      telex(stack, f[0], f[1], clock(d));
     });
   });
   /* steppers and spec-table selection */

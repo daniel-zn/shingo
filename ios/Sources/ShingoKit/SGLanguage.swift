@@ -129,7 +129,7 @@ public struct ManifestoExample: View {
                 HStack {
                     Text("lundi 16 novembre").sgFR(14)
                     Spacer()
-                    Text("9:41").sgNumber(14)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) { Text("9:41").sgNumber(14); Text("AM").sgCap(10) }
                 }
                 HStack(spacing: 14) {
                     UnitPolygon([.init(x: 0, y: 0), .init(x: 1, y: 0), .init(x: 1, y: 0.71), .init(x: 0.95, y: 1), .init(x: 0, y: 1)])

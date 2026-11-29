@@ -62,7 +62,7 @@ One spec. Everything in the repo follows it, and anything new must too.
 **Patterns**
 
 15. **States have shapes.** Every system state has one fixed mark, in every app: nominal is a solid square, caution is hatched, fault is a coral X, offline is a dim X and syncing is a marching hatch. Never signal state by colour alone.
-16. **Data is a spec sheet.** Lists are spec tables: coded columns (C-01…), a row index, tabular figures and the coral bar on the selected row. Form controls come from the alphabet: checkboxes are hard X boxes, radios are diamonds and steppers are cut keys.
+16. **Data is a spec sheet.** Lists are spec tables: coded columns (C-01…), a row index, tabular figures and the coral bar on the selected row. Form controls come from the alphabet: checkboxes are hard X boxes, radios are diamonds and steppers are cut keys. Clocks are 12-hour: a time of day prints as `9:41 AM` or `2 PM`, with no leading zero and never in 24-hour form; in a figure readout the AM or PM marker sits small on the baseline after the figures (`.sg-mer`). Timers, countdowns and durations are not clocks and keep `mm:ss` (`02:47`).
 17. **The machine reports.** Notifications type in like a telex (state, message, timestamp; faults take a coral edge). Loading prints as drafting hatch that slides steadily, never a shimmer or a spinner.
 18. **Beyond the phone.** Larger screens keep the grammar and add a rail: masthead across the top, readouts as the hero, the spec table as the body, a side panel for the selection, and the imprint plus ticker as the footer (see the Console section of the gallery).
 
@@ -171,7 +171,7 @@ The repo is built to be lifted into anything. Pick the route that fits.
 2. Inline the sprite once at the top of `<body>` (or fetch it and inject it), then use any glyph with `<svg><use href="#g-i-scan"/></svg>`.
 3. Put `class="tex"` on the page or app root for the striped ground, and `data-sg-live` on any region that should get the live layer (decode, readouts, HUD, wipe). Phone screens use `.scr`, desktop consoles `.con`. `data-decode-view` decodes any other element when it scrolls into view, `data-decode-change` decodes a value whenever its text changes, and `data-no-decode` opts a node out.
 4. Start from `dist/starter.html`: a masthead, readout hero, hazard divider, spec table, telex feed, form set and imprint, in both modes, responsive down to 390 px.
-5. Script hooks: `window.shingo.telex(stack, state, message, time)`, `window.shingo.wipe(el, fn)`, `window.shingo.scramble(region)` (the arrival decode), `window.shingo.decode(el, 'title'|'label'|'data'|'touch')` and `window.shingo.decodeOnChange(el)`. States are `ok`, `warn`, `fault`, `off` and `busy`.
+5. Script hooks: `window.shingo.telex(stack, state, message, time)`, `window.shingo.clock(date)` (a 12-hour time string, `9:41 AM`, for telex timestamps), `window.shingo.wipe(el, fn)`, `window.shingo.scramble(region)` (the arrival decode), `window.shingo.decode(el, 'title'|'label'|'data'|'touch')` and `window.shingo.decodeOnChange(el)`. States are `ok`, `warn`, `fault`, `off` and `busy`.
 
 **Another design tool or platform**
 
@@ -198,7 +198,7 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 - [ ] Every diagonal is "/"; cuts top-left and bottom-right; no radius, shadow, tilt or texture.
 - [ ] Wide type only; big numbers are Shingo Grid figure readouts; at most one display line that is not solid.
 - [ ] Utility screens follow the grammar: masthead → hero → divider → body → imprint.
-- [ ] States use the state shapes; lists are spec tables; loading is hatch.
+- [ ] States use the state shapes; lists are spec tables; loading is hatch; clock times are 12-hour (`9:41 AM`).
 - [ ] Slides are continuous and linear, state changes step, nothing eases, and everything stops under reduced motion.
 
 ## Use in an iOS app
@@ -214,7 +214,7 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
    ```
 3. Build screens on the grammar:
    ```swift
-   SGUtilityScreen("Protected", span: (Text("since 08:14"), Text("lis-04")), tag: .japanese("保護中")) {
+   SGUtilityScreen("Protected", span: (Text("since 8:14 AM"), Text("lis-04")), tag: .japanese("保護中")) {
        SGBar(height: 100, bleed: .leading, progress: 0.82).frame(width: 270)
    } content: {
        Toggle("Kill switch", isOn: $on).toggleStyle(SGToggleStyle())
@@ -245,6 +245,7 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 | `.slot`, `.yearspan`, `.barcode` | `SGSlot`, `YearSpan`, `Barcode` | |
 | `#g-spectrum`, `#g-scope` | `Spectrum`, `Scope` | |
 | `seg7()` → `.sg-fig` (`.live-down` / `.live-up` fixed cells), `.cells`, `.ruler` | `SGReadout` (`tabular:`), `SGCellMeter`, `SGRuler` | readouts and levels |
+| `.sg-mer`, `window.shingo.clock(date)` | `SGReadout(_:meridiem:)`, `SGClock.string(_:)` | 12-hour clocks: the AM / PM marker and the time string |
 | `.steps`, `.itabs`, `.caution`, `.stamp` | `SGSteps`, `SGIndexTabs`, `SGCaution`, `SGStamp` | |
 | `.ticket`, `.keycap`, `.rocker`, `.dataplate` | `SGTicket`, `SGKeycapStyle`, `SGRockerStyle`, `SGDataPlate` | |
 | `.marks`, `.colorbar`, `.ticker`, `.bootlog`, `.lamps` | `.printMarks()`, `SGColorBar`, `SGTicker`, `SGBootLog`, `SGLamps` | |
