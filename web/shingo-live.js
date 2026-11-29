@@ -99,8 +99,8 @@
   }
   var DECODE = [
     ['title', '.u-title, .sg-display, .sech h2'],
-    ['label', '.u-label > span, .nframe > b, .smx b, .u-code, .stable th, .u-foot b, .tabbar a, .con-rail a span, .inst h3 > span:first-child, .alpha-h .sg-cap, .sech-code, .coords > span, .dcall > b, .optrow, .btn, .keycap > span, [data-decode="label"]'],
-    ['data', '.sech .spaced, .alpha-h > .sg-mono, .dcall dd, .vstamp, .inst h3 > span:last-child, .u-span > span, .u-meta, .spec > span, .stable td.n, .stable td b, .stable td .sg-mono, .smx span, .u-foot span, .state, .nframe .sg-num, [data-decode="data"]']
+    ['label', '.u-label > span, .nframe > b, .smx b, .u-code, .stable th, .u-foot b, .tabbar a, .con-rail a span, .inst h3 > span:first-child, .alpha-h .sg-cap, .sech-code, .coords > span, .dcall > b, .optrow, .btn, .keycap > span, details.disclosure > summary, .arow-head, .codebox__label, [data-decode="label"]'],
+    ['data', '.sech .spaced, .alpha-h > .sg-mono, .dcall dd, .vstamp, .inst h3 > span:last-child, .u-span > span, .u-meta, .spec > span, .stable td.n, .stable td b, .stable td .sg-mono, .smx span, .u-foot span, .state, .nframe .sg-num, .toast__tag, .codebox__tag, .codebox__note, [data-decode="data"]']
   ];
   // decode everything in a region on arrival, top to bottom, staggered by weight then document order
   function scrambleScreen(scr) {
@@ -127,7 +127,7 @@
   }
 
   /* ---------- HUD reticle ---------- */
-  var HUD_T = '.stable tbody tr, .stats3 > div, .nframe, .zones > .cells, .row, .set, .dataplate, .ticket, .pcard, .chamfer.scope, .smx > div, .lamps, .keypad .key, .map';
+  var HUD_T = '.stable tbody tr, .stats3 > div, .nframe, .zones > .cells, .row, .set, .dataplate, .ticket, .pcard, .chamfer.scope, .smx > div, .lamps, .keypad .key, .map, .codebox, .toast';
   function label(el) {
     var t = (el.getAttribute('data-hud') || el.innerText || '').replace(/\s+/g, ' ').trim().toUpperCase();
     return t.length > 34 ? t.slice(0, 33) + '…' : t;
@@ -255,6 +255,35 @@
       tile.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   });
+  /* action lists: single active row + arrow-key navigation */
+  document.querySelectorAll('.arow-list').forEach(function (list) {
+    function activate(row, focus) {
+      list.querySelectorAll('.arow').forEach(function (x) { x.removeAttribute('aria-current'); x.classList.remove('is-active'); });
+      row.setAttribute('aria-current', 'true');
+      if (focus) row.focus();
+      scramble(row, 'touch');
+    }
+    list.addEventListener('click', function (e) { var r = e.target.closest('.arow'); if (r && list.contains(r)) activate(r, false); });
+    list.addEventListener('keydown', function (e) {
+      var rows = Array.prototype.slice.call(list.querySelectorAll('.arow')), i = rows.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); activate(rows[(i + 1) % rows.length], true); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activate(rows[(i - 1 + rows.length) % rows.length], true); }
+      else if (e.key === 'Home') { e.preventDefault(); activate(rows[0], true); }
+      else if (e.key === 'End') { e.preventDefault(); activate(rows[rows.length - 1], true); }
+    });
+  });
+  /* toast demo cycle */
+  var TOASTS = [['SYNC', 'Relay 04 sealed · keys rotated'], ['LINK', 'Handshake verified · session active'], ['UNIT', 'Firmware 4.2.1 checksum nominal']];
+  document.querySelectorAll('[data-toast-cycle]').forEach(function (btn) {
+    var k = 0;
+    btn.addEventListener('click', function () {
+      var box = document.getElementById(btn.getAttribute('data-toast-cycle')); if (!box) return;
+      var item = TOASTS[++k % TOASTS.length], tag = box.querySelector('.toast__tag'), msg = box.querySelector('.toast__msg');
+      if (tag) { tag.textContent = item[0]; scramble(tag, 'touch'); }
+      if (msg) msg.textContent = item[1];
+    });
+  });
 
   /* ---------- wire up ---------- */
   document.querySelectorAll('.scr, .con, [data-sg-live]').forEach(function (scr) {
@@ -269,7 +298,7 @@
   /* touch: controls re-decode their label under a fine pointer; values marked data-decode-change decode when they change */
   if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('pointerover', function (e) {
-      var el = e.target.closest && e.target.closest('.btn, .keycap, .tabbar a, .con-rail a, .chip, .seg button');
+      var el = e.target.closest && e.target.closest('.btn, .keycap, .tabbar a, .con-rail a, .chip, .seg button, details.disclosure > summary');
       if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) scramble(el, 'touch');
     });
   }

@@ -789,7 +789,7 @@ def spec_table(rows, selected=1):
 
 
 def patterns():
-    return f'''  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Patterns for any app</span><span class="sg-mono">state language · spec tables · form set · telex · skeletons · every one is live</span></div>
+    return f'''  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Patterns for any app</span><span class="sg-mono">state language · spec tables · form set · telex · skeletons · toast · disclosure · code callout · action list · every one is live</span></div>
   <div class="insts">
     <div class="inst inst--wide"><h3><span>State language</span><span>.state · SGState</span></h3><p>Every system state has one fixed shape, so any app reads the same: nominal is a solid square, caution is hatched, fault is a coral X, offline is a dim X, and busy marches.</p>
       <div class="demo" style="display:block"><div class="spec spec--ground statekey"><span class="state state--ok">Nominal</span><span class="sk-shape">solid square · print</span><i></i><span>running as specified</span><span class="state state--warn">Caution</span><span class="sk-shape">hatched square · print</span><i></i><span>degraded, still working</span><span class="state state--fault">Fault</span><span class="sk-shape">hard X · coral</span><i></i><span>stopped, needs action</span><span class="state state--off">Offline</span><span class="sk-shape">hard X · dim</span><i></i><span>not reporting</span><span class="state state--busy">Syncing</span><span class="sk-shape">marching hatch</span><i></i><span>work in progress</span></div></div></div>
@@ -809,6 +809,22 @@ def patterns():
       <div class="demo" style="display:grid;gap:10px"><div class="telex-stack" id="pf-telex" data-telex-feed></div><button class="btn btn--sm" type="button" data-telex-send="pf-telex">Send telex</button></div></div>
     <div class="inst"><h3><span>Skeleton</span><span>.skel · SGSkeleton</span></h3><p>While data loads, blocks print as drafting hatch, sliding steadily rather than shimmering.</p>
       <div class="demo" style="display:grid;gap:10px"><i class="skel skel--t skel--run"></i><i class="skel skel--run"></i><i class="skel skel--run" style="width:80%"></i><i class="skel skel--b skel--run"></i></div></div>
+    <div class="inst"><h3><span>Toast</span><span>.toast · SGToast</span></h3><p>Compact cut-plate notice for transient confirmations. Carries a coral left bar and crisp message copy, quieter than a full telex.</p>
+      <div class="demo" style="display:grid;gap:10px"><div class="toast" id="pf-toast" role="status"><span class="toast__tag">SYNC</span><span class="toast__msg">Relay 04 sealed · keys rotated</span></div><button class="btn btn--sm" type="button" data-toast-cycle="pf-toast">Cycle notice</button></div></div>
+    <div class="inst"><h3><span>Disclosure</span><span>details.disclosure · SGDisclosure</span></h3><p>Collapsible cut-plate card with a mechanical marker, uppercase title and optional status tag. Steps open and shut with no easing.</p>
+      <div class="demo" style="display:grid;gap:8px"><details class="disclosure" open><summary><span>Relay pairing</span><span class="disclosure__tag">Linked</span></summary><div class="disclosure__body">Paired to sector 04 via sealed key exchange. Rotate keys to issue a new handshake.</div></details>
+        <details class="disclosure"><summary><span>Failover route</span><span class="disclosure__tag">Standby</span></summary><div class="disclosure__body">Automatic reroute through Porto (relay 07) when primary latency exceeds 180 ms.</div></details></div></div>
+    <div class="inst"><h3><span>Code callout</span><span>.codebox · SGCodeCallout</span></h3><p>Framed cut-plate display for verification and pairing codes: micro-label above wide-tracked tabular figures in Shingo Grid Heavy.</p>
+      <div class="demo" style="display:block"><div class="codebox"><div class="codebox__head"><span class="codebox__label">Verification code</span><span class="codebox__tag">Unit AX-04</span></div><output class="codebox__code">482 917</output><span class="codebox__note">Single use · expires in 04:59</span></div></div></div>
+    <div class="inst"><h3><span>Action list</span><span>.arow-list .arow · SGActionList</span></h3><p>Scrollable cut-plate panel with numbered headers and focusable rows. Active or keyboard-focused rows invert to print with a coral bar. Click or use arrow keys.</p>
+      <div class="demo" style="display:block"><div class="arow-list" role="group" aria-label="System actions" style="--max-h:174px"><div class="arow-list__scroll">
+        <div class="arow-head"><span>01</span>Routing</div>
+        <button class="arow" type="button"><span class="arow__label">Primary relay</span><span class="arow__val">LIS-04</span><svg class="arow__chev" aria-hidden="true"><use href="#g-chev"/></svg></button>
+        <button class="arow" type="button" aria-current="true"><span class="arow__label">Kill switch</span><span class="arow__val">Engaged</span><svg class="arow__chev" aria-hidden="true"><use href="#g-chev"/></svg></button>
+        <div class="arow-head"><span>02</span>Unit</div>
+        <button class="arow" type="button"><span class="arow__label">Firmware</span><span class="arow__val">4.2.1</span><svg class="arow__chev" aria-hidden="true"><use href="#g-chev"/></svg></button>
+        <button class="arow" type="button"><span class="arow__label">Diagnostics</span><span class="arow__val">Nominal</span><svg class="arow__chev" aria-hidden="true"><use href="#g-chev"/></svg></button>
+      </div></div></div></div>
   </div>
 '''
 

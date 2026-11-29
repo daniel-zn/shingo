@@ -140,7 +140,7 @@ ios/                          Swift package "ShingoKit" (iOS 17+), all colours d
   Sources/ShingoKit/SGLive.swift        SGHaptics, SGScrambleText, SGLiveCountdown, sgHazardWipe transition, sgHUD readout
   Sources/ShingoKit/SGScreen.swift      SGUtilityScreen, SGCode: the screen grammar
   Sources/ShingoKit/SGInstruments.swift  SGSegDisplay, SGCellMeter, SGRuler, SGSteps, SGIndexTabs, SGCaution, SGStamp, SGTicket, SGKeycapStyle, SGRockerStyle, SGDataPlate, SGSpecRow, SGMatrixCode, .printMarks(), SGColorBar, SGTicker, SGBootLog, SGLamps, SGBlueprint, SGCallout, SGWave
-  Sources/ShingoKit/SGPatterns.swift    SGState, SGSpecTable, SGXCheckboxStyle, SGDiamondRadio, SGStepper, SGSearchField, SGTelex, SGSkeleton
+  Sources/ShingoKit/SGPatterns.swift    SGState, SGSpecTable, SGXCheckboxStyle, SGDiamondRadio, SGStepper, SGSearchField, SGTelex, SGSkeleton, SGToast, SGDisclosure, SGCodeCallout, SGActionList, SGActionSection, SGActionRow
   Sources/ShingoKit/SGLanguage.swift    VerticalText, Hanko, HazardBar, ChevronStack, YearSpan, ManifestoExample
   Sources/ShingoKit/Examples/           LaunchExample, DashboardExample, IntervalExample with light/dark #Previews
   Sources/ShingoKit/Resources/Fonts/    Shingo Grid (7 files, MIT) and IBM Plex Mono (SIL OFL)
@@ -225,8 +225,6 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
    ```
 4. For static art, drag `assets/svg/*.svg` into an asset catalog and tick **Preserve Vector Data**. Single-colour glyphs render as template images, so tint them in code. For multi-colour ones (`scope`), set Appearances to Any/Dark and drop the `-light` file into Any and the `-dark` file into Dark.
 
-> The Swift sources were written against the iOS 17 SwiftUI API but have **not been compiled yet**. The build environment had no Swift toolchain. Expect a few small fixes on the first Xcode build.
-
 ## Web → SwiftUI map
 
 | Web | SwiftUI | Notes |
@@ -266,6 +264,10 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 | `.sg-fader-plate` (`.sg-slider`) | `SGFaderPlate` (`SGSlider`) | linear cut-plate slider with reticle thumb, scale ticks, tap-to-mute coral badge |
 | `.sg-cluster` | `SGSplitCluster` | 52% primary top cut-plate over two 48% secondary plates, 6 px gutter |
 | `.sg-standby` (`.sg-standby--night`, `--full`) | `SGStandbyCover` | dimmed dark/night diagonal-stripe standby cover, 12-hour clock, optional coral alert |
+| `.toast` | `SGToast` | compact cut-plate transient notice with coral left bar |
+| `details.disclosure` | `SGDisclosure` | collapsible cut-plate card with mechanical `▸`/`▾` marker |
+| `.codebox` | `SGCodeCallout` | framed cut-plate pairing / verification code in wide tabular figures |
+| `.arow-list`, `.arow-head`, `.arow` | `SGActionList`, `SGActionSection`, `SGActionRow` | clipped scrollable cut-plate panel; active/focused row inverts to print + coral bar |
 | decode (`data-decode-view`, `data-decode-change`, `data-no-decode`), `.live-*`, `.sg-wipe`, `.sg-hud` | `SGScrambleText(_:weight:delay:)`, `SGLiveCountdown`, `.sgHazardWipe`, `.sgHUD` | the live layer |
 
 ## Three languages
@@ -282,7 +284,7 @@ Shingō started from two references: a sage and coral poster (palette, striped g
 
 ## SwiftUI coverage
 
-ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
+ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton, toast, disclosure plate, code callout, action list). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
 
 ## Fonts
 
