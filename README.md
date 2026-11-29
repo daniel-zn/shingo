@@ -84,14 +84,15 @@ One spec. Everything in the repo follows it, and anything new must too.
 
 ![console](docs/dark/console.png)
 
-## Light and dark
+## Light, dark and night
 
 | | ground (striped) | print | plates | signal |
 |---|---|---|---|---|
 | **Dark** | ink `#0b0b0a` | bone `#dcdfd5` | bone, text knocked out | coral `#ff715e` (text `#ff715e`) |
 | **Light** | sage `#bcbfb4` | ink `#0f100d` | ink, text knocked out | coral `#ff715e` (text `#8f2b1c`) |
+| **Night** | warm ink `#0d0b09` | parchment `#d6c29a` | parchment, text knocked out | muted coral `#ee6448` (text `#ee6448`) |
 
-Use role tokens, never raw hex. Things printed on the ground use `--ground-*`: `--ground-hi` is the print and `--ground-dim` is secondary print. Things on plates use `--sage-*` and `--ink`. Force a mode on any web subtree with `.mode-light` or `.mode-dark`. On iOS, every `SG` colour is dynamic and follows the system appearance or `.preferredColorScheme`.
+Use role tokens, never raw hex. Things printed on the ground use `--ground-*`: `--ground-hi` is the print and `--ground-dim` is secondary print. Things on plates use `--sage-*` and `--ink`. Force a mode on any web subtree with `.mode-light`, `.mode-dark`, or `.mode-night` (or `data-theme="light"|"dark"|"night"` on `:root`). In Night mode, full-color icons and media take `.sg-night-filter` (sRGB channel multiplier `R 0.95 · G 0.83 · B 0.56`) so blue glare recedes. On iOS, every `SG` colour follows the system appearance or `.preferredColorScheme`, with `SG.Night`, `SGPalette`, `.sgThemeMode(.night)` and `.sgNightFilter()` for Night mode.
 
 | dark | light |
 |---|---|
@@ -101,7 +102,7 @@ Use role tokens, never raw hex. Things printed on the ground use `--ground-*`: `
 ## What's here
 
 ```
-tokens/tokens.json            colours (both modes), type, geometry, screen grammar, rules
+tokens/tokens.json            colours (dark, light, night), type, geometry, screen grammar, rules
 tokens/lexicon.json           EN / 日本語 / FR phrase list with readings
 web/shingo.css                tokens + components + screen grammar (.u-*)
 web/shingo-live.js            live layer: scramble, live readouts, hazard wipe, HUD reticle, telex, steppers, table rows
@@ -128,7 +129,8 @@ skills/shingo/SKILL.md        instructions for an AI agent applying Shingō to a
 CLAUDE.md                     repo conventions for agents working in this repo
 assets/svg/*.svg              glyphs and icons (multi-colour ones as -dark/-light pairs)
 ios/                          Swift package "ShingoKit" (iOS 17+), all colours dynamic
-  Sources/ShingoKit/SGTheme.swift       SG colour tokens, SGFont, SGFace (the title face's metrics), font registration
+  Sources/ShingoKit/SGTheme.swift       SG colour tokens (dark/light + SG.Night + SGPalette + .sgNightFilter), SGFont, SGFace, font registration
+  Sources/ShingoKit/SGControlPlates.swift  SGActionTile, SGFaderPlate (SGSlider), SGSplitCluster, SGStandbyCover, SGPlateButtonStyle
   Sources/ShingoKit/SGImpression.swift  SGDisplayText: display type solid, screened, keyline or tone; SGScreenFill, SGKeyline
   Sources/ShingoKit/SGShapes.swift      SGHardX, DiamondMark, ChamferRect, TagCut, Brackets, UnitPolygon, SignalBars
   Sources/ShingoKit/SGTextures.swift    StripeField, Barcode, Spectrum, Scope
@@ -259,6 +261,11 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 | `.search`, `.selectf` | `SGSearchField`, `Picker` in a `ChamferRect` frame | |
 | `.telex`, `window.shingo.telex()` | `SGTelex` | types in; faults buzz |
 | `.skel` | `SGSkeleton` | drafting hatch |
+| `.mode-night`, `[data-theme="night"]`, `.sg-night-filter` | `SG.Night`, `SGPalette`, `.sgThemeMode(.night)`, `.sgNightFilter()` | warm low-blue night palette + RGB media/icon filter (`0.95, 0.83, 0.56`) |
+| `.sg-tile` (`.sg-tile--signal`) | `SGActionTile`, `SGPlateButtonStyle` | tactile grid cut-plate tile with serial code, icon slot, stepped press inversion |
+| `.sg-fader-plate` (`.sg-slider`) | `SGFaderPlate` (`SGSlider`) | linear cut-plate slider with reticle thumb, scale ticks, tap-to-mute coral badge |
+| `.sg-cluster` | `SGSplitCluster` | 52% primary top cut-plate over two 48% secondary plates, 6 px gutter |
+| `.sg-standby` (`.sg-standby--night`, `--full`) | `SGStandbyCover` | dimmed dark/night diagonal-stripe standby cover, 12-hour clock, optional coral alert |
 | decode (`data-decode-view`, `data-decode-change`, `data-no-decode`), `.live-*`, `.sg-wipe`, `.sg-hud` | `SGScrambleText(_:weight:delay:)`, `SGLiveCountdown`, `.sgHazardWipe`, `.sgHUD` | the live layer |
 
 ## Three languages
@@ -275,7 +282,7 @@ Shingō started from two references: a sage and coral poster (palette, striped g
 
 ## SwiftUI coverage
 
-ShingoKit covers the tokens, type and its four impressions, alphabet shapes, components, instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout. The Swift code hasn't been compiled yet.
+ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
 
 ## Fonts
 

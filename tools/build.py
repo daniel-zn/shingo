@@ -26,6 +26,9 @@ PALETTE = {
     "light": {"ground": "#bcbfb4", "ground-2": "#b0b3a8", "ground-3": "#9fa297", "on-ground": "#1c1d19", "ground-hi": "#0f100d", "ground-dim": "#4d4f47",
               "sage": "#0f100d", "sage-hi": "#0f100d", "sage-lo": "#4d4f47", "sage-line": "#4d4f47", "sage-ghost": "#2e2f2a",
               "ink": "#bcbfb4", "ink-dim": "#8e9187", "coral": "#ff715e", "coral-deep": "#e65b48", "signal-text": "#8f2b1c", "signal-plate": "#ff715e"},
+    "night": {"ground": "#0d0b09", "ground-2": "#1c1813", "ground-3": "#2f2920", "on-ground": "#c6b491", "ground-hi": "#d6c29a", "ground-dim": "#8a7c62",
+              "sage": "#d6c29a", "sage-hi": "#d6c29a", "sage-lo": "#8a7c62", "sage-line": "#8a7c62", "sage-ghost": "#aba086",
+              "ink": "#0d0b09", "ink-dim": "#544a3a", "coral": "#ee6448", "coral-deep": "#cc4c32", "signal-text": "#ee6448", "signal-plate": "#7c2416"},
 }
 ROLES = {"ground": "striped background", "ground-2": "stripe highlight", "ground-3": "rules, frames, tracks",
          "on-ground": "body text on the ground", "ground-hi": "the print: titles, line art, plates of text", "ground-dim": "secondary print",
@@ -557,7 +560,8 @@ NET_ROUTES = [["Lisbon", (60, 190), "Porto"], ["Porto", (110, 130), (140, 100), 
 
 
 def sprite():
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>']
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>',
+           '<filter id="sg-night-filter" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.95 0 0 0 0 0 0.83 0 0 0 0 0 0.56 0 0 0 0 0 1 0"/></filter>']
     for k, (vb, inner) in G.items():
         out.append(f'<symbol id="g-{k}" viewBox="{vb}">{inner}</symbol>')
     out.append("</defs></svg>")
@@ -809,6 +813,129 @@ def patterns():
 '''
 
 
+def deck_controls():
+    """Tactile control surfaces and Night mode: low-blue palette + media filter, action cut-plates,
+    cut-plate fader, split control cluster and standby cover."""
+    swatch_svg = ('<svg viewBox="0 0 96 28" width="96" height="28" aria-hidden="true">'
+                  '<rect x="0" y="0" width="22" height="28" fill="#3a86ff"/>'
+                  '<rect x="24" y="0" width="22" height="28" fill="#2ec4b6"/>'
+                  '<rect x="48" y="0" width="22" height="28" fill="#ffbe0b"/>'
+                  '<rect x="72" y="0" width="24" height="28" fill="#ffffff"/></svg>')
+    return f'''  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Control plates and night mode</span><span class="sg-mono">tactile grid plates · linear fader · split cluster · standby cover · low-blue night palette</span></div>
+  <div class="insts">
+    <div class="inst inst--wide"><h3><span>Night mode and color filter</span><span>.mode-night .sg-night-filter · SG.Night</span></h3>
+      <p>A low-blue warm parchment palette for dark rooms: warm ink ground, parchment print and muted coral. Full-color icons and media take the Night Shift RGB matrix (R 0.95 · G 0.83 · B 0.56) so blues recede without losing shape.</p>
+      <div class="demo" style="display:block">
+        <div class="mode-night tex" style="padding:16px;border:1px solid var(--ground-3);display:grid;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <span class="sg-display" style="font-size:22px;color:var(--ground-hi)">Night print</span>
+            <span class="sg-mono" style="color:var(--ground-dim)">GROUND #0D0B09 · PRINT #D6C29A · CORAL #EE6448</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+            <div style="padding:10px 12px;background:var(--ground-2);border:1px solid var(--ground-3);display:grid;gap:8px">
+              <span class="sg-mono" style="color:var(--ground-dim)">RAW FULL-COLOR</span>
+              {swatch_svg}
+            </div>
+            <div style="padding:10px 12px;background:var(--ground-2);border:1px solid var(--ground-3);display:grid;gap:8px">
+              <span class="sg-mono" style="color:var(--signal-text)">.SG-NIGHT-FILTER (R .95 G .83 B .56)</span>
+              <span class="sg-night-filter" style="display:inline-flex">{swatch_svg}</span>
+            </div>
+          </div>
+          <div class="colorbar" style="margin-top:2px"><span style="--k:var(--ground)">gnd</span><span style="--k:var(--ground-2)">g-2</span><span style="--k:var(--ground-3)">g-3</span><span style="--k:var(--ground-dim)">dim</span><span style="--k:var(--on-ground)">body</span><span style="--k:var(--ground-hi)">print</span><span style="--k:var(--coral)">coral</span></div>
+        </div>
+      </div></div>
+
+    <div class="inst inst--wide"><h3><span>Action cut-plate tiles</span><span>.sg-tile · SGActionTile</span></h3>
+      <p>Tactile grid plates with top-left / bottom-right cuts, serial code, optional icon slot, hairline rule, Heavy label and mono sub-label. Press flips immediately to inverted print; active state takes the one coral block.</p>
+      <div class="demo" style="display:block">
+        <div class="sg-tile-grid">
+          <button class="sg-tile" type="button">
+            <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">A·01</span></span><span class="sg-tile__icon"><svg><use href="#g-i-scan"/></svg></span></span>
+            <span class="sg-tile__rule" aria-hidden="true"></span>
+            <span class="sg-tile__label">Launch</span>
+            <span class="sg-tile__sub">READY · IDLE</span>
+          </button>
+          <button class="sg-tile" type="button">
+            <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">A·02</span><i class="sg-tile__sigbar" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg><use href="#g-signal"/></svg></span></span>
+            <span class="sg-tile__rule" aria-hidden="true"></span>
+            <span class="sg-tile__label">Relay</span>
+            <span class="sg-tile__sub sg-tile__sub--signal">LINK · ACTIVE</span>
+          </button>
+          <button class="sg-tile sg-tile--signal" type="button" aria-pressed="true" data-tile-toggle>
+            <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">A·03</span></span><span class="sg-tile__icon"><svg><use href="#g-x-solid"/></svg></span></span>
+            <span class="sg-tile__rule" aria-hidden="true"></span>
+            <span class="sg-tile__label">Mic mute</span>
+            <span class="sg-tile__sub">ENGAGED · TAP</span>
+          </button>
+        </div>
+      </div></div>
+
+    <div class="inst inst--wide"><h3><span>Cut-plate fader</span><span>.sg-fader-plate .sg-slider · SGFaderPlate</span></h3>
+      <p>A wide cut-plate linear slider with a chamfered reticle thumb, scale ticks, live percentage readout and tap-to-mute coral block. Drag linearly — zero easing.</p>
+      <div class="demo" style="display:grid;gap:12px">
+        <div class="sg-fader-plate" style="--v:68%" data-value="68">
+          <div class="sg-fader__head">
+            <button class="sg-fader__toggle" type="button" data-fader-toggle aria-pressed="false" title="Toggle mute">
+              <span class="sg-fader__code">A·04</span>
+              <span class="sg-fader__label">Gain</span>
+            </button>
+            <span class="sg-fader__val" data-fader-value>68%</span>
+            <span class="sg-fader__badge">Muted</span>
+          </div>
+          <div class="sg-fader__track" role="slider" tabindex="0" aria-label="Gain" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+            <div class="sg-fader__fill"></div>
+            <div class="sg-fader__thumb" aria-hidden="true"></div>
+          </div>
+          <div class="sg-fader__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="sg-fader__foot">SLIDE TO ADJUST · TAP LABEL TO MUTE</div>
+        </div>
+        <div class="sg-fader-plate is-muted" style="--v:42%" data-value="42">
+          <div class="sg-fader__head">
+            <button class="sg-fader__toggle" type="button" data-fader-toggle aria-pressed="true" title="Toggle mute">
+              <span class="sg-fader__code">A·05</span>
+              <span class="sg-fader__label">Monitor</span>
+            </button>
+            <span class="sg-fader__val" data-fader-value>42%</span>
+            <span class="sg-fader__badge">Muted</span>
+          </div>
+          <div class="sg-fader__track" role="slider" tabindex="0" aria-label="Monitor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
+            <div class="sg-fader__fill"></div>
+            <div class="sg-fader__thumb" aria-hidden="true"></div>
+          </div>
+          <div class="sg-fader__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="sg-fader__foot">MUTED · HATCH LOCK · TAP LABEL TO UNMUTE</div>
+        </div>
+      </div></div>
+
+    <div class="inst"><h3><span>Split control cluster</span><span>.sg-cluster · SGSplitCluster</span></h3>
+      <p>One grid cell subdivided into a primary top plate (52%) over two equal bottom plates (48%) separated by a 6 px gutter, all sharing the cut grammar.</p>
+      <div class="demo" style="display:block">
+        <div class="sg-cluster">
+          <button class="sg-cluster__primary" type="button">
+            <span class="sg-cluster__top"><span class="sg-cluster__code">A·06</span><svg class="sg-cluster__icon"><use href="#g-play"/></svg></span>
+            <span class="sg-cluster__label">Play / Pause</span>
+          </button>
+          <div class="sg-cluster__row">
+            <button class="sg-cluster__secondary" type="button"><svg class="sg-cluster__icon" style="transform:scaleX(-1)"><use href="#g-skip"/></svg><span>Prev</span></button>
+            <button class="sg-cluster__secondary" type="button"><svg class="sg-cluster__icon"><use href="#g-skip"/></svg><span>Next</span></button>
+          </div>
+        </div>
+      </div></div>
+
+    <div class="inst"><h3><span>Standby cover</span><span>.sg-standby · SGStandbyCover</span></h3>
+      <p>Dimmed dark or night diagonal-stripe cover with hollow diamond mark, 12-hour clock, muted telemetry and an optional single coral alert.</p>
+      <div class="demo" style="display:block">
+        <div class="sg-standby sg-standby--night">
+          <svg class="sg-standby__mark" aria-hidden="true"><use href="#g-mark"/></svg>
+          <div class="sg-standby__clock">9:41<i class="sg-mer">PM</i></div>
+          <div class="sg-standby__meta">STANDBY · TAP TO WAKE · BAT 94%</div>
+          <div class="sg-standby__alert"><svg aria-hidden="true"><use href="#g-x-solid"/></svg><span>MIC MUTED</span></div>
+        </div>
+      </div></div>
+  </div>
+'''
+
+
 def console():
     cur = ' aria-current="page"'
     rail = "".join(f'<a{cur if i == 1 else ""}><svg><use href="#g-i-{g}"/></svg><span>{n:02d}</span></a>' for i, (g, n) in enumerate([("home", 1), ("grid", 2), ("stats", 3), ("scan", 4), ("log", 5), ("me", 6)]))
@@ -872,7 +999,7 @@ def dtcg():
     col = t["color"]
     out = {"$description": "Shingō 信号 design tokens (W3C DTCG format). Generated by tools/build.py from tokens/tokens.json; do not edit.",
            "color": {mode: {k: {"$type": "color", "$value": v, "$description": col["roles"].get(k, "")}
-                            for k, v in col[mode].items() if not k.startswith("$")} for mode in ("dark", "light")}}
+                            for k, v in col[mode].items() if not k.startswith("$")} for mode in ("dark", "light", "night")}}
     geo = t.get("geometry", {})
     dims = {k: v for k, v in geo.items() if isinstance(v, (int, float))}
     dims.update({f"cut-{k}": v for k, v in geo.get("cuts", {}).items() if isinstance(v, (int, float))})
@@ -991,6 +1118,7 @@ def header():
       <div class="modes">
         <div class="mode-dark mode-chip"><i class="tex"></i><b></b><span class="sg-mono">dark</span><span class="sg-fr">ink ground, bone print</span></div>
         <div class="mode-light mode-chip"><i class="tex"></i><b></b><span class="sg-mono">light</span><span class="sg-fr">sage ground, ink print</span></div>
+        <div class="mode-night mode-chip"><i class="tex"></i><b></b><span class="sg-mono">night</span><span class="sg-fr">warm low-blue print</span></div>
       </div>
     </div>
     {pk.gbuild("S", values=True)}
@@ -1058,7 +1186,7 @@ def main():
     src = (ROOT / "web" / "gallery.src.html").read_text()
     src = seg7_tags(src)
     src = src.replace("<!--@EXPLORE-->", explorations() + "\n" + console())
-    src = src.replace("<!--@PATTERNS-->", patterns() + printkit())
+    src = src.replace("<!--@PATTERNS-->", patterns() + deck_controls() + printkit())
     src = src.replace("<!--@HEADER-->", header())
     src = src.replace("<!--@TYPEFACE-->", typeface_card())
     src = src.replace("<!--@BACKDROPS-->", backdrops_gallery(src))
@@ -1070,7 +1198,7 @@ def main():
     src = section_heads(src)
     src = src.replace("<!--@KEYART_DARK-->", keyart("dark")).replace("<!--@KEYART_LIGHT-->", keyart("light"))
     src = src.replace("<!--@SWATCHES-->", "".join(
-        f'<div><i style="background:var(--{k})"></i><b>{k}</b><span>{v}<br>dark {PALETTE["dark"][k]} · light {PALETTE["light"][k]}</span></div>'
+        f'<div><i style="background:var(--{k})"></i><b>{k}</b><span>{v}<br>dark {PALETTE["dark"][k]} · light {PALETTE["light"][k]} · night {PALETTE["night"][k]}</span></div>'
         for k, v in ROLES.items()))
     # gallery chrome decodes as it scrolls into view (web/shingo-live.js)
     src = re.sub(r'class="(sech|alpha-h|inst|hd2)(\b[^"]*)"', r'class="\1\2" data-decode-view', src)

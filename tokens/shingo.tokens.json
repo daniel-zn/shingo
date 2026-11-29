@@ -174,6 +174,93 @@
         "$value": "#ff715e",
         "$description": "coral as text inside a print plate (the plate flips the ground): deep coral on bone plates, full coral on ink plates"
       }
+    },
+    "night": {
+      "ground": {
+        "$type": "color",
+        "$value": "#0d0b09",
+        "$description": "striped background"
+      },
+      "ground-2": {
+        "$type": "color",
+        "$value": "#1c1813",
+        "$description": "stripe highlight"
+      },
+      "ground-3": {
+        "$type": "color",
+        "$value": "#2f2920",
+        "$description": "rules, frames, tracks"
+      },
+      "on-ground": {
+        "$type": "color",
+        "$value": "#c6b491",
+        "$description": "body text on the ground"
+      },
+      "ground-hi": {
+        "$type": "color",
+        "$value": "#d6c29a",
+        "$description": "the print: titles, line art, plates of text"
+      },
+      "ground-dim": {
+        "$type": "color",
+        "$value": "#8a7c62",
+        "$description": "secondary print"
+      },
+      "sage": {
+        "$type": "color",
+        "$value": "#d6c29a",
+        "$description": "solid print plates (= print ink)"
+      },
+      "sage-hi": {
+        "$type": "color",
+        "$value": "#d6c29a",
+        "$description": "solid print plates you press or carry"
+      },
+      "sage-lo": {
+        "$type": "color",
+        "$value": "#8a7c62",
+        "$description": "pressed plates"
+      },
+      "sage-line": {
+        "$type": "color",
+        "$value": "#8a7c62",
+        "$description": "hairlines on plates"
+      },
+      "sage-ghost": {
+        "$type": "color",
+        "$value": "#aba086",
+        "$description": "faint marks on plates"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#0d0b09",
+        "$description": "text knocked out of a plate (= ground)"
+      },
+      "ink-dim": {
+        "$type": "color",
+        "$value": "#544a3a",
+        "$description": "secondary text on plates"
+      },
+      "coral": {
+        "$type": "color",
+        "$value": "#ee6448",
+        "$description": "the signal"
+      },
+      "coral-deep": {
+        "$type": "color",
+        "$value": "#cc4c32",
+        "$description": "pressed signal"
+      },
+      "signal-text": {
+        "$type": "color",
+        "$value": "#ee6448",
+        "$description": "coral used as text: full coral on ink, deep coral on sage for legibility"
+      },
+      "signal-plate": {
+        "$type": "color",
+        "$value": "#7c2416",
+        "$description": "coral as text inside a print plate (the plate flips the ground): deep coral on bone plates, full coral on ink plates"
+      }
     }
   },
   "dimension": {

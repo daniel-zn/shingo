@@ -15,7 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # CSS custom property → SG Swift name
 SWIFT = {"ground": "ground", "ground-2": "ground2", "ground-3": "ground3", "on-ground": "onGround", "ground-hi": "groundHi",
          "ground-dim": "groundDim", "sage": "sage", "sage-hi": "sageHi", "sage-lo": "sageLo", "sage-line": "sageLine",
-         "ink": "ink", "ink-dim": "inkDim", "coral": "coral", "coral-deep": "coralDeep", "signal-text": "signalText", "signal-plate": "signalPlate"}
+         "sage-ghost": "sageGhost", "ink": "ink", "ink-dim": "inkDim", "coral": "coral", "coral-deep": "coralDeep",
+         "signal-text": "signalText", "signal-plate": "signalPlate"}
 
 
 def css_block(css, selector):
@@ -24,7 +25,12 @@ def css_block(css, selector):
 
 
 def swift_colors(src):
-    out = {"dark": {}, "light": {}}
+    out = {"dark": {}, "light": {}, "night": {}}
+    night_m = re.search(r"public enum Night\s*\{([^}]*)\}", src, re.S)
+    if night_m:
+        for name, h in re.findall(r"static let (\w+)\s*=\s*Color\(hex: 0x([0-9A-Fa-f]{6})\)", night_m.group(1)):
+            out["night"][name] = "#" + h.lower()
+        src = src[:night_m.start()] + src[night_m.end():]
     for name, a, b in re.findall(r"static let (\w+)\s*=\s*Color\(light: 0x([0-9A-Fa-f]{6}), dark: 0x([0-9A-Fa-f]{6})\)", src):
         out["light"][name], out["dark"][name] = "#" + a.lower(), "#" + b.lower()
     for name, h in re.findall(r"static let (\w+)\s*=\s*Color\(hex: 0x([0-9A-Fa-f]{6})\)", src):
@@ -36,9 +42,13 @@ def main():
     tok = json.loads((ROOT / "tokens" / "tokens.json").read_text())["color"]
     css = (ROOT / "web" / "shingo.css").read_text()
     sw = swift_colors((ROOT / "ios" / "Sources" / "ShingoKit" / "SGTheme.swift").read_text())
-    blocks = {"dark": [":root, .mode-dark"], "light": [".mode-light", ':root[data-theme="light"]']}
+    blocks = {
+        "dark": [":root, .mode-dark"],
+        "light": [".mode-light", ':root[data-theme="light"]'],
+        "night": [".mode-night", ':root[data-theme="night"]'],
+    }
     errs = []
-    for mode in ("dark", "light"):
+    for mode in ("dark", "light", "night"):
         for k, v in tok[mode].items():
             if k.startswith("$"):
                 continue
@@ -55,11 +65,11 @@ def main():
             if name and name in sw[mode] and sw[mode][name] != v:
                 errs.append(f"swift SG.{name} ({mode}) {sw[mode][name]} ≠ tokens {v}")
             elif name and name not in sw[mode]:
-                errs.append(f"swift SG.{name} missing")
+                errs.append(f"swift SG.{name} ({mode}) missing")
     if errs:
         print("token check FAILED:\n  " + "\n  ".join(errs))
         sys.exit(1)
-    print("token check ok: tokens.json = shingo.css = SGTheme.swift")
+    print("token check ok: tokens.json = shingo.css = SGTheme.swift (dark, light, night)")
 
 
 if __name__ == "__main__":

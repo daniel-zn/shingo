@@ -200,6 +200,61 @@
   document.querySelectorAll('.stable tbody').forEach(function (tb) {
     tb.addEventListener('click', function (e) { var r = e.target.closest('tr'); if (!r) return; if (r.getAttribute('aria-selected') === 'true') return; tb.querySelectorAll('tr').forEach(function (x) { x.setAttribute('aria-selected', x === r ? 'true' : 'false'); }); scramble(r, 'touch'); });
   });
+  /* cut-plate fader / slider: linear drag, keyboard steps, tap-to-mute toggle (zero easing) */
+  document.querySelectorAll('.sg-fader-plate, .sg-slider').forEach(function (plate) {
+    var track = plate.querySelector('.sg-fader__track'), valEl = plate.querySelector('[data-fader-value]'), tog = plate.querySelector('[data-fader-toggle]');
+    if (!track) return;
+    var min = +(track.getAttribute('aria-valuemin') || 0), max = +(track.getAttribute('aria-valuemax') || 100);
+    var cur = +(plate.dataset.value || track.getAttribute('aria-valuenow') || 50);
+    function setVal(n, unmute) {
+      cur = Math.max(min, Math.min(max, Math.round(n)));
+      var pct = max > min ? ((cur - min) / (max - min)) * 100 : 0;
+      plate.style.setProperty('--v', pct + '%');
+      plate.dataset.value = String(cur);
+      track.setAttribute('aria-valuenow', String(cur));
+      if (valEl) valEl.textContent = cur + '%';
+      if (unmute && plate.classList.contains('is-muted')) {
+        plate.classList.remove('is-muted');
+        if (tog) tog.setAttribute('aria-pressed', 'false');
+      }
+      plate.dispatchEvent(new CustomEvent('sg:change', { bubbles: true, detail: { value: cur, muted: plate.classList.contains('is-muted') } }));
+    }
+    function fromClientX(x) {
+      var r = track.getBoundingClientRect();
+      if (r.width <= 0) return;
+      var frac = Math.max(0, Math.min(1, (x - r.left) / r.width));
+      setVal(min + frac * (max - min), true);
+    }
+    track.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (track.setPointerCapture) try { track.setPointerCapture(e.pointerId); } catch (_) {}
+      fromClientX(e.clientX);
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (e.buttons & 1) fromClientX(e.clientX);
+    });
+    track.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 10 : 5;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setVal(cur - step, true); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setVal(cur + step, true); }
+      else if (e.key === 'Home') { e.preventDefault(); setVal(min, true); }
+      else if (e.key === 'End') { e.preventDefault(); setVal(max, true); }
+    });
+    if (tog) {
+      tog.addEventListener('click', function () {
+        var muted = plate.classList.toggle('is-muted');
+        tog.setAttribute('aria-pressed', muted ? 'true' : 'false');
+        plate.dispatchEvent(new CustomEvent('sg:mute', { bubbles: true, detail: { value: cur, muted: muted } }));
+      });
+    }
+  });
+  /* interactive signal action tiles */
+  document.querySelectorAll('[data-tile-toggle]').forEach(function (tile) {
+    tile.addEventListener('click', function () {
+      var on = tile.classList.toggle('sg-tile--signal');
+      tile.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
 
   /* ---------- wire up ---------- */
   document.querySelectorAll('.scr, .con, [data-sg-live]').forEach(function (scr) {
