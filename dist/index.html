@@ -897,6 +897,81 @@ details.disclosure > summary > .disclosure__tag, details.disclosure > summary > 
   letter-spacing: .1em; text-transform: uppercase; color: var(--sb-coral); }
 .sg-standby__alert svg { width: 12px; height: 12px; display: block; flex: none; }
 
+/* Selector rail (.sg-rail): continuously swipeable 4-up cut-plate tile rail with overflow/scroll indicator */
+.sg-rail { --rail-visible: 4; --rail-gap: 14px; --rail-h: 128px; display: grid; gap: 0; min-width: 0; }
+.sg-rail-clip { position: relative; min-width: 0; }
+.sg-rail-clip::before, .sg-rail-clip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px;
+  background: var(--ground-hi); pointer-events: none; z-index: 2; opacity: 0; }
+.sg-rail-clip::before { left: 0; }
+.sg-rail-clip::after { right: 0; }
+.sg-rail[data-overflow-left="true"] .sg-rail-clip::before { opacity: 1; }
+.sg-rail[data-overflow-right="true"] .sg-rail-clip::after { opacity: 1; }
+.sg-rail-viewport { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none;
+  cursor: grab; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.sg-rail-viewport::-webkit-scrollbar { display: none; }
+.sg-rail.is-dragging .sg-rail-viewport { cursor: grabbing; user-select: none; }
+.sg-rail-strip { display: flex; gap: var(--rail-gap); min-width: 100%; align-items: stretch; }
+.sg-rail-item { position: relative; isolation: isolate; flex: 0 0 calc((100% - var(--rail-gap) * (var(--rail-visible) - 1)) / var(--rail-visible));
+  min-width: 132px; min-height: var(--rail-h); display: flex; flex-direction: column;
+  padding: 13px 15px 12px; border: 0; box-sizing: border-box; text-align: left; cursor: pointer;
+  background: var(--sage); color: var(--ink); --c: 14px;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  transition: none; }
+.sg-rail.is-dragging .sg-rail-item { cursor: grabbing; }
+.sg-rail-item:focus-visible { outline: 2px solid var(--coral); outline-offset: -3px; }
+.sg-rail-item:active, .sg-rail-item.is-pressed { background: var(--ground); color: var(--ground-hi); }
+.sg-rail-item:active::before, .sg-rail-item.is-pressed::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ground-hi);
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c), var(--c) 0,
+    calc(var(--c) + .8px) 2px, 2px calc(var(--c) + .8px), 2px calc(100% - 2px), calc(100% - var(--c) - .8px) calc(100% - 2px),
+    calc(100% - 2px) calc(100% - var(--c) - .8px), calc(100% - 2px) 2px, calc(var(--c) + .8px) 2px); }
+.sg-rail-item.is-active, .sg-rail-item[aria-pressed="true"], .sg-rail-item[aria-current="true"], .sg-rail-item[aria-selected="true"] {
+  background: var(--coral); color: var(--ink-fixed, #0c0c0a); }
+.sg-rail-item.is-active:active, .sg-rail-item[aria-pressed="true"]:active, .sg-rail-item[aria-current="true"]:active, .sg-rail-item[aria-selected="true"]:active,
+.sg-rail-item.is-active.is-pressed, .sg-rail-item[aria-pressed="true"].is-pressed, .sg-rail-item[aria-current="true"].is-pressed, .sg-rail-item[aria-selected="true"].is-pressed {
+  background: var(--coral-deep); color: var(--ink-fixed, #0c0c0a); }
+.sg-rail-item.is-active:active::before, .sg-rail-item[aria-pressed="true"]:active::before, .sg-rail-item[aria-current="true"]:active::before, .sg-rail-item[aria-selected="true"]:active::before,
+.sg-rail-item.is-active.is-pressed::before, .sg-rail-item[aria-pressed="true"].is-pressed::before, .sg-rail-item[aria-current="true"].is-pressed::before, .sg-rail-item[aria-selected="true"].is-pressed::before {
+  display: none; }
+.sg-rail-item__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.sg-rail-item__meta { display: grid; gap: 6px; align-content: start; }
+.sg-rail-item__code { font: 500 10.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
+.sg-rail-item__mark { display: none; width: 16px; height: 6px; background: var(--ink-fixed, #0c0c0a); }
+.sg-rail-item.is-active .sg-rail-item__mark, .sg-rail-item[aria-pressed="true"] .sg-rail-item__mark,
+.sg-rail-item[aria-current="true"] .sg-rail-item__mark, .sg-rail-item[aria-selected="true"] .sg-rail-item__mark { display: block; }
+.sg-rail-item__icon { width: 24px; height: 24px; display: grid; place-items: center; flex: none; color: currentColor; }
+.sg-rail-item__icon svg, .sg-rail-item__icon img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.sg-rail-item__rule { display: block; height: 1px; background: var(--sage-line); margin: auto 0 9px; opacity: .7; }
+.sg-rail-item__label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: 700 14.5px/1.15 var(--f-title); font-synthesis: none; letter-spacing: .03em; text-transform: uppercase; }
+.sg-rail-item__sub { display: block; margin-top: 5px; font: 500 10px/1.2 var(--f-mono); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sg-rail-item:active .sg-rail-item__code, .sg-rail-item.is-pressed .sg-rail-item__code,
+.sg-rail-item:active .sg-rail-item__sub, .sg-rail-item.is-pressed .sg-rail-item__sub { color: var(--ground-dim); }
+.sg-rail-item:active .sg-rail-item__rule, .sg-rail-item.is-pressed .sg-rail-item__rule { background: var(--ground-3); }
+.sg-rail-item.is-active .sg-rail-item__code, .sg-rail-item[aria-pressed="true"] .sg-rail-item__code,
+.sg-rail-item[aria-current="true"] .sg-rail-item__code, .sg-rail-item[aria-selected="true"] .sg-rail-item__code,
+.sg-rail-item.is-active .sg-rail-item__sub, .sg-rail-item[aria-pressed="true"] .sg-rail-item__sub,
+.sg-rail-item[aria-current="true"] .sg-rail-item__sub, .sg-rail-item[aria-selected="true"] .sg-rail-item__sub {
+  color: var(--ink-fixed, #0c0c0a); opacity: .78; }
+.sg-rail-item.is-active .sg-rail-item__rule, .sg-rail-item[aria-pressed="true"] .sg-rail-item__rule,
+.sg-rail-item[aria-current="true"] .sg-rail-item__rule, .sg-rail-item[aria-selected="true"] .sg-rail-item__rule {
+  background: var(--ink-fixed, #0c0c0a); opacity: .27; }
+.sg-rail-track { position: relative; height: 3px; margin-top: 6px; background: var(--ground-3); cursor: pointer; }
+.sg-rail-track[hidden] { display: none; }
+.sg-rail-thumb { position: absolute; top: 0; bottom: 0; left: 0; width: 66.67%; min-width: 24px;
+  background: var(--ground-hi); pointer-events: none; transition: none; }
+.sg-rail-empty { position: relative; isolation: isolate; min-height: var(--rail-h); display: grid; place-items: center;
+  align-content: center; gap: 6px; padding: 18px 20px; text-align: center; box-sizing: border-box;
+  --c: 14px; --line: var(--ground-3); --fill: var(--ground);
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.sg-rail-empty::before, .sg-rail-empty::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.sg-rail-empty::before { inset: 0; background: var(--line); }
+.sg-rail-empty::after { inset: var(--hair); background: var(--fill);
+  clip-path: polygon(calc(var(--c) - .6px) 0, 100% 0, 100% calc(100% - var(--c) + .6px), calc(100% - var(--c) + .6px) 100%, 0 100%, 0 calc(var(--c) - .6px)); }
+.sg-rail-empty__title { font: 700 14.5px/1.1 var(--f-title); font-synthesis: none; letter-spacing: .04em; text-transform: uppercase; color: var(--ground-hi); }
+.sg-rail-empty__sub { font: 500 10px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ground-dim); }
+@media (max-width: 640px) { .sg-rail { --rail-visible: 2; --rail-gap: 10px; } }
+
 
 /* ================================================================ gallery page */
 html, body { background: var(--ground); color: var(--on-ground); }
@@ -2376,6 +2451,56 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
           <div class="sg-standby__alert"><svg aria-hidden="true"><use href="#g-x-solid"/></svg><span>MIC MUTED</span></div>
         </div>
       </div></div>
+
+    <div class="inst inst--wide" data-decode-view><h3><span>Selector rail</span><span>.sg-rail .sg-rail-track .sg-rail-item · SGSelectorRail</span></h3>
+      <p>Continuously swipeable 4-up cut-plate tile rail with direct drag scrolling, active coral block plus shape bar, crisp edge overflow ticks, and a 3 px hairline scroll-track indicator when items extend past the viewport. Drag sideways, click to select, or use arrow keys.</p>
+      <div class="demo" style="display:block">
+        <div class="sg-rail" data-rail-select role="group" aria-label="Selector rail demo">
+          <div class="sg-rail-clip">
+            <div class="sg-rail-viewport">
+              <div class="sg-rail-strip">
+                <button class="sg-rail-item is-active" type="button" aria-pressed="true" data-value="alpha" data-idle-sub="PRIMARY" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·01</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-signal"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Sector Alpha</span>
+                  <span class="sg-rail-item__sub">ACTIVE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="north" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·02</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-routes"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Relay North</span>
+                  <span class="sg-rail-item__sub">STANDBY</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="unit-04" data-idle-sub="REMOTE" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·03</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-scan"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Field Unit 04</span>
+                  <span class="sg-rail-item__sub">REMOTE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="archive" data-idle-sub="OFFLINE" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·04</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-log"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Archive Vault</span>
+                  <span class="sg-rail-item__sub">OFFLINE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="backup" data-idle-sub="PASSIVE" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·05</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-grid"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Backup Link</span>
+                  <span class="sg-rail-item__sub">PASSIVE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="bridge" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·06</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-stats"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Ops Bridge</span>
+                  <span class="sg-rail-item__sub">STANDBY</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="sg-rail-track" aria-hidden="true"><div class="sg-rail-thumb"></div></div>
+        </div>
+      </div></div>
   </div>
   <div class="alpha-h" data-decode-view style="margin-top:30px"><span class="sg-cap">Print furniture</span><span class="sg-mono">the technical-print layer from the references · print or dim ink only · tools/print_kit.py · SGPrint.swift</span></div>
   <div class="insts">
@@ -2776,6 +2901,110 @@ document.querySelectorAll('.seg:not(#theme-switch)').forEach(function (seg) {
       var on = tile.classList.toggle('sg-tile--signal');
       tile.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  });
+  /* swipeable selector rail: direct horizontal pointer drag, live scroll-track thumb & edge overflow ticks */
+  var RAIL_SLOP = 6;
+  document.querySelectorAll('.sg-rail').forEach(function (rail) {
+    var vp = rail.querySelector('.sg-rail-viewport'), track = rail.querySelector('.sg-rail-track'), thumb = rail.querySelector('.sg-rail-thumb');
+    if (!vp) return;
+    function syncIndicator() {
+      var cw = vp.clientWidth, sw = vp.scrollWidth, sl = vp.scrollLeft, max = Math.max(0, sw - cw);
+      var hasOverflow = max > 1;
+      rail.setAttribute('data-overflow', hasOverflow ? 'true' : 'false');
+      rail.setAttribute('data-overflow-left', sl > 1 ? 'true' : 'false');
+      rail.setAttribute('data-overflow-right', (max - sl) > 1 ? 'true' : 'false');
+      if (track) track.hidden = !hasOverflow;
+      if (thumb && hasOverflow && sw > 0) {
+        var tw = Math.max(24, cw * (cw / sw));
+        var tx = max > 0 ? (sl / max) * (cw - tw) : 0;
+        thumb.style.width = tw + 'px';
+        thumb.style.transform = 'translateX(' + tx + 'px)';
+      }
+    }
+    var pointerId = null, downX = 0, startScroll = 0, dragging = false, suppressClick = false;
+    function endDrag() {
+      if (pointerId !== null && vp.hasPointerCapture && vp.hasPointerCapture(pointerId)) {
+        try { vp.releasePointerCapture(pointerId); } catch (_) {}
+      }
+      pointerId = null;
+      dragging = false;
+      rail.classList.remove('is-dragging');
+      if (suppressClick) setTimeout(function () { suppressClick = false; }, 0);
+    }
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      pointerId = e.pointerId; downX = e.clientX; startScroll = vp.scrollLeft; dragging = false; suppressClick = false;
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (pointerId === null || e.pointerId !== pointerId) return;
+      var dx = e.clientX - downX;
+      if (!dragging && Math.abs(dx) > RAIL_SLOP) {
+        dragging = true; suppressClick = true;
+        rail.classList.add('is-dragging');
+        if (vp.setPointerCapture) try { vp.setPointerCapture(pointerId); } catch (_) {}
+      }
+      if (dragging) {
+        e.preventDefault();
+        vp.scrollLeft = startScroll - dx;
+        syncIndicator();
+      }
+    });
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('lostpointercapture', endDrag);
+    vp.addEventListener('click', function (e) {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+    }, true);
+    vp.addEventListener('scroll', syncIndicator, { passive: true });
+    if (track) {
+      track.addEventListener('click', function (e) {
+        var r = track.getBoundingClientRect(), max = Math.max(0, vp.scrollWidth - vp.clientWidth);
+        if (r.width <= 0 || max <= 0) return;
+        var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        vp.scrollLeft = ratio * max;
+        syncIndicator();
+      });
+    }
+    if (rail.hasAttribute('data-rail-select')) {
+      rail.addEventListener('click', function (e) {
+        var item = e.target.closest('.sg-rail-item');
+        if (!item || !rail.contains(item)) return;
+        var items = Array.prototype.slice.call(rail.querySelectorAll('.sg-rail-item'));
+        items.forEach(function (el) {
+          var active = el === item;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-pressed', active ? 'true' : 'false');
+          var sub = el.querySelector('.sg-rail-item__sub');
+          if (sub && el.hasAttribute('data-idle-sub')) {
+            var next = active ? (el.getAttribute('data-active-sub') || 'ACTIVE') : el.getAttribute('data-idle-sub');
+            if (sub.textContent !== next) { sub.textContent = next; if (active) scramble(sub, 'touch'); }
+          }
+        });
+        var lbl = item.querySelector('.sg-rail-item__label');
+        rail.dispatchEvent(new CustomEvent('sg:select', {
+          bubbles: true,
+          detail: { index: items.indexOf(item), value: item.getAttribute('data-value') || '', label: lbl ? lbl.textContent.trim() : '' }
+        }));
+      });
+    }
+    vp.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(vp.querySelectorAll('.sg-rail-item')), i = items.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight') next = Math.min(items.length - 1, i + 1);
+      else if (e.key === 'ArrowLeft') next = Math.max(0, i - 1);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      if (next >= 0 && next !== i) {
+        e.preventDefault();
+        items[next].focus();
+        items[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        syncIndicator();
+      }
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(syncIndicator).observe(vp);
+    else window.addEventListener('resize', syncIndicator);
+    syncIndicator();
   });
   /* action lists: single active row + arrow-key navigation */
   document.querySelectorAll('.arow-list').forEach(function (list) {

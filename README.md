@@ -131,6 +131,7 @@ assets/svg/*.svg              glyphs and icons (multi-colour ones as -dark/-ligh
 ios/                          Swift package "ShingoKit" (iOS 17+), all colours dynamic
   Sources/ShingoKit/SGTheme.swift       SG colour tokens (dark/light + SG.Night + SGPalette + .sgNightFilter), SGFont, SGFace, font registration
   Sources/ShingoKit/SGControlPlates.swift  SGActionTile, SGFaderPlate (SGSlider), SGSplitCluster, SGStandbyCover, SGPlateButtonStyle
+  Sources/ShingoKit/SGSelectorRail.swift   SGSelectorRail, SGSelectorRailItem (4-up swipeable cut-plate rail)
   Sources/ShingoKit/SGImpression.swift  SGDisplayText: display type solid, screened, keyline or tone; SGScreenFill, SGKeyline
   Sources/ShingoKit/SGShapes.swift      SGHardX, DiamondMark, ChamferRect, TagCut, Brackets, UnitPolygon, SignalBars
   Sources/ShingoKit/SGTextures.swift    StripeField, Barcode, Spectrum, Scope
@@ -264,6 +265,7 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 | `.sg-fader-plate` (`.sg-slider`) | `SGFaderPlate` (`SGSlider`) | linear cut-plate slider with reticle thumb, scale ticks, tap-to-mute coral badge |
 | `.sg-cluster` | `SGSplitCluster` | 52% primary top cut-plate over two 48% secondary plates, 6 px gutter |
 | `.sg-standby` (`.sg-standby--night`, `--full`) | `SGStandbyCover` | dimmed dark/night diagonal-stripe standby cover, 12-hour clock, optional coral alert |
+| `.sg-rail`, `.sg-rail-track`, `.sg-rail-item` | `SGSelectorRail`, `SGSelectorRailItem` | continuously swipeable 4-up cut-plate tile rail with active coral block + shape bar, edge ticks, 3 px scroll track |
 | `.toast` | `SGToast` | compact cut-plate transient notice with coral left bar |
 | `details.disclosure` | `SGDisclosure` | collapsible cut-plate card with mechanical `▸`/`▾` marker |
 | `.codebox` | `SGCodeCallout` | framed cut-plate pairing / verification code in wide tabular figures |
@@ -284,7 +286,7 @@ Shingō started from two references: a sage and coral poster (palette, striped g
 
 ## SwiftUI coverage
 
-ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton, toast, disclosure plate, code callout, action list). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
+ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover, swipeable selector rail), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton, toast, disclosure plate, code callout, action list). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
 
 ## Fonts
 

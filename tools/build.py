@@ -948,6 +948,56 @@ def deck_controls():
           <div class="sg-standby__alert"><svg aria-hidden="true"><use href="#g-x-solid"/></svg><span>MIC MUTED</span></div>
         </div>
       </div></div>
+
+    <div class="inst inst--wide"><h3><span>Selector rail</span><span>.sg-rail .sg-rail-track .sg-rail-item · SGSelectorRail</span></h3>
+      <p>Continuously swipeable 4-up cut-plate tile rail with direct drag scrolling, active coral block plus shape bar, crisp edge overflow ticks, and a 3 px hairline scroll-track indicator when items extend past the viewport. Drag sideways, click to select, or use arrow keys.</p>
+      <div class="demo" style="display:block">
+        <div class="sg-rail" data-rail-select role="group" aria-label="Selector rail demo">
+          <div class="sg-rail-clip">
+            <div class="sg-rail-viewport">
+              <div class="sg-rail-strip">
+                <button class="sg-rail-item is-active" type="button" aria-pressed="true" data-value="alpha" data-idle-sub="PRIMARY" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·01</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-signal"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Sector Alpha</span>
+                  <span class="sg-rail-item__sub">ACTIVE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="north" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·02</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-routes"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Relay North</span>
+                  <span class="sg-rail-item__sub">STANDBY</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="unit-04" data-idle-sub="REMOTE" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·03</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-scan"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Field Unit 04</span>
+                  <span class="sg-rail-item__sub">REMOTE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="archive" data-idle-sub="OFFLINE" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·04</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-log"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Archive Vault</span>
+                  <span class="sg-rail-item__sub">OFFLINE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="backup" data-idle-sub="PASSIVE" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·05</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-grid"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Backup Link</span>
+                  <span class="sg-rail-item__sub">PASSIVE</span>
+                </button>
+                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="bridge" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
+                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·06</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-stats"/></svg></span></span>
+                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
+                  <span class="sg-rail-item__label">Ops Bridge</span>
+                  <span class="sg-rail-item__sub">STANDBY</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="sg-rail-track" aria-hidden="true"><div class="sg-rail-thumb"></div></div>
+        </div>
+      </div></div>
   </div>
 '''
 

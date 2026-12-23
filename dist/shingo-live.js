@@ -255,6 +255,110 @@
       tile.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   });
+  /* swipeable selector rail: direct horizontal pointer drag, live scroll-track thumb & edge overflow ticks */
+  var RAIL_SLOP = 6;
+  document.querySelectorAll('.sg-rail').forEach(function (rail) {
+    var vp = rail.querySelector('.sg-rail-viewport'), track = rail.querySelector('.sg-rail-track'), thumb = rail.querySelector('.sg-rail-thumb');
+    if (!vp) return;
+    function syncIndicator() {
+      var cw = vp.clientWidth, sw = vp.scrollWidth, sl = vp.scrollLeft, max = Math.max(0, sw - cw);
+      var hasOverflow = max > 1;
+      rail.setAttribute('data-overflow', hasOverflow ? 'true' : 'false');
+      rail.setAttribute('data-overflow-left', sl > 1 ? 'true' : 'false');
+      rail.setAttribute('data-overflow-right', (max - sl) > 1 ? 'true' : 'false');
+      if (track) track.hidden = !hasOverflow;
+      if (thumb && hasOverflow && sw > 0) {
+        var tw = Math.max(24, cw * (cw / sw));
+        var tx = max > 0 ? (sl / max) * (cw - tw) : 0;
+        thumb.style.width = tw + 'px';
+        thumb.style.transform = 'translateX(' + tx + 'px)';
+      }
+    }
+    var pointerId = null, downX = 0, startScroll = 0, dragging = false, suppressClick = false;
+    function endDrag() {
+      if (pointerId !== null && vp.hasPointerCapture && vp.hasPointerCapture(pointerId)) {
+        try { vp.releasePointerCapture(pointerId); } catch (_) {}
+      }
+      pointerId = null;
+      dragging = false;
+      rail.classList.remove('is-dragging');
+      if (suppressClick) setTimeout(function () { suppressClick = false; }, 0);
+    }
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      pointerId = e.pointerId; downX = e.clientX; startScroll = vp.scrollLeft; dragging = false; suppressClick = false;
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (pointerId === null || e.pointerId !== pointerId) return;
+      var dx = e.clientX - downX;
+      if (!dragging && Math.abs(dx) > RAIL_SLOP) {
+        dragging = true; suppressClick = true;
+        rail.classList.add('is-dragging');
+        if (vp.setPointerCapture) try { vp.setPointerCapture(pointerId); } catch (_) {}
+      }
+      if (dragging) {
+        e.preventDefault();
+        vp.scrollLeft = startScroll - dx;
+        syncIndicator();
+      }
+    });
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('lostpointercapture', endDrag);
+    vp.addEventListener('click', function (e) {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+    }, true);
+    vp.addEventListener('scroll', syncIndicator, { passive: true });
+    if (track) {
+      track.addEventListener('click', function (e) {
+        var r = track.getBoundingClientRect(), max = Math.max(0, vp.scrollWidth - vp.clientWidth);
+        if (r.width <= 0 || max <= 0) return;
+        var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        vp.scrollLeft = ratio * max;
+        syncIndicator();
+      });
+    }
+    if (rail.hasAttribute('data-rail-select')) {
+      rail.addEventListener('click', function (e) {
+        var item = e.target.closest('.sg-rail-item');
+        if (!item || !rail.contains(item)) return;
+        var items = Array.prototype.slice.call(rail.querySelectorAll('.sg-rail-item'));
+        items.forEach(function (el) {
+          var active = el === item;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-pressed', active ? 'true' : 'false');
+          var sub = el.querySelector('.sg-rail-item__sub');
+          if (sub && el.hasAttribute('data-idle-sub')) {
+            var next = active ? (el.getAttribute('data-active-sub') || 'ACTIVE') : el.getAttribute('data-idle-sub');
+            if (sub.textContent !== next) { sub.textContent = next; if (active) scramble(sub, 'touch'); }
+          }
+        });
+        var lbl = item.querySelector('.sg-rail-item__label');
+        rail.dispatchEvent(new CustomEvent('sg:select', {
+          bubbles: true,
+          detail: { index: items.indexOf(item), value: item.getAttribute('data-value') || '', label: lbl ? lbl.textContent.trim() : '' }
+        }));
+      });
+    }
+    vp.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(vp.querySelectorAll('.sg-rail-item')), i = items.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight') next = Math.min(items.length - 1, i + 1);
+      else if (e.key === 'ArrowLeft') next = Math.max(0, i - 1);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      if (next >= 0 && next !== i) {
+        e.preventDefault();
+        items[next].focus();
+        items[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        syncIndicator();
+      }
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(syncIndicator).observe(vp);
+    else window.addEventListener('resize', syncIndicator);
+    syncIndicator();
+  });
   /* action lists: single active row + arrow-key navigation */
   document.querySelectorAll('.arow-list').forEach(function (list) {
     function activate(row, focus) {
