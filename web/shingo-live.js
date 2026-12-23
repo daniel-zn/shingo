@@ -326,14 +326,15 @@
         items.forEach(function (el) {
           var active = el === item;
           el.classList.toggle('is-active', active);
+          el.classList.toggle('sg-tile--signal', active);
           el.setAttribute('aria-pressed', active ? 'true' : 'false');
-          var sub = el.querySelector('.sg-rail-item__sub');
+          var sub = el.querySelector('.sg-tile__sub');
           if (sub && el.hasAttribute('data-idle-sub')) {
             var next = active ? (el.getAttribute('data-active-sub') || 'ACTIVE') : el.getAttribute('data-idle-sub');
             if (sub.textContent !== next) { sub.textContent = next; if (active) scramble(sub, 'touch'); }
           }
         });
-        var lbl = item.querySelector('.sg-rail-item__label');
+        var lbl = item.querySelector('.sg-tile__label');
         rail.dispatchEvent(new CustomEvent('sg:select', {
           bubbles: true,
           detail: { index: items.indexOf(item), value: item.getAttribute('data-value') || '', label: lbl ? lbl.textContent.trim() : '' }

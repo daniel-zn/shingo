@@ -256,8 +256,7 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
     }
 
     private func emptyPlate(palette p: SGPalette) -> some View {
-        let shape = ChamferRect(cut: cut)
-        return VStack(spacing: 6) {
+        VStack(spacing: 6) {
             Text(emptyTitle)
                 .font(SGFont.title(14.5))
                 .textCase(.uppercase)
@@ -268,8 +267,7 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
                 .foregroundStyle(p.groundDim)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background { shape.fill(p.ground) }
-        .overlay { shape.strokeBorder(p.ground3, lineWidth: SG.hair) }
+        .chamferFrame(cut: cut, fill: p.ground, line: p.ground3)
     }
 }
 

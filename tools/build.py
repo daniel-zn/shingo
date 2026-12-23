@@ -956,41 +956,41 @@ def deck_controls():
           <div class="sg-rail-clip">
             <div class="sg-rail-viewport">
               <div class="sg-rail-strip">
-                <button class="sg-rail-item is-active" type="button" aria-pressed="true" data-value="alpha" data-idle-sub="PRIMARY" data-active-sub="ACTIVE">
-                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·01</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-signal"/></svg></span></span>
-                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
-                  <span class="sg-rail-item__label">Sector Alpha</span>
-                  <span class="sg-rail-item__sub">ACTIVE</span>
+                <button class="sg-tile sg-tile--signal sg-rail-item is-active" type="button" aria-pressed="true" data-value="alpha" data-idle-sub="PRIMARY" data-active-sub="ACTIVE">
+                  <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">S·01</span><i class="sg-tile__mark" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg aria-hidden="true"><use href="#g-signal"/></svg></span></span>
+                  <span class="sg-tile__rule" aria-hidden="true"></span>
+                  <span class="sg-tile__label">Sector Alpha</span>
+                  <span class="sg-tile__sub">ACTIVE</span>
                 </button>
-                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="north" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
-                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·02</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-routes"/></svg></span></span>
-                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
-                  <span class="sg-rail-item__label">Relay North</span>
-                  <span class="sg-rail-item__sub">STANDBY</span>
+                <button class="sg-tile sg-rail-item" type="button" aria-pressed="false" data-value="north" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
+                  <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">S·02</span><i class="sg-tile__mark" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg aria-hidden="true"><use href="#g-i-routes"/></svg></span></span>
+                  <span class="sg-tile__rule" aria-hidden="true"></span>
+                  <span class="sg-tile__label">Relay North</span>
+                  <span class="sg-tile__sub">STANDBY</span>
                 </button>
-                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="unit-04" data-idle-sub="REMOTE" data-active-sub="ACTIVE">
-                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·03</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-scan"/></svg></span></span>
-                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
-                  <span class="sg-rail-item__label">Field Unit 04</span>
-                  <span class="sg-rail-item__sub">REMOTE</span>
+                <button class="sg-tile sg-rail-item" type="button" aria-pressed="false" data-value="unit-04" data-idle-sub="REMOTE" data-active-sub="ACTIVE">
+                  <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">S·03</span><i class="sg-tile__mark" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg aria-hidden="true"><use href="#g-i-scan"/></svg></span></span>
+                  <span class="sg-tile__rule" aria-hidden="true"></span>
+                  <span class="sg-tile__label">Field Unit 04</span>
+                  <span class="sg-tile__sub">REMOTE</span>
                 </button>
-                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="archive" data-idle-sub="OFFLINE" data-active-sub="ACTIVE">
-                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·04</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-log"/></svg></span></span>
-                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
-                  <span class="sg-rail-item__label">Archive Vault</span>
-                  <span class="sg-rail-item__sub">OFFLINE</span>
+                <button class="sg-tile sg-rail-item" type="button" aria-pressed="false" data-value="archive" data-idle-sub="OFFLINE" data-active-sub="ACTIVE">
+                  <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">S·04</span><i class="sg-tile__mark" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg aria-hidden="true"><use href="#g-i-log"/></svg></span></span>
+                  <span class="sg-tile__rule" aria-hidden="true"></span>
+                  <span class="sg-tile__label">Archive Vault</span>
+                  <span class="sg-tile__sub">OFFLINE</span>
                 </button>
-                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="backup" data-idle-sub="PASSIVE" data-active-sub="ACTIVE">
-                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·05</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-grid"/></svg></span></span>
-                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
-                  <span class="sg-rail-item__label">Backup Link</span>
-                  <span class="sg-rail-item__sub">PASSIVE</span>
+                <button class="sg-tile sg-rail-item" type="button" aria-pressed="false" data-value="backup" data-idle-sub="PASSIVE" data-active-sub="ACTIVE">
+                  <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">S·05</span><i class="sg-tile__mark" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg aria-hidden="true"><use href="#g-i-grid"/></svg></span></span>
+                  <span class="sg-tile__rule" aria-hidden="true"></span>
+                  <span class="sg-tile__label">Backup Link</span>
+                  <span class="sg-tile__sub">PASSIVE</span>
                 </button>
-                <button class="sg-rail-item" type="button" aria-pressed="false" data-value="bridge" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
-                  <span class="sg-rail-item__top"><span class="sg-rail-item__meta"><span class="sg-rail-item__code">S·06</span><i class="sg-rail-item__mark" aria-hidden="true"></i></span><span class="sg-rail-item__icon"><svg aria-hidden="true"><use href="#g-i-stats"/></svg></span></span>
-                  <span class="sg-rail-item__rule" aria-hidden="true"></span>
-                  <span class="sg-rail-item__label">Ops Bridge</span>
-                  <span class="sg-rail-item__sub">STANDBY</span>
+                <button class="sg-tile sg-rail-item" type="button" aria-pressed="false" data-value="bridge" data-idle-sub="STANDBY" data-active-sub="ACTIVE">
+                  <span class="sg-tile__top"><span class="sg-tile__meta"><span class="sg-tile__code">S·06</span><i class="sg-tile__mark" aria-hidden="true"></i></span><span class="sg-tile__icon"><svg aria-hidden="true"><use href="#g-i-stats"/></svg></span></span>
+                  <span class="sg-tile__rule" aria-hidden="true"></span>
+                  <span class="sg-tile__label">Ops Bridge</span>
+                  <span class="sg-tile__sub">STANDBY</span>
                 </button>
               </div>
             </div>
