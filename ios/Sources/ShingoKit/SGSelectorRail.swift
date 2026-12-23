@@ -104,34 +104,53 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
         self.onSelect = onSelect
     }
 
+    private struct LayoutMetrics {
+        let viewportW: CGFloat
+        let tileW: CGFloat
+        let contentW: CGFloat
+        let maxScroll: CGFloat
+        let hasOverflow: Bool
+    }
+
+    private func metrics(for width: CGFloat) -> LayoutMetrics {
+        let viewportW = max(1, width)
+        let effectiveVisible = viewportW < 520 ? min(visibleCount, 2) : visibleCount
+        let computedTileW = (viewportW - spacing * CGFloat(effectiveVisible - 1)) / CGFloat(effectiveVisible)
+        let tileW = max(minItemWidth, computedTileW)
+        let contentW = items.isEmpty
+            ? viewportW
+            : CGFloat(items.count) * tileW + CGFloat(max(0, items.count - 1)) * spacing
+        let maxScroll = max(0, contentW - viewportW)
+        let hasOverflow = !items.isEmpty && maxScroll > 1
+        return LayoutMetrics(
+            viewportW: viewportW,
+            tileW: tileW,
+            contentW: contentW,
+            maxScroll: maxScroll,
+            hasOverflow: hasOverflow
+        )
+    }
+
     public var body: some View {
         let p = SGPalette.resolved(for: themeMode)
         GeometryReader { geo in
-            let viewportW = max(1, geo.size.width)
-            let effectiveVisible = viewportW < 520 ? min(visibleCount, 2) : visibleCount
-            let computedTileW = (viewportW - spacing * CGFloat(effectiveVisible - 1)) / CGFloat(effectiveVisible)
-            let tileW = max(minItemWidth, computedTileW)
-            let contentW = items.isEmpty
-                ? viewportW
-                : CGFloat(items.count) * tileW + CGFloat(max(0, items.count - 1)) * spacing
-            let maxScroll = max(0, contentW - viewportW)
-            let hasOverflow = !items.isEmpty && maxScroll > 1
-            let clampedOffset = min(max(scrollOffset, 0), maxScroll)
-            let showLeftEdge = hasOverflow && clampedOffset > 1
-            let showRightEdge = hasOverflow && (maxScroll - clampedOffset) > 1
+            let m = metrics(for: geo.size.width)
+            let clampedOffset = min(max(scrollOffset, 0), m.maxScroll)
+            let showLeftEdge = m.hasOverflow && clampedOffset > 1
+            let showRightEdge = m.hasOverflow && (m.maxScroll - clampedOffset) > 1
 
             VStack(spacing: 0) {
                 if items.isEmpty {
                     emptyPlate(palette: p)
-                        .frame(width: viewportW, height: itemHeight)
+                        .frame(width: m.viewportW, height: itemHeight)
                 } else {
                     ZStack {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: spacing) {
                                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                                     let isActive = selection == item.id
-                                    tile(item: item, index: index, isActive: isActive, palette: p)
-                                        .frame(width: tileW, height: itemHeight)
+                                    tile(item: item, index: index, isActive: isActive)
+                                        .frame(width: m.tileW, height: itemHeight)
                                 }
                             }
                             .background {
@@ -147,7 +166,7 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
                         .onPreferenceChange(SGRailScrollOffsetKey.self) { offset in
                             scrollOffset = offset
                         }
-                        .frame(width: viewportW, height: itemHeight)
+                        .frame(width: m.viewportW, height: itemHeight)
                         .clipped()
 
                         if showLeftEdge {
@@ -169,17 +188,17 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
                             .allowsHitTesting(false)
                         }
                     }
-                    .frame(width: viewportW, height: itemHeight)
+                    .frame(width: m.viewportW, height: itemHeight)
                 }
 
-                if hasOverflow {
-                    let thumbW = max(24, viewportW * (viewportW / contentW))
-                    let ratio = maxScroll > 0 ? clampedOffset / maxScroll : 0
-                    let thumbX = ratio * max(0, viewportW - thumbW)
+                if m.hasOverflow {
+                    let thumbW = max(24, m.viewportW * (m.viewportW / m.contentW))
+                    let ratio = m.maxScroll > 0 ? clampedOffset / m.maxScroll : 0
+                    let thumbX = ratio * max(0, m.viewportW - thumbW)
                     ZStack(alignment: .leading) {
                         Rectangle()
                             .fill(p.ground3)
-                            .frame(width: viewportW, height: 3)
+                            .frame(width: m.viewportW, height: 3)
                         Rectangle()
                             .fill(p.groundHi)
                             .frame(width: thumbW, height: 3)
@@ -190,7 +209,7 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
                 }
             }
             .background {
-                Color.clear.preference(key: SGRailWidthKey.self, value: viewportW)
+                Color.clear.preference(key: SGRailWidthKey.self, value: m.viewportW)
             }
         }
         .onPreferenceChange(SGRailWidthKey.self) { width in
@@ -202,68 +221,36 @@ public struct SGSelectorRail<Item: Identifiable, Icon: View>: View {
     }
 
     private var outerHeight: CGFloat {
-        guard !items.isEmpty else { return itemHeight }
         let width = viewportWidth > 0 ? viewportWidth : 640
-        let effectiveVisible = width < 520 ? min(visibleCount, 2) : visibleCount
-        let computedTileW = (width - spacing * CGFloat(effectiveVisible - 1)) / CGFloat(effectiveVisible)
-        let tileW = max(minItemWidth, computedTileW)
-        let contentW = CGFloat(items.count) * tileW + CGFloat(max(0, items.count - 1)) * spacing
-        return itemHeight + (contentW - width > 1 ? 9 : 0)
+        return itemHeight + (metrics(for: width).hasOverflow ? 9 : 0)
     }
 
-    private func tile(item: Item, index: Int, isActive: Bool, palette p: SGPalette) -> some View {
+    private func tile(item: Item, index: Int, isActive: Bool) -> some View {
         let code = codeProvider(item, index)
         let title = labelProvider(item)
         let sub = isActive ? activeSublabelProvider(item) : sublabelProvider(item)
 
-        return Button {
-            selection = item.id
-            onSelect?(item)
-        } label: {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(code)
-                            .sgMono(10.5)
-                            .foregroundStyle(isActive ? p.inkFixed.opacity(0.78) : p.inkDim)
-                        if isActive {
-                            Rectangle()
-                                .fill(p.inkFixed)
-                                .frame(width: 16, height: 6)
-                                .accessibilityHidden(true)
-                        }
-                    }
-                    Spacer(minLength: 4)
-                    iconProvider(item)
-                        .frame(width: 24, height: 24)
-                        .sgNightFilter(themeMode == .night)
-                }
-
-                Spacer(minLength: 8)
-
-                Rectangle()
-                    .fill(isActive ? p.inkFixed.opacity(0.27) : p.sageLine.opacity(0.7))
-                    .frame(height: 1)
-                    .padding(.bottom, 9)
-
-                Text(title)
-                    .font(SGFont.title(14.5))
-                    .textCase(.uppercase)
-                    .tracking(14.5 * 0.03)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-
-                Text(sub)
-                    .sgMono(10)
-                    .foregroundStyle(isActive ? p.inkFixed.opacity(0.78) : p.inkDim)
-                    .lineLimit(1)
-                    .padding(.top, 5)
+        return SGActionTile(
+            code: code,
+            label: title,
+            sublabel: sub,
+            signalBar: false,
+            isSignalBlock: isActive,
+            sublabelIsSignal: false,
+            cut: cut,
+            activeMark: true,
+            fillsHeight: true,
+            labelFont: SGFont.title(14.5),
+            labelTracking: 14.5 * 0.03,
+            labelLineLimit: 2,
+            action: {
+                selection = item.id
+                onSelect?(item)
+            },
+            icon: {
+                iconProvider(item)
             }
-            .padding(.horizontal, 15)
-            .padding(.vertical, 13)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        }
-        .buttonStyle(SGPlateButtonStyle(cut: cut, isSignalBlock: isActive))
+        )
         .accessibilityLabel("\(code), \(title), \(sub)")
         .accessibilityAddTraits(isActive ? [.isSelected] : [])
     }

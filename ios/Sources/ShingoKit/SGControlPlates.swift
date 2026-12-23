@@ -55,6 +55,11 @@ public struct SGActionTile<Icon: View>: View {
     public var cut: CGFloat
     public var action: () -> Void
     private let icon: Icon
+    private let activeMark: Bool
+    private let fillsHeight: Bool
+    private let labelFont: Font
+    private let labelTracking: CGFloat
+    private let labelLineLimit: Int
 
     @Environment(\.sgThemeMode) private var themeMode
 
@@ -69,6 +74,40 @@ public struct SGActionTile<Icon: View>: View {
         action: @escaping () -> Void = {},
         @ViewBuilder icon: () -> Icon
     ) {
+        self.init(
+            code: code,
+            label: label,
+            sublabel: sublabel,
+            signalBar: signalBar,
+            isSignalBlock: isSignalBlock,
+            sublabelIsSignal: sublabelIsSignal,
+            cut: cut,
+            activeMark: false,
+            fillsHeight: false,
+            labelFont: SGFont.display(15),
+            labelTracking: 15 * 0.03,
+            labelLineLimit: 1,
+            action: action,
+            icon: icon
+        )
+    }
+
+    init(
+        code: String,
+        label: String,
+        sublabel: String?,
+        signalBar: Bool,
+        isSignalBlock: Bool,
+        sublabelIsSignal: Bool,
+        cut: CGFloat,
+        activeMark: Bool,
+        fillsHeight: Bool,
+        labelFont: Font,
+        labelTracking: CGFloat,
+        labelLineLimit: Int,
+        action: @escaping () -> Void,
+        @ViewBuilder icon: () -> Icon
+    ) {
         self.code = code
         self.label = label
         self.sublabel = sublabel
@@ -76,6 +115,11 @@ public struct SGActionTile<Icon: View>: View {
         self.isSignalBlock = isSignalBlock
         self.sublabelIsSignal = sublabelIsSignal
         self.cut = cut
+        self.activeMark = activeMark
+        self.fillsHeight = fillsHeight
+        self.labelFont = labelFont
+        self.labelTracking = labelTracking
+        self.labelLineLimit = labelLineLimit
         self.action = action
         self.icon = icon()
     }
@@ -93,6 +137,11 @@ public struct SGActionTile<Icon: View>: View {
                             Rectangle()
                                 .fill(p.coral)
                                 .frame(width: 16, height: 5)
+                        } else if isSignalBlock && activeMark {
+                            Rectangle()
+                                .fill(p.inkFixed)
+                                .frame(width: 16, height: 6)
+                                .accessibilityHidden(true)
                         }
                     }
                     Spacer(minLength: 4)
@@ -109,10 +158,11 @@ public struct SGActionTile<Icon: View>: View {
                     .padding(.bottom, 10)
 
                 Text(label)
-                    .font(SGFont.display(15))
+                    .font(labelFont)
                     .textCase(.uppercase)
-                    .tracking(15 * 0.03)
-                    .lineLimit(1)
+                    .tracking(labelTracking)
+                    .lineLimit(labelLineLimit)
+                    .multilineTextAlignment(.leading)
 
                 if let sublabel, !sublabel.isEmpty {
                     Text(sublabel)
@@ -128,7 +178,12 @@ public struct SGActionTile<Icon: View>: View {
             }
             .padding(.horizontal, 15)
             .padding(.vertical, 14)
-            .frame(maxWidth: .infinity, minHeight: 118, alignment: .leading)
+            .frame(
+                maxWidth: .infinity,
+                minHeight: fillsHeight ? nil : 118,
+                maxHeight: fillsHeight ? .infinity : nil,
+                alignment: .leading
+            )
         }
         .buttonStyle(SGPlateButtonStyle(cut: cut, isSignalBlock: isSignalBlock))
     }
