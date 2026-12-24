@@ -18,13 +18,19 @@ public struct SGState: View {
     public init(_ kind: SGStateKind, label: String? = nil) { self.kind = kind; self.label = label }
     public var body: some View {
         HStack(spacing: 8) {
-            mark.frame(width: kind == .syncing ? 22 : 11, height: 11)
-            SGScrambleText(label ?? kind.rawValue, weight: .touch).sgMono(10.5)
+            SGStateMark(kind).frame(width: kind == .syncing ? 22 : 11, height: 11)
+            SGScrambleText(label ?? kind.rawValue, weight: .touch).sgMono(10.5).lineLimit(1).fixedSize(horizontal: true, vertical: false)
         }
         .foregroundStyle(kind == .fault ? SG.signalText : (kind == .offline ? SG.groundDim : SG.groundHi))
         .accessibilityElement(children: .combine)
     }
-    @ViewBuilder private var mark: some View {
+}
+
+/// The shape on its own, for a legend, a map pin or a status matrix.
+public struct SGStateMark: View {
+    var kind: SGStateKind
+    public init(_ kind: SGStateKind) { self.kind = kind }
+    @ViewBuilder public var body: some View {
         switch kind {
         case .nominal: Rectangle().fill(SG.groundHi)
         case .caution: HazardFill(a: SG.groundHi, b: .clear, period: 4).overlay(Rectangle().strokeBorder(SG.groundHi, lineWidth: SG.hair))
@@ -35,49 +41,84 @@ public struct SGState: View {
     }
 }
 
+/// A two-column matrix of system states: a wide-caps line over a mono status, with the state's own shape.
+public struct SGStatusMatrix: View {
+    public struct Item { public let title: String; public let status: String; public let kind: SGStateKind
+        public init(_ title: String, status: String, kind: SGStateKind = .nominal) { self.title = title; self.status = status; self.kind = kind } }
+    var items: [Item]; var columns: Int
+    public init(_ items: [Item], columns: Int = 2) { self.items = items; self.columns = columns }
+    public var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 18, alignment: .topLeading), count: columns), alignment: .leading, spacing: 12) {
+            ForEach(items.indices, id: \.self) { i in
+                let it = items[i]
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(it.title).sgWordmark(11.5).foregroundStyle(SG.groundHi)
+                    HStack(spacing: 6) {
+                        SGStateMark(it.kind).frame(width: it.kind == .syncing ? 14 : 8, height: 8)
+                        Text(it.status).sgMono(10).foregroundStyle(it.kind == .fault ? SG.signalText : SG.groundDim)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
 // MARK: Spec table
 
 /// A list as an engineering spec sheet: coded columns, row index, tabular figures,
-/// and the coral bar on the selected row.
+/// and the coral bar on the selected row. `tight` drops the index and the codes and closes the rows up,
+/// for a short read-only table on a phone: its rows do not select.
 public struct SGSpecTable<Row: Identifiable, Cells: View>: View {
     public struct Column { public let code: String; public let title: String; public let trailing: Bool
         public init(_ code: String, _ title: String, trailing: Bool = false) { self.code = code; self.title = title; self.trailing = trailing } }
     let columns: [Column]; let rows: [Row]
     @Binding var selection: Row.ID?
+    let tight: Bool
     let cells: (Row) -> Cells
 
-    public init(columns: [Column], rows: [Row], selection: Binding<Row.ID?>, @ViewBuilder cells: @escaping (Row) -> Cells) {
-        self.columns = columns; self.rows = rows; _selection = selection; self.cells = cells
+    public init(columns: [Column], rows: [Row], selection: Binding<Row.ID?>, tight: Bool = false, @ViewBuilder cells: @escaping (Row) -> Cells) {
+        self.columns = columns; self.rows = rows; _selection = selection; self.tight = tight; self.cells = cells
+    }
+
+    /// Read-only compact table without row selection, row index, or column codes.
+    public init(columns: [Column], rows: [Row], @ViewBuilder cells: @escaping (Row) -> Cells) {
+        self.columns = columns; self.rows = rows; _selection = .constant(nil); self.tight = true; self.cells = cells
     }
 
     public var body: some View {
         VStack(spacing: 0) {
             HStack(alignment: .bottom) {
-                Text("Nº").frame(width: 28, alignment: .leading)
+                if !tight { Text("Nº").frame(width: 28, alignment: .leading) }
                 ForEach(columns.indices, id: \.self) { i in
                     VStack(alignment: columns[i].trailing ? .trailing : .leading, spacing: 2) {
-                        Text(columns[i].code).sgMono(8.5).foregroundStyle(SG.groundDim)
+                        if !tight { Text(columns[i].code).sgMono(10).foregroundStyle(SG.groundDim) }
                         SGScrambleText(columns[i].title, weight: .label, delay: 0.09 + Double(i) * 0.018)
                     }
                     .frame(maxWidth: .infinity, alignment: columns[i].trailing ? .trailing : .leading)
                 }
             }
             .sgCap(10).foregroundStyle(SG.groundHi)
-            .padding(.horizontal, 14).padding(.bottom, 7)
+            .padding(.horizontal, tight ? 0 : 14).padding(.bottom, tight ? 6 : 7)
             .overlay(alignment: .bottom) { Rectangle().fill(SG.groundHi).frame(height: SG.hair) }
             ForEach(Array(rows.enumerated()), id: \.element.id) { i, row in
-                let on = row.id == selection
-                HStack {
-                    Text(String(format: "%02d", i + 1)).sgMono(10).foregroundStyle(SG.groundDim).frame(width: 28, alignment: .leading)
+                let on = !tight && row.id == selection
+                let rowView = HStack {
+                    if !tight { Text(String(format: "%02d", i + 1)).sgMono(10).foregroundStyle(SG.groundDim).frame(width: 28, alignment: .leading) }
                     cells(row)
                 }
-                .padding(.horizontal, 14).padding(.vertical, 9)
+                .padding(.horizontal, tight ? 0 : 14).padding(.vertical, tight ? 6.5 : 9)
                 .background(on ? SG.ground2 : .clear)
                 .overlay(alignment: .leading) { if on { Rectangle().fill(SG.coral).frame(width: 4) } }
                 .overlay(alignment: .bottom) { Rectangle().fill(SG.ground3).frame(height: 1) }
-                .contentShape(Rectangle())
-                .onTapGesture { selection = row.id; SGHaptics.tick() }
-                .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+                if tight {
+                    rowView
+                } else {
+                    rowView
+                        .contentShape(Rectangle())
+                        .onTapGesture { selection = row.id; SGHaptics.tick() }
+                        .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+                }
             }
         }
     }

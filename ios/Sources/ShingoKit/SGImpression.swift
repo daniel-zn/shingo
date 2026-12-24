@@ -53,6 +53,7 @@ public struct SGScreenFill: View {
     }
     public var body: some View {
         Canvas { ctx, size in
+            ctx.clip(to: Path(CGRect(origin: .zero, size: size)))
             // level pitch and width of a 45° line `period` apart and `line` thick
             let r2 = CGFloat(2).squareRoot()
             let step = period * r2, wide = line * r2

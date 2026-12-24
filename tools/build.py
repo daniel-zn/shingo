@@ -133,10 +133,24 @@ G["mark"] = ("0 0 100 100", '<g transform="rotate(45 50 50)"><path fill-rule="ev
 G["reticle"] = ("0 0 100 100", '<path d="M8 32V8H32 M68 8H92V32 M92 68V92H68 M32 92H8V68" fill="none" stroke="currentColor" stroke-width="7"/><path d="M50 34V66M34 50H66" stroke="currentColor" stroke-width="6"/>')
 G["grid"] = ("0 0 100 100", '<path d="M10 10H90V90H10Z M36.7 10V90 M63.3 10V90 M10 36.7H90 M10 63.3H90" fill="none" stroke="currentColor" stroke-width="6"/>')
 G["signal"] = ("0 0 100 100", '<g fill="currentColor"><path d="M8 70H24V92H8Z"/><path d="M32 52H48V92H32Z"/><path d="M56 32H72V92H56Z"/><path d="M80 10H96V92H80Z"/></g>')
-_scope = [f'<polygon points="{octagon(100, 100, r)}" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>' for r in (92, 70, 48, 26)]
-_scope.append('<path d="M100 4V196 M4 100H196" stroke="currentColor" stroke-width="1" opacity=".4"/>')
-_scope.append('<polygon points="100,100 178,52 190,84" fill="var(--coral)" opacity=".5"/>')
-G["scope"] = ("0 0 200 200", "".join(_scope))
+def _sweep():
+    """The scope's sweep: one eighth of the octagon, from the lower "/" radius back to the upright. No tint: "/" lines
+    that thin out behind the solid leading edge, the way a tube fades. Drawn as shapes so it exports as plain SVG."""
+    o = []
+    for k in range(1, 12):
+        c = 200 + k * 7.6                               # each line is x + y = c, parallel to the leading edge
+        x1, y1 = 100, c - 100                           # ... from the upright
+        x0, y0 = ((c - 120.2) / 2, (c + 120.2) / 2) if c < 249.8 else (c - 185, 185)   # ... to the octagon's edge
+        if y1 < 184:
+            o.append(f'<path d="M{f(x0)} {f(y0)}L{f(x1)} {f(y1)}" stroke-width="{f(3.4 - k * .27)}"/>')
+    return ('<g fill="none" stroke="var(--coral)">' + "".join(o) + '<path d="M39.9 160.1L100 100" stroke-width="4.5"/></g>')
+
+
+_scope = [f'<polygon points="{octagon(100, 100, r)}" fill="none" stroke="{"currentColor" if r == 92 else "var(--ground-dim)"}" stroke-width="1.5"/>' for r in (92, 70, 48, 26)]
+_scope.append('<path d="M100 15V185 M15 100H185" stroke="var(--ground-dim)" stroke-width="1"/>')
+_scope.append('<path d="M100 8V20 M100 180V192 M8 100H20 M180 100H192" stroke="currentColor" stroke-width="1.5"/>')
+G["scope-grid"] = ("0 0 200 200", "".join(_scope))
+G["scope"] = ("0 0 200 200", "".join(_scope) + _sweep())
 _spec = []
 for i in range(40):
     hgt = 10 + 62 * abs(math.sin(i * 0.53) * math.cos(i * 0.21 + 1.1))
@@ -193,7 +207,7 @@ def _chamf(cx, cy, hw, hh, c):
 
 def _bg_tunnel(cx=150, cy=228):
     # clipped to the hero window so the masthead and body stay clean
-    o = ['<clipPath id="bgt"><rect x="0" y="118" width="390" height="214"/></clipPath><g clip-path="url(#bgt)">',
+    o = ['<clipPath id="bgt"><rect x="0" y="142" width="390" height="190"/></clipPath><g clip-path="url(#bgt)">',
          f'<path d="M{cx-520} {cy+520} L{cx+520} {cy-520}" stroke="var(--ground-3)" stroke-width="1" stroke-dasharray="2 6"/>']
     for i, h in enumerate(range(18, 330, 18)):
         col = "var(--ground-hi)" if i < 3 else "var(--ground-3)"
@@ -291,19 +305,19 @@ def _m_tumblers():
     o = ['<path d="M0 48H342" stroke="var(--ground-dim)" stroke-width="1" stroke-dasharray="3 4"/>']
     offs = [0, 0, 0, 12, -10, 18]
     for i, d in enumerate(offs):
-        x = 7 + i * 56
-        o.append(f'<rect x="{x}" y="6" width="44" height="84" fill="none" stroke="var(--ground-3)" stroke-width="1.5"/>')
+        x = i * 59.6
+        o.append(f'<rect x="{f(x+.75)}" y="6" width="42.5" height="84" fill="var(--ground)" stroke="var(--ground-dim)" stroke-width="1.5"/>')
         col = "var(--coral)" if i == 2 else "currentColor"
         top = 46 + d
-        o.append(f'<rect x="{x+14}" y="12" width="16" height="{top-12}" fill="{col}"/>')
+        o.append(f'<rect x="{f(x+14)}" y="12" width="16" height="{top-12}" fill="{col}"/>')
         bot = 50 + d
-        o.append(f'<polygon points="{x+14},{bot} {x+30},{bot} {x+30},{84-8} {x+22},84 {x+14},84" fill="none" stroke="{col}" stroke-width="2"/>')
-        o.append(f'<text x="{x+22}" y="104" text-anchor="middle" class="xp-m" font-size="8" fill="var(--ground-dim)">P{i+1}</text>')
+        o.append(f'<polygon points="{f(x+15)},{bot+1} {f(x+29)},{bot+1} {f(x+29)},{84-8} {f(x+21)},84 {f(x+15)},84" fill="none" stroke="{col}" stroke-width="2"/>')
+        o.append(f'<text x="{f(x+22)}" y="105" text-anchor="middle" class="xp-m" font-size="10" fill="{"var(--ground-hi)" if i < 3 else "var(--ground-dim)"}">P{i+1}</text>')
     return o
 
 
 def _m_stamp():
-    o = ['<rect x="4" y="4" width="92" height="112" fill="currentColor"/>']
+    o = ['<g transform="translate(-1 0)"><rect x="4" y="4" width="92" height="112" fill="currentColor"/>']
     for k in range(12):
         o.append(f'<rect x="{8 + k*7.6:.1f}" y="1" width="4" height="6" fill="var(--ground)"/><rect x="{8 + k*7.6:.1f}" y="113" width="4" height="6" fill="var(--ground)"/>')
     for k in range(14):
@@ -311,25 +325,27 @@ def _m_stamp():
     o.append('<rect x="14" y="14" width="72" height="92" fill="none" stroke="var(--ground)" stroke-width="1.5"/>')
     o.append('<g transform="rotate(45 50 50)"><path fill-rule="evenodd" fill="var(--coral)" d="M36 36H64V64H36Z M44 46H54V56H44Z"/></g>')
     o.append('<text x="50" y="98" text-anchor="middle" class="xp-d" font-size="15" fill="var(--ground)">0.09</text>')
-    for k in range(5):
-        o.append(f'<rect x="70" y="{28 + k*14}" width="130" height="3" fill="currentColor"/>')
-    o.append('<rect x="118" y="36" width="70" height="46" fill="var(--ground)" stroke="currentColor" stroke-width="2"/>')
-    o.append('<text x="153" y="55" text-anchor="middle" class="xp-m" font-size="9" fill="currentColor">LIS · 04</text>')
-    o.append('<text x="153" y="70" text-anchor="middle" class="xp-m" font-size="9" fill="currentColor">17·11·26</text>')
+    o.append('</g>')
+    for k in range(5):      # cancel bars: knocked out of the stamp, printed on the envelope, out to the gutter
+        y = 27 + k * 14
+        o.append(f'<rect x="74" y="{y}" width="24" height="3" fill="var(--ground)"/><rect x="98" y="{y}" width="244" height="3" fill="currentColor"/>')
+    o.append('<rect x="138" y="28" width="92" height="57" fill="var(--ground)" stroke="currentColor" stroke-width="2"/>')
+    for y, t in ((46, "LIS · 04"), (60, "17·11·26"), (74, "9:12 AM")):
+        o.append(f'<text x="184" y="{y}" text-anchor="middle" class="xp-m" font-size="11" fill="currentColor">{t}</text>')
     return o
 
 
 def _m_dip():
-    o = ['<rect x="2" y="2" width="338" height="96" fill="none" stroke="currentColor" stroke-width="1.5"/>',
-         '<text x="14" y="18" class="xp-m" font-size="8.5" fill="currentColor">ON ▲</text>',
-         '<text x="328" y="18" text-anchor="end" class="xp-m" font-size="8.5" fill="var(--ground-dim)">CFG · 1011 0110</text>']
+    o = ['<rect x=".75" y=".75" width="340.5" height="98.5" fill="var(--ground)" stroke="currentColor" stroke-width="1.5"/>',
+         '<text x="26" y="19" class="xp-m" font-size="10" fill="currentColor">ON ▲</text>',
+         '<text x="316" y="19" text-anchor="end" class="xp-m" font-size="10" fill="var(--ground-dim)">CFG · 1011 0110</text>']
     states = [1, 0, 1, 1, 0, 1, 1, 0]
     for i, on in enumerate(states):
         x = 26 + i * 38
         o.append(f'<rect x="{x}" y="26" width="24" height="52" fill="var(--ground-3)"/>')
         col = "var(--coral)" if i == 5 else "currentColor"
         o.append(f'<rect x="{x+3}" y="{29 if on else 52}" width="18" height="23" fill="{col}"/>')
-        o.append(f'<text x="{x+12}" y="92" text-anchor="middle" class="xp-m" font-size="8" fill="var(--ground-dim)">{i+1}</text>')
+        o.append(f'<text x="{x+12}" y="91.5" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">{i+1}</text>')
     return o
 
 
@@ -349,8 +365,8 @@ def _m_barbs():
             o.append(f'<path d="M{x} {y+16}L{x+16} {y}" stroke="{col}" stroke-width="2.5"/>'); y += 8; rem -= 10
         if rem >= 5:
             o.append(f'<path d="M{x} {y+16}L{x+8} {y+8}" stroke="{col}" stroke-width="2.5"/>')
-        o.append(f'<text x="{x}" y="106" text-anchor="middle" class="xp-m" font-size="8.5" fill="var(--ground-dim)">{h}</text>')
-        o.append(f'<text x="{x+12}" y="84" class="xp-m" font-size="8.5" fill="currentColor">{v}</text>')
+        o.append(f'<text x="{x}" y="106" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">{h}</text>')
+        o.append(f'<text x="{x+12}" y="84" class="xp-m" font-size="10" fill="currentColor">{v}</text>')
     return o
 
 
@@ -359,7 +375,7 @@ def _m_compass():
     for ang, L, col in [(0, 34, "var(--coral)"), (90, 30, "currentColor"), (180, 30, "currentColor"), (270, 30, "currentColor"),
                         (45, 18, "var(--ground-dim)"), (135, 18, "var(--ground-dim)"), (225, 18, "var(--ground-dim)"), (315, 18, "var(--ground-dim)")]:
         o.append(f'<g transform="rotate({ang} 40 40)"><polygon points="40,{40-L} 45,40 40,{40+5} 35,40" fill="{col}"/></g>')
-    o.append('<text x="40" y="78" text-anchor="middle" class="xp-m" font-size="8" fill="currentColor">N 038°</text>')
+    o.append('<text x="40" y="78" text-anchor="middle" class="xp-m" font-size="10" fill="currentColor">N 038°</text>')
     return o
 
 
@@ -373,7 +389,7 @@ def _m_print():
 
 def _m_flow():
     o = [f'<polygon points="{_chamf(30, 27, 28, 20, 8)}" fill="none" stroke="currentColor" stroke-width="1.5"/>',
-         '<text x="30" y="31" text-anchor="middle" class="xp-m" font-size="9" fill="currentColor">4417</text>',
+         '<text x="30" y="31" text-anchor="middle" class="xp-m" font-size="11" fill="currentColor">4417</text>',
          f'<polygon points="{_chamf(312, 27, 28, 20, 8)}" fill="currentColor"/>',
          '<text x="312" y="32" text-anchor="middle" class="xp-t" font-size="12" fill="var(--ground)">LS</text>']
     for k in range(10):
@@ -381,7 +397,7 @@ def _m_flow():
         col = "var(--coral)" if k == 6 else ("currentColor" if k < 6 else "var(--ground-3)")
         o.append(f'<polygon points="{x+8},18 {x+16},18 {x+8},36 {x},36" fill="{col}"/>')
     o.append('<polygon points="266,20 280,27 266,34" fill="currentColor"/>')
-    o.append('<text x="171" y="52" text-anchor="middle" class="xp-m" font-size="8.5" fill="var(--ground-dim)">7 / 10 PACKETS · AES-256</text>')
+    o.append('<text x="171" y="52" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">7 / 10 PACKETS · AES-256</text>')
     return o
 
 
@@ -401,11 +417,11 @@ def _m_meters():
             y = 150 - k * 9
             col = "var(--coral)" if k == lv - 1 and k >= 12 else ("currentColor" if k < lv else "var(--ground-3)")
             o.append(f'<rect x="{x}" y="{y}" width="14" height="6" fill="{col}"/>')
-        o.append(f'<text x="{x+7}" y="168" text-anchor="middle" class="xp-m" font-size="8" fill="var(--ground-dim)">{lab}</text>')
+        o.append(f'<text x="{x+7}" y="168" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">{lab}</text>')
     return o
 
 
-for _k, _vb, _fn in [("m-tumblers", "0 0 342 108", _m_tumblers), ("m-stamp", "0 0 200 120", _m_stamp), ("m-dip", "0 0 342 100", _m_dip),
+for _k, _vb, _fn in [("m-tumblers", "0 0 342 108", _m_tumblers), ("m-stamp", "0 0 342 120", _m_stamp), ("m-dip", "0 0 342 100", _m_dip),
                      ("m-barbs", "0 0 342 112", _m_barbs), ("m-compass", "0 0 80 82", _m_compass), ("m-print", "0 0 60 64", _m_print),
                      ("m-flow", "0 0 342 56", _m_flow), ("m-micro", "0 0 342 140", _m_micro), ("m-meters", "0 0 38 172", _m_meters)]:
     G[_k] = (_vb, "".join(_fn()))
@@ -533,8 +549,10 @@ def exploded_x(cx, cy, s, h=None, fill="var(--coral)"):
 
 # ---------------------------------------------------------------- relay network diagram
 # Routes run level or along "/" only; nodes are cut squares; one route is the signal.
-def relay_net(cities, routes, hot=None, label=True, size=12):
-    """cities: {name: (x, y, sub)}; routes: [[name or (x, y), ...]]; hot: index of the coral route."""
+def relay_net(cities, routes, hot=None, label=True, size=12, sub_pt=10):
+    """cities: {name: (x, y, sub, (dx, dy, anchor))}, the last part placing the label on the node's free side so no
+    route runs through it; routes: [[name or (x, y), ...]]; hot: index of the coral route; sub_pt: raise it where the
+    map prints scaled down, so the second line stays at 10 px."""
     def pt(p):
         return cities[p][:2] if isinstance(p, str) else p
     o = []
@@ -543,18 +561,19 @@ def relay_net(cities, routes, hot=None, label=True, size=12):
         col = "var(--coral)" if i == hot else "var(--ground-hi)"
         w = 3 if i == hot else 1.5
         o.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="miter"/>')
-    for name, (x, y, sub) in cities.items():
+    for name, (x, y, sub, (dx, dy, anchor)) in cities.items():
         h = size / 2
         o.append(f'<polygon points="{f(x-h+3)},{f(y-h)} {f(x+h)},{f(y-h)} {f(x+h)},{f(y+h-3)} {f(x+h-3)},{f(y+h)} {f(x-h)},{f(y+h)} {f(x-h)},{f(y-h+3)}" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/>')
         o.append(f'<rect x="{f(x-2)}" y="{f(y-2)}" width="4" height="4" fill="var(--ground-hi)"/>')
         if label:
-            o.append(f'<text x="{f(x+h+6)}" y="{f(y-2)}" class="xp-t" font-size="11" fill="var(--ground-hi)">{name.upper()}</text>'
-                     f'<text x="{f(x+h+6)}" y="{f(y+9)}" class="xp-m" font-size="6.5" fill="var(--ground-dim)">{sub}</text>')
+            o.append(f'<text x="{f(x+dx)}" y="{f(y+dy)}" text-anchor="{anchor}" class="xp-t" font-size="12" fill="var(--ground-hi)">{name.upper()}</text>'
+                     f'<text x="{f(x+dx)}" y="{f(y+dy+12)}" text-anchor="{anchor}" class="xp-m" font-size="{sub_pt}" fill="var(--ground-dim)">{sub}</text>')
     return "".join(o)
 
 
-NET_CITIES = {"Lisbon": (60, 250, "RELAY 04 · 23 MS"), "Porto": (60, 130, "RELAY 07 · 31 MS"), "Lyon": (170, 100, "RELAY 02 · 48 MS"),
-              "Osaka": (250, 30, "RELAY 12 · 212 MS"), "Seoul": (220, 210, "RELAY 09 · 188 MS")}
+NET_CITIES = {"Lisbon": (60, 250, "R04 · 23 MS", (-6, 22, "start")), "Porto": (60, 130, "R07 · 31 MS", (-4, -26, "middle")),
+              "Lyon": (170, 100, "R03 · 212 MS", (0, 22, "middle")), "Osaka": (250, 30, "R12 · 240 MS", (-14, -2, "end")),
+              "Seoul": (220, 210, "R09 · 188 MS", (14, -1, "start"))}
 NET_ROUTES = [["Lisbon", (60, 190), "Porto"], ["Porto", (110, 130), (140, 100), "Lyon"], ["Lyon", (200, 100), (250, 50), "Osaka"],
               ["Lisbon", (130, 250), (170, 210), "Seoul"], ["Seoul", (220, 140), (250, 110), (250, 30)]]
 
@@ -572,7 +591,7 @@ def export_glyphs():
     d = ROOT / "assets" / "svg"
     d.mkdir(parents=True, exist_ok=True)
     for k, (vb, inner) in G.items():
-        if k.startswith(("bg-", "m-")):
+        if k.startswith(("bg-", "m-")) or k == "scope-grid":
             continue
         w, h = vb.split()[2:]
         body = inner.replace("currentColor", "var(--ink)")
@@ -597,7 +616,7 @@ def keyart(mode):
       <div class="ka-stack">{stack}</div>
       <div class="yearspan sg-num ka-year">20<i></i>26</div>
       <div class="ka-body">
-        <div class="ka-plate"><b>Future engineering</b><div class="sg-jp sg-justify">未来工学</div><b>Ingénierie du futur</b></div>
+        <div class="ka-plate"><b class="sg-justify">Future engineering</b><div class="sg-jp sg-justify">未来工学</div><b class="sg-justify">Ingénierie du futur</b></div>
         <div class="ka-chev"><svg viewBox="0 0 300 230"><use href="#g-chevrons"/></svg></div>
         <div class="ka-data">{data}</div>
         <div class="ka-side"><div><div class="sg-num">09</div><div class="sg-mono" style="margin-top:1.6cqw">UNIT · SECTOR 04</div></div>
@@ -679,19 +698,19 @@ def _mo_tunnel():
 
 
 def _xp_relay():
-    o = ['<polygon points="94,170 330,170 330,452 316,466 80,466 80,184" fill="none" stroke="var(--ground-3)" stroke-width="1.5"/>',
+    o = ['<polygon points="94,170 376,170 376,438 362,452 80,452 80,184" fill="none" stroke="var(--ground-3)" stroke-width="1.5"/>',
          f'<g transform="translate(92 176) scale(.9)">{relay_net(NET_CITIES, NET_ROUTES, hot=3)}</g>',
          '<g stroke="var(--ground-dim)" stroke-width=".8" opacity=".7">'
-         '<path d="M0 158H400 M0 470H400 M68 44V474 M340 44V474"/></g>',
-         '<g fill="var(--ground-hi)"><rect x="64" y="154" width="8" height="8"/><rect x="336" y="466" width="8" height="8"/></g>',
+         '<path d="M0 158H400 M0 470H330 M68 158V474 M340 44V334"/></g>',
+         '<g fill="var(--ground-hi)"><rect x="64" y="154" width="8" height="8"/><rect x="336" y="330" width="8" height="8"/></g>',
          '<path d="M330 120h20 M340 110v20 M60 470h16 M68 462v16" stroke="var(--ground-hi)" stroke-width="1.5"/>',
          exploded_x(278, 108, 40),
          '<polygon points="38,300 92,300 92,470 24,470 24,314" fill="var(--ground-hi)"/>',
          ''.join(f'<text x="58" y="{344 + i*30}" text-anchor="middle" class="xp-j" font-size="24" fill="var(--ground)">{c}</text>' for i, c in enumerate("中継塔"))
-         + '<text x="58" y="458" text-anchor="middle" class="xp-m" font-size="7" fill="var(--ground)">Nº 05</text>',
-         '<text x="350" y="60" class="xp-m" font-size="7" fill="var(--ground-dim)" transform="rotate(90 350 60)">2835 × 1890 PX · 200 PPI</text>',
-         '<text x="24" y="70" class="xp-m" font-size="7" fill="var(--ground-dim)">ABOVE THE NOISE,</text><text x="24" y="80" class="xp-m" font-size="7" fill="var(--ground-dim)">MACHINES HUM IN SILENCE</text>',
-         '<text x="24" y="120" class="xp-d" font-size="11" fill="var(--ground-hi)">2026</text><text x="24" y="134" class="xp-m" font-size="7" fill="var(--ground-dim)">NOV 17</text>']
+         + '<text x="58" y="458" text-anchor="middle" class="xp-m" font-size="9" fill="var(--ground)">Nº 05</text>',
+         '<text x="366" y="52" class="xp-m" font-size="9" fill="var(--ground-dim)" transform="rotate(90 366 52)">2835 × 1890 PX</text>',
+         '<text x="24" y="66" class="xp-m" font-size="9" fill="var(--ground-dim)">ABOVE THE NOISE,</text><text x="24" y="79" class="xp-m" font-size="9" fill="var(--ground-dim)">MACHINES HUM IN SILENCE</text>',
+         '<text x="24" y="122" class="xp-d" font-size="18" fill="var(--ground-hi)">2026</text><text x="24" y="138" class="xp-m" font-size="9" fill="var(--ground-dim)">NOV 17</text>']
     return _xp_frame("05", "RELAY", "中継", "SILENT RELAY · FIVE NODES · ONE SIGNAL ROUTE", "".join(o))
 
 
@@ -705,19 +724,17 @@ def _xp_ops():
             (24, 152, "Field unit calibrated", "Status – online"), (190, 152, "Relay certified", "Status – operational")]
     for x, y, a, b in stat:
         o.append(f'<text x="{x}" y="{y}" class="xp-t" font-size="10.5" fill="var(--ground-hi)">{a.upper()}</text>'
-                 f'<text x="{x}" y="{y+12}" class="xp-m" font-size="7.5" fill="var(--ground-dim)">{b.upper()}</text>')
+                 f'<text x="{x}" y="{y+12}" class="xp-m" font-size="9" fill="var(--ground-dim)">{b.upper()}</text>')
     o.append('<text x="376" y="134" text-anchor="end" class="xp-d" font-size="22" fill="var(--ground-hi)">LIS</text>')
     o.append('<rect x="356" y="146" width="20" height="20" fill="none" stroke="var(--ground-hi)" stroke-width="2"/><text x="366" y="160" text-anchor="middle" class="xp-t" font-size="11" fill="var(--ground-hi)">R</text>')
     word, w = constructed("AX-09", unit=11.6, x=24, y=188)
     o.append(word)
-    lines = ["AX-09 IS A ████ RELAY DIVISION FOCUSED", "ON SEALED ROUTING AND ███████ ████", "INFRASTRUCTURE. OUR KEYS INTEGRATE", "DIRECTLY INTO ██████ NETWORKS, ENABLING", "QUIET TRANSIT AND ████ EXECUTION."]
+    lines = ["AX-09 IS A ████ RELAY UNIT", "ON SEALED ROUTES AND ██████", "LINKS. OUR KEYS FEED ████", "NETWORKS FOR QUIET TRANSIT", "AND ██████ EXECUTION."]
+    adv = 6.4                                       # the pitch both the letters (textLength) and the bars are set on
     for i, ln in enumerate(lines):
-        x = 24
-        for j, part in enumerate(ln.split("█")):
-            pass
-        o.append(f'<text x="24" y="{290 + i*10}" class="xp-m" font-size="6.6" fill="var(--ground-dim)">{ln.replace("█", " ")}</text>')
-    # redaction bars over the gaps (positioned by monospace advance ~ .6em)
-    adv = 6.6 * (.6 + .04)  # mono advance + .xp-m letter-spacing
+        for word in re.finditer(r"[^ █]+", ln):     # word by word, so no viewer collapses the gaps
+            o.append(f'<text x="{f(24 + word.start() * adv)}" y="{286 + i*13}" class="xp-m" font-size="9.4" style="letter-spacing:0" textLength="{f(len(word[0]) * adv - .7)}" fill="var(--ground-dim)">{word[0]}</text>')
+    # redaction bars over the gaps
     for i, ln in enumerate(lines):
         j = 0
         while j < len(ln):
@@ -725,7 +742,7 @@ def _xp_ops():
                 k = j
                 while k < len(ln) and ln[k] == "█":
                     k += 1
-                o.append(f'<rect x="{f(24 + j*adv)}" y="{283 + i*10}" width="{f((k-j)*adv)}" height="8" fill="var(--ground-hi)"/>')
+                o.append(f'<rect x="{f(24 + j*adv)}" y="{278 + i*13}" width="{f((k-j)*adv - 1)}" height="10" fill="var(--ground-hi)"/>')
                 j = k
             else:
                 j += 1
@@ -760,7 +777,7 @@ def explorations():
   <div class="mo-grid">
     <figure><div class="mo">{_mo_tunnel()}</div><figcaption><b>Tunnel pulse</b><span>Connecting. A print frame travels outward ring by ring.</span></figcaption></figure>
     <figure><div class="mo"><div class="cells cells--tall mo-cells">{cells}</div><div class="sg-mono mo-lbl">SYNCING RELAYS</div></div><figcaption><b>Cell fill</b><span>Indeterminate progress. Cells fill in order, then reset.</span></figcaption></figure>
-    <figure><div class="mo"><svg class="mo-scope" viewBox="0 0 200 200"><use href="#g-scope"/><g class="mo-sweep"><polygon points="100,100 196,100 190,72" fill="var(--coral)"/></g></svg></div><figcaption><b>Step sweep</b><span>Scanning. The sweep turns in eight 45° steps.</span></figcaption></figure>
+    <figure><div class="mo"><svg class="mo-scope" viewBox="0 0 200 200"><use href="#g-scope-grid"/><g class="mo-sweep">{_sweep()}</g></svg></div><figcaption><b>Step sweep</b><span>Scanning. The sweep turns in eight 45° steps.</span></figcaption></figure>
     <figure><div class="mo"><div class="hazard hazard--run" style="width:76%"></div><div class="sg-mono mo-lbl">WRITING FIRMWARE<i class="caret"></i></div></div><figcaption><b>March</b><span>Busy. Hazard stripes march along the one diagonal.</span></figcaption></figure>
     <figure><div class="mo mo-wipe" style="position:relative"><div class="mo-view"><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Protected</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">SINCE 8:14 AM · LIS-04</div></div><div class="mo-view" hidden><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Run log</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">W46 · 42.6 KM</div></div><div class="mo-view" hidden><div class="sg-display" style="font-size:30px;color:var(--ground-hi)">Wallet</div><div class="sg-mono mo-lbl" style="margin-top:8px;color:var(--ground-dim)">€8,214.60</div></div></div><figcaption><b>Print wipe</b><span>Between views a hazard band slides across on the diagonal, and the new title resolves from glyph noise.</span></figcaption></figure>
     <figure><div class="mo"><div style="display:grid;gap:6px;justify-items:center">{seg7("02:47", 54, "2", cls="live-down")}<span class="sg-mono mo-lbl" style="color:var(--ground-dim)">ROUND 3 · WORK</span></div></div><figcaption><b>Live readout</b><span>Readouts re-render digit by digit: timers count, counters climb, coordinates drift.</span></figcaption></figure>
@@ -776,7 +793,7 @@ _STATE = {"ok": "nominal", "warn": "caution", "fault": "fault", "off": "offline"
 
 
 def _cells(n, on, hot=-1):
-    return '<div class="cells" style="padding-left:9px">' + "".join(f'<i class="{"hot" if i == hot else ("on" if i < on else "")}" style="height:10px"></i>' for i in range(n)) + "</div>"
+    return '<div class="cells cells--slim">' + "".join(f'<i class="{"hot" if i == hot else ("on" if i < on else "")}"></i>' for i in range(n)) + "</div>"
 
 
 def spec_table(rows, selected=1):
@@ -949,7 +966,7 @@ def deck_controls():
         </div>
       </div></div>
 
-    <div class="inst inst--wide"><h3><span>Selector rail</span><span>.sg-rail .sg-rail-track .sg-rail-item · SGSelectorRail</span></h3>
+    <div class="inst inst--wide" style="grid-column:1/-1"><h3><span>Selector rail</span><span>.sg-rail .sg-rail-track .sg-rail-item · SGSelectorRail</span></h3>
       <p>Continuously swipeable 4-up cut-plate tile rail with direct drag scrolling, active coral block plus shape bar, crisp edge overflow ticks, and a 3 px hairline scroll-track indicator when items extend past the viewport. Drag sideways, click to select, or use arrow keys.</p>
       <div class="demo" style="display:block">
         <div class="sg-rail" data-rail-select role="group" aria-label="Selector rail demo">
@@ -1006,7 +1023,7 @@ def console():
     cur = ' aria-current="page"'
     rail = "".join(f'<a{cur if i == 1 else ""}><svg><use href="#g-i-{g}"/></svg><span>{n:02d}</span></a>' for i, (g, n) in enumerate([("home", 1), ("grid", 2), ("stats", 3), ("scan", 4), ("log", 5), ("me", 6)]))
     return f'''<section class="sec">
-  <div class="sec-h"><span class="sg-num">07</span><h2 class="sg-display">Console</h2><span class="sg-mono">the same system beyond the phone · 1240 × 780 desktop layout · every part comes from the kit · point at data, click rows</span></div>
+  <div class="sec-h"><span class="sg-num">07</span><h2 class="sg-display">Console</h2><span class="sg-mono">the same system beyond the phone · 1240 × 800 desktop layout · every part comes from the kit · point at data, click rows</span></div>
   <div class="con-wrap"><div class="con scr-like tex">
     <svg class="sg-bg" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><use href="#g-bg-massing"/></svg>
     <nav class="con-rail"><span class="con-mark">{pk.marktile(30)}</span>{rail}</nav>
@@ -1019,15 +1036,15 @@ def console():
     <section class="con-kpi">
       <div class="nframe"><b>Uptime</b>{seg7("99.82", 34)}</div>
       <div class="nframe"><b>Threats</b>{seg7("1284", 34, cls="live-up")}</div>
-      <div class="nframe"><b>Relays</b><div class="sg-num" style="font-size:28px;color:var(--ground-hi)">4 / 6</div></div>
+      <div class="nframe"><b>Relays</b><span class="sg-fig" style="font-size:34px">4/6</span></div>
       <div class="nframe"><b>Rotation</b>{seg7("04:59", 34, "2", cls="live-down")}</div>
-      <div class="smx"><div><b>System verified</b><span>Status – active</span></div><div><b>Protocol synced</b><span>Status – stable</span></div><div><b>Keys sealed</b><span>Status – online</span></div><div><b>Relay 02</b><span>Status – fault</span></div></div>
+      <div class="smx"><div><b>System verified</b><span>Status – active</span></div><div><b>Protocol synced</b><span>Status – stable</span></div><div><b>Keys sealed</b><span>Status – online</span></div><div><b>Relay 02</b><span class="fault">Status – fault</span></div></div>
     </section>
     <section class="con-main"><div class="u-label" style="margin-bottom:10px"><span>Fleet</span><span>6 relays</span></div>{spec_table(_FLEET, selected=2)}
       <div class="u-label" style="margin:18px 0 10px"><span>Telex</span><span>live</span></div><div class="telex-stack" data-telex-feed></div></section>
     <aside class="con-side">
       <div class="u-label"><span>Selected · relay 03</span><span>LYON</span></div>
-      <div class="chamfer brackets" style="padding:6px;--c:14px"><svg viewBox="-4 0 336 280" style="width:100%;height:auto;overflow:visible">{relay_net(NET_CITIES, NET_ROUTES, hot=1)}</svg></div>
+      <div class="chamfer brackets" style="padding:6px;--c:14px"><svg viewBox="8 6 312 284" style="display:block;width:100%;height:auto">{relay_net({**NET_CITIES, "Osaka": (250, 30, "R12 · OFFLINE", (-14, -2, "end"))}, NET_ROUTES, hot=1, sub_pt=11)}</svg></div>
       <div class="spec spec--ground"><span>Protocol</span><i></i><span>WireGuard</span><span>Latency</span><i></i><span>212 ms</span><span>Hops</span><i></i><span>3</span></div>
       <label class="selectf"><select id="con-sel"><option>Reroute via Porto</option><option>Reroute via Seoul</option><option>Hold</option></select></label>
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="optrow" style="cursor:default">Hops</span><div class="stepper" data-min="1" data-max="5"><button type="button" aria-label="Fewer hops">−</button><output id="con-hops">3</output><button type="button" aria-label="More hops">+</button></div></div>
@@ -1113,7 +1130,7 @@ def backdrops_gallery(src):
         return (f'<div><figure class="tex"><svg viewBox="0 0 390 844" aria-hidden="true"><use href="#g-bg-{name}"/></svg></figure>'
                 f'<b>{title}</b><span>{sub}</span><span>{u}</span></div>')
     mono = "".join(tile(n, t, s) for n, (t, s, _) in monoliths.MONOLITHS.items())
-    old = "".join(tile(n, n.replace("-", " "), "") for n in OLD_BG if "g-bg-" + n in src or n in use)
+    old = "".join(tile(n, n.replace("-", " "), "") for n in OLD_BG)
     return (f'<div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Monoliths</span><span class="sg-mono">{len(monoliths.MONOLITHS)} grand backdrops · one hard mass per screen · printed in the stripe tone · felt before seen</span></div>\n'
             f'  <div class="bgs bgs--mono">{mono}</div>\n'
             f'  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Line compositions</span><span class="sg-mono">{len(OLD_BG)} fine compositions · the earlier, finer compositions · kept for heroes and insets, such as the dashboard tunnel and the briefing traces</span></div>\n'
@@ -1161,7 +1178,7 @@ def typeface_card():
                '<div>' + "".join(f"O{c}" for c in "ABCDEFGHIJKLM") + 'O</div><div>' + "".join(f"O{c}" for c in "NOPQRSTUVWXYZ") + 'O</div>'
                '<div>H0H1H2H3H4H5H6H7H8H9H</div><div>LT LY L7 TJ PJ P. F, T. Y, RT 3/8 42.6</div>'
                '<div>RELAY FLEET · TRANSFER · KILL SWITCH · NOW PLAYING</div><div>Relay fleet · night transfer · quiet jog box · Tunnel 04</div>'
-               '<small>stems stand a stem apart; spacing is optical (open sides sit closer); the few pairs it cannot reach are kerned in the font (GPOS kern)</small></div></div>')
+               '<small>stems stand a stem apart; spacing is optical (open sides sit closer); the font kerns the rest, so two arms at one height (ET, CT, LS) never close into a bar</small></div></div>')
     out.append('</div>')
     return "\n".join(out)
 
@@ -1182,19 +1199,19 @@ def header():
       {pk.spaced("Hard corners and controlled geometry give every screen structural weight. Two inks and one signal, printed on a striped ground.", hot=("Hard", "corners", "signal"))}
       <p class="lede">An industrial interface system for iOS and the web: hard 45° cuts, hazard bars, chevrons, barcodes and mono telemetry, with one coral signal per screen. English leads, with Japanese and <span class="sg-fr">français</span> woven in sparingly.</p>
       <div class="modes">
-        <div class="mode-dark mode-chip"><i class="tex"></i><b></b><span class="sg-mono">dark</span><span class="sg-fr">ink ground, bone print</span></div>
-        <div class="mode-light mode-chip"><i class="tex"></i><b></b><span class="sg-mono">light</span><span class="sg-fr">sage ground, ink print</span></div>
-        <div class="mode-night mode-chip"><i class="tex"></i><b></b><span class="sg-mono">night</span><span class="sg-fr">warm low-blue print</span></div>
+        <div class="mode-dark mode-chip cutline"><i class="tex"></i><b></b><span class="sg-mono">dark</span><span class="sg-fr">ink ground, bone print</span></div>
+        <div class="mode-light mode-chip cutline"><i class="tex"></i><b></b><span class="sg-mono">light</span><span class="sg-fr">sage ground, ink print</span></div>
+        <div class="mode-night mode-chip cutline"><i class="tex"></i><b></b><span class="sg-mono">night</span><span class="sg-fr">warm low-blue print</span></div>
       </div>
     </div>
-    {pk.gbuild("S", values=True)}
+    {pk.gbuild("Sg", values=True)}
     <div class="hd2-spec">
       <span class="sg-cap" style="font-size:11px;color:var(--ground-hi)">Shingo Grid · heavy</span>
       {pk.specgrid("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 4)}
-      {pk.spaced("Display typeface · latin / numeric / symbols · caps and lowercase", style="font-size:9px")}
+      {pk.spaced("One display face: capitals, lowercase, figures and symbols", style="font-size:10px")}
     </div>
   </div>
-  <div class="hd2-foot"><span class="hd2-copy">C</span><div><b>Shingō / 2026</b><div class="sg-mono" style="color:var(--ground-dim);font-size:10px;margin-top:3px">VERSION 1.0 · MIT</div></div>
+  <div class="hd2-foot"><span class="hd2-copy cutline">C</span><div><b>Shingō / 2026</b><div class="sg-mono" style="color:var(--ground-dim);font-size:10px;margin-top:3px">VERSION 1.0 · MIT</div></div>
     {pk.spaced("Axiom signal systems · comsec monitoring · network operations and defense", style="max-width:620px")}<i class="barcode--v"></i></div>
 </header>
 <div class="page-rail" aria-hidden="true">{pk.rail("SK·09·LIS · Shingō field manual · rev 2611 · eyes only · two inks one signal")}</div>'''
@@ -1207,11 +1224,13 @@ def section_heads(src):
     def rep(m):
         n, title, desc = m.group(1), m.group(2), m.group(3)
         plain = re.sub(r"<[^>]+>", "", desc)
-        width = min(int(len(plain) * 8.4), 860)
+        run = len(plain) * 8.4                          # one line up to 860 px; past that, lines of equal fill so the words never drift apart
+        rows = max(1, math.ceil(len(plain) * 7.1 / 860))
+        width = min(int(run), 860) if rows == 1 else int(run / rows * 1.04)
         return (f'<header class="sech"><span class="sech-n" aria-hidden="true">{n}</span>'
                 f'<div class="sech-b"><div class="sech-code"><b>SG·§{n}</b><span>Rev 2611</span>{pk.xh(dim=True)}<span>{int(n):02d} / {total:02d}</span></div>'
                 f'<h2 class="sg-display">{title}</h2><p class="spaced" style="width:{width}px">{desc}</p></div>'
-                f'<span class="sech-r">{pk.rail(f"Shingō field manual · section {n}")}</span>{pk.xh()}{pk.xh()}</header>')
+                f'<span class="sech-r">{pk.rail(f"Manual · {n}")}</span>{pk.xh()}{pk.xh()}</header>')
     return re.sub(r'<div class="sec-h"><span class="sg-num">(\d\d)</span><h2 class="sg-display">(.*?)</h2><span class="sg-mono">(.*?)</span></div>', rep, src)
 
 
@@ -1220,14 +1239,14 @@ def printkit():
     card = lambda title, cls, text, demo, wide=False: (f'<div class="inst{" inst--wide" if wide else ""}"><h3><span>{title}</span><span>{cls}</span></h3>'
                                                        f'<p>{text}</p><div class="demo" style="display:block">{demo}</div></div>')
     cities = [("Lisbon", [("Relay", "04"), ("Latency", "23 ms"), ("Location", "38.71 N 9.14 W")]),
-              ("Osaka", [("Relay", "12"), ("Latency", "212 ms"), ("Location", "34.69 N 135.50 E")])]
+              ("Osaka", [("Relay", "12"), ("Latency", "240 ms"), ("Location", "34.69 N 135.50 E")])]
     return f'''  <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Print furniture</span><span class="sg-mono">the technical-print layer from the references · print or dim ink only · tools/print_kit.py · SGPrint.swift</span></div>
   <div class="insts">
     {card("Impressions", ".imp-screen .imp-keyline .imp-tone · SGDisplayText", "One ink prints four ways: solid, screened with the 45° drafting hatch, as a keyline, or in the stripe’s own tone. For display type 40 px and up and figure readouts. A poster may stack them; anything read at a glance stays solid.",
           '<div class="imps">' + "".join(f'<div><span class="sg-display {c}">Relay</span><span class="sg-mono">{n}</span></div>' for c, n in
                                          (("", "01 · solid · default"), ("imp-screen", "02 · screen 45° · .imp-screen"), ("imp-keyline", "03 · keyline · .imp-keyline"), ("imp-tone", "04 · tone · .imp-tone"))) + '</div>', wide=True)}
     {card("Glyph construction", ".gbuild · SGGlyphBuild", "One giant letter in tonal ink on grid paper, with its construction guides labelled. The hero of a specimen, an about page or an empty state.",
-          pk.gbuild("R"), wide=True)}
+          pk.gbuild("Ri"), wide=True)}
     {card("Coordinate stack", ".coords · SGCoordStack", "Short data lines set in the display face: sector, year, position, unit, range. The RADAR poster's data block.",
           pk.coords(["North / East", "2026", "40° 17′ 22″", "Unit 04", "A–Z / 0–9"], dim=(2,)))}
     {card("Spaced microtext", ".spaced · SGSpacedText", "Captions whose words spread to the full measure on every line, so a paragraph prints as a block of type.",
@@ -1241,7 +1260,7 @@ def printkit():
     {card("Data callouts", ".dcall · SGDataCallout", "A node, a name in the display face and key/value rows: cities on a map, units in a fleet, rooms in a building.",
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + "".join(pk.dcall(n, r) for n, r in cities) + '</div>')}
     {card("Specimen column", ".specgrid · SGSpecGrid", "The face shown as a grid. Figures carry the signal, as on the type poster.",
-          pk.specgrid("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 6))}
+          pk.specgrid("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 12), wide=True)}
   </div>
 '''
 
@@ -1264,8 +1283,8 @@ def main():
     src = section_heads(src)
     src = src.replace("<!--@KEYART_DARK-->", keyart("dark")).replace("<!--@KEYART_LIGHT-->", keyart("light"))
     src = src.replace("<!--@SWATCHES-->", "".join(
-        f'<div><i style="background:var(--{k})"></i><b>{k}</b><span>{v}<br>dark {PALETTE["dark"][k]} · light {PALETTE["light"][k]} · night {PALETTE["night"][k]}</span></div>'
-        for k, v in ROLES.items()))
+        f'<div><div class="sw3">' + "".join(f'<span><i style="background:{PALETTE[m][k]}"></i>{PALETTE[m][k]}</span>' for m in ("dark", "light", "night")) + f'</div><b>{k}</b><span>{v}</span></div>'
+        for k, v in ROLES.items()) + f'<div><div class="sw3">' + "".join(f'<span><i style="background:{c}"></i>{c}</span>' for c in ("#0c0c0a", "#0c0c0a", "#0d0b09")) + '</div><b>ink-fixed</b><span>text on coral, in every mode</span></div>')
     # gallery chrome decodes as it scrolls into view (web/shingo-live.js)
     src = re.sub(r'class="(sech|alpha-h|inst|hd2)(\b[^"]*)"', r'class="\1\2" data-decode-view', src)
     css = embed_fonts((ROOT / "web" / "shingo.css").read_text())

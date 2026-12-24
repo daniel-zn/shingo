@@ -14,7 +14,7 @@ public struct LaunchExample: View {
             let w = geo.size.width
             ZStack(alignment: .topLeading) {
                 StripeField(facets: [
-                    .init(angle: .degrees(-45), polygon: [.init(x: 0, y: 0), .init(x: 1, y: 0), .init(x: 1, y: 0.06), .init(x: 0, y: 0.34)])
+                    .init(angle: .degrees(45), polygon: [.init(x: 0, y: 0), .init(x: 1, y: 0), .init(x: 1, y: 0.06), .init(x: 0, y: 0.34)])
                 ])
 
                 // masthead

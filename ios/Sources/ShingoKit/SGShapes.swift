@@ -60,7 +60,7 @@ public struct ChamferRect: InsettableShape {
     public init(cut: CGFloat = SG.cutM) { self.cut = cut }
     public func path(in rect: CGRect) -> Path {
         let r = rect.insetBy(dx: inset, dy: inset)
-        let c = max(0, cut - inset * 0.41)
+        let c = max(0, cut - inset * 0.586)   // 2 − √2: keeps the hairline the same weight along the cut
         var p = Path()
         p.move(to: CGPoint(x: r.minX + c, y: r.minY))
         p.addLine(to: CGPoint(x: r.maxX, y: r.minY))
@@ -176,16 +176,10 @@ public struct ArrowNE: Shape {
     }
 }
 
-/// Four stepped bars (signal strength). `level` 0...4 controls how many are drawn solid.
+/// Four stepped bars (signal strength). Deprecated alias for ``SGSignalBars``.
+@available(*, deprecated, renamed: "SGSignalBars")
 public struct SignalBars: View {
     public var level: Int
     public init(level: Int = 4) { self.level = level }
-    public var body: some View {
-        HStack(alignment: .bottom, spacing: 2) {
-            ForEach(0..<4) { i in
-                Rectangle().opacity(i < level ? 1 : 0.25).frame(height: CGFloat(i + 1) * 4.5)
-            }
-        }
-        .frame(width: 20, height: 18, alignment: .bottom)
-    }
+    public var body: some View { SGSignalBars(level) }
 }

@@ -2,19 +2,19 @@ import SwiftUI
 
 // MARK: - Stripe field (the ground everything is printed on)
 
-/// Soft-edged stripes at the system's one 45° angle. Add `facets` to rotate
-/// stripes inside polygons for a folded-paper ground on poster screens.
+/// Two flat inks with a hard edge, half a period each, rising left to right ("/") like every other
+/// diagonal. Add `facets` to turn the stripes inside polygons for a folded-paper ground on poster screens.
 public struct StripeField: View {
     public struct Facet {
         public var angle: Angle
         public var polygon: [UnitPoint]
         public init(angle: Angle, polygon: [UnitPoint]) { self.angle = angle; self.polygon = polygon }
     }
-    public var angle: Angle = .degrees(45)
+    public var angle: Angle = .degrees(-45)
     public var period: CGFloat = SG.stripePeriod
     public var facets: [Facet] = []
 
-    public init(angle: Angle = .degrees(45), period: CGFloat = SG.stripePeriod, facets: [Facet] = []) {
+    public init(angle: Angle = .degrees(-45), period: CGFloat = SG.stripePeriod, facets: [Facet] = []) {
         self.angle = angle; self.period = period; self.facets = facets
     }
 
@@ -35,16 +35,17 @@ public struct StripeField: View {
 
     static func stripes(in ctx: inout GraphicsContext, size: CGSize, angle: Angle, period: CGFloat) {
         var g = ctx
+        g.clip(to: Path(CGRect(origin: .zero, size: size)))   // a Canvas does not clip to its frame
         let diag = (size.width * size.width + size.height * size.height).squareRoot()
         g.translateBy(x: size.width / 2, y: size.height / 2)
         g.rotate(by: angle)
-        let grad = Gradient(colors: [SG.ground, SG.ground2, SG.ground])
+        var lines = Path()
         var y = -diag / 2
         while y < diag / 2 {
-            let r = CGRect(x: -diag / 2, y: y, width: diag, height: period)
-            g.fill(Path(r), with: .linearGradient(grad, startPoint: CGPoint(x: 0, y: r.minY), endPoint: CGPoint(x: 0, y: r.maxY)))
+            lines.addRect(CGRect(x: -diag / 2, y: y, width: diag, height: period / 2))
             y += period
         }
+        g.fill(lines, with: .color(SG.ground2))
     }
 }
 
@@ -95,9 +96,11 @@ public struct Spectrum: View {
 
 // MARK: - Scope (radar hero): octagons, crosshair, coral sweep
 
+/// Same geometry as assets/svg/scope-*.svg. `sweep` is the leading edge; at rest it lies on the system's
+/// "/" (135°, pointing down and to the left). To scan, turn it in 45° steps (README rule 12).
 public struct Scope: View {
-    public var sweep: Angle = .degrees(-30)
-    public init(sweep: Angle = .degrees(-30)) { self.sweep = sweep }
+    public var sweep: Angle = .degrees(135)
+    public init(sweep: Angle = .degrees(135)) { self.sweep = sweep }
     public var body: some View {
         Canvas { ctx, size in
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -111,19 +114,33 @@ public struct Scope: View {
                 }
                 p.closeSubpath(); return p
             }
-            for f in [1.0, 0.76, 0.52, 0.28] {
-                ctx.stroke(octagon(R * CGFloat(f)), with: .color(SG.groundHi.opacity(0.55)), lineWidth: 1.2)
+            // flat inks: the outer ring in print, everything inside it in the dim ink
+            for f in [0.76, 0.52, 0.28] {
+                ctx.stroke(octagon(R * CGFloat(f)), with: .color(SG.groundDim), lineWidth: SG.hair)
             }
             var cross = Path()
             cross.move(to: CGPoint(x: c.x, y: c.y - R)); cross.addLine(to: CGPoint(x: c.x, y: c.y + R))
             cross.move(to: CGPoint(x: c.x - R, y: c.y)); cross.addLine(to: CGPoint(x: c.x + R, y: c.y))
-            ctx.stroke(cross, with: .color(SG.groundHi.opacity(0.35)), lineWidth: 1)
-            var wedge = Path()
-            wedge.move(to: c)
-            wedge.addLine(to: CGPoint(x: c.x + R * CGFloat(cos(sweep.radians - 0.2)), y: c.y + R * CGFloat(sin(sweep.radians - 0.2))))
-            wedge.addLine(to: CGPoint(x: c.x + R * CGFloat(cos(sweep.radians + 0.2)), y: c.y + R * CGFloat(sin(sweep.radians + 0.2))))
-            wedge.closeSubpath()
-            ctx.fill(wedge, with: .color(SG.coral.opacity(0.5)))
+            ctx.stroke(cross, with: .color(SG.groundDim), lineWidth: 1)
+            ctx.stroke(octagon(R), with: .color(SG.groundHi), lineWidth: SG.hair)
+            // the sweep: a solid leading edge, then lines parallel to it that thin out behind, the way a tube
+            // fades. One eighth of the octagon, drawn at rest in units of the 92-unit ring and turned into place.
+            var s = ctx
+            s.clip(to: octagon(R))
+            s.translateBy(x: c.x, y: c.y)
+            s.rotate(by: .degrees(sweep.degrees - 135))
+            s.scaleBy(x: R / 92, y: R / 92)
+            for k in 1..<12 {
+                let d = CGFloat(k) * 7.6
+                guard d < 84 else { break }
+                var line = Path()
+                line.move(to: d < 49.8 ? CGPoint(x: (d - 120.2) / 2, y: (d + 120.2) / 2) : CGPoint(x: d - 85, y: 85))
+                line.addLine(to: CGPoint(x: 0, y: d))
+                s.stroke(line, with: .color(SG.coral), lineWidth: 3.4 - CGFloat(k) * 0.27)
+            }
+            var edge = Path()
+            edge.move(to: CGPoint(x: -60.1, y: 60.1)); edge.addLine(to: .zero)
+            s.stroke(edge, with: .color(SG.coral), lineWidth: 4.5)
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)

@@ -72,10 +72,10 @@ WEIGHTS = {
     # the text cut reads in sentences at 13 to 20 px: lighter, set on a narrower body (WS scales the widths
     # that do not follow from the O), about square in the lowercase, and spaced more openly
     "Text": dict(cls=400, SV=104, SH=92, SD=98, LV=100, LH=84, LD=92, CUT=116, LCUT=92, FACET=44, LFACET=40,
-                 SB=70, SPACE=250, WO=640, WFIG=600, LO=530, WS=.84, QB=.62),
+                 SB=70, SPACE=300, WO=640, WFIG=600, LO=530, WS=.84, QB=.62),
     # emphasis inside a sentence: the text cut's body with the Bold's strokes
     "TextBold": dict(cls=700, SV=140, SH=124, SD=132, LV=134, LH=104, LD=122, CUT=120, LCUT=96, FACET=52, LFACET=46,
-                     SB=62, SPACE=250, WO=650, WFIG=610, LO=540, WS=.84, QB=.62),
+                     SB=62, SPACE=300, WO=650, WFIG=610, LO=540, WS=.84, QB=.62),
 }
 # the Heavy's own numbers, for the tools that draw its construction (print_kit.py, posters.py)
 SV, SH, SD, CUT, WO, WFIG = (WEIGHTS["Heavy"][k] for k in ("SV", "SH", "SD", "CUT", "WO", "WFIG"))
@@ -881,6 +881,9 @@ def side_space(ch, shapes, SB):
             gaps.append(min(240, (e - x_edge) if e is not None else 240))
         out.append(max(SB * .3, SB - .34 * (sum(gaps) / len(gaps))))
     l, r = TRIM.get(ch, (0, 0))
+    if ch in "îïíìīÎÏÍÌĪ":      # an accent wider than its stem may overhang the next letter, as far as the stem keeps its bearing
+        for i, (side, x_edge) in enumerate(((shapes, x0), (mirrored, -x1))):
+            out[i] = max(SB - (ink_left(side, 110) - x_edge), out[i] - SB * .9)
     return out[0] - l, out[1] - r, x0, x1
 
 
@@ -911,6 +914,38 @@ KERN.update({(a, b): -36 for l in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrs
 KERN[("1", "1")] = -10
 KERN[("7", "4")] = -50
 KERN[("/", "/")] = -150
+
+
+def clearance(F, sides):
+    """Extra kerning that keeps facing edges apart. Optical spacing lets open letters sit close, which suits an
+    arm beside a stem (EN, LO) but closes two arms at the same height into one bar (ET, CT, TT, RT, LS). For
+    every pair this takes the narrowest white between the two outlines, row by row, and opens it to a floor
+    a little over one bearing. `sides` maps a letter to its white per row: (on the left, on the right)."""
+    floor = round(F.SB * CLEAR)
+    out = {}
+    for l, (_, right) in sides.items():
+        for r, (left, _) in sides.items():
+            tight = min((right[y] + left[y] for y in right.keys() & left.keys()), default=None)
+            if tight is None:
+                continue
+            k = KERN.get((l, r), 0)
+            need = floor - tight
+            if need > k:                                # never tighter than the hand-set pair, only wider
+                out[(l, r)] = round(need)
+    return out
+
+
+def side_white(shapes, lsb, rsb, x0, x1):
+    """A letter's white on each side at every row, bearings included; each row also sees its neighbours above and below."""
+    mirrored = [[(-x, y) for x, y in pts] for pts in shapes]
+    res = []
+    for side, edge, sb in ((shapes, x0, lsb), (mirrored, -x1, rsb)):
+        row = {y: e - edge + sb for y in range(-240, 960, 20) if (e := ink_left(side, y + 10)) is not None}
+        res.append({y: min(row[k] for k in (y - 20, y, y + 20) if k in row) for y in row})
+    return tuple(res)
+
+
+CLEAR = 1.2        # the least white between two letters, in bearings (two straight stems stand 2 apart)
 
 
 # ---- build ---------------------------------------------------------------------------
@@ -963,9 +998,10 @@ def build(weight="Heavy", italic=False):
     pen_glyphs["space"] = TTGlyphPen(None).glyph()
     metrics["space"] = (F.SPACE, 0)
 
-    ink = {}
+    ink, sides = {}, {}
     for ch, (w, parts) in g.items():
         outers, holes = resolve(parts)
+        plain = outers
         lsb, rsb, x0, x1 = side_space(ch, outers, SB)       # spaced as the unbridged letter, so a bridge never shifts it
         if ch in trims:
             outers, holes = resolve(parts, trims[ch])
@@ -977,6 +1013,8 @@ def build(weight="Heavy", italic=False):
             if ch == "’" and F.qb < 1:              # the letter after it usually opens with a cut corner, so it leans in
                 rsb = SB * (F.qb - .35)
         lsb, rsb = round(lsb), round(rsb)
+        if ch.isalnum() and ch not in "²³":
+            sides[ch] = side_white(plain, lsb, rsb, x0, x1)
         pen_glyphs[names[ch]] = draw(outers, holes, lsb - x0)
         metrics[names[ch]] = (lsb + (x1 - x0) + rsb, lsb)
         cmap[ord(ch)] = names[ch]
@@ -1008,12 +1046,12 @@ def build(weight="Heavy", italic=False):
     fb.setupNameTable({"familyName": f"{family} {group}", "styleName": linked, "typographicFamily": family,
                        "typographicSubfamily": " ".join(x for x in (group, "" if linked == "Regular" else linked) if x),
                        "uniqueFontIdentifier": f"ShingoGrid-{style}-2", "fullName": f"{family} {group}" + ("" if linked == "Regular" else f" {linked}"),
-                       "psName": f"ShingoGrid-{style}", "version": "Version 2.100", "copyright": "Shingo Grid. MIT licence, see LICENSE."})
+                       "psName": f"ShingoGrid-{style}", "version": "Version 2.200", "copyright": "Shingo Grid. MIT licence, see LICENSE."})
     fb.setupOS2(sTypoAscender=930, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=1000, usWinDescent=300,
                 sCapHeight=H, sxHeight=X, usWeightClass=F.cls, achVendID="SHGO",
                 fsSelection=(0x01 if italic else 0) | (0x20 if text_bold else 0) or 0x40)
     fb.setupPost(italicAngle=-math.degrees(math.atan(SLANT)) if italic else 0)
-    kern = "\n".join(f"  pos {names[l]} {names[r]} {v};" for (l, r), v in KERN.items() if l in names and r in names)
+    kern = "\n".join(f"  pos {names[l]} {names[r]} {v};" for (l, r), v in {**KERN, **clearance(F, sides)}.items() if l in names and r in names)
     from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
     addOpenTypeFeaturesFromString(fb.font, "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nfeature kern {\n" + kern + "\n} kern;\n"
                                    + "feature tnum {\n" + "".join(f"  sub {names[d]} by {names[d]}.tnum;\n" for d in digits) + "} tnum;\n")

@@ -166,7 +166,7 @@ public struct SGActionTile<Icon: View>: View {
 
                 if let sublabel, !sublabel.isEmpty {
                     Text(sublabel)
-                        .sgMono(9.5)
+                        .sgMono(10)
                         .foregroundStyle(
                             isSignalBlock
                                 ? p.inkFixed.opacity(0.75)
@@ -344,7 +344,7 @@ public struct SGFaderPlate: View {
             .padding(.horizontal, 1)
 
             if !hint.isEmpty {
-                Text(hint).sgMono(9.5).foregroundStyle(p.inkDim)
+                Text(hint).sgMono(10).foregroundStyle(p.inkDim)
             }
         }
         .padding(.horizontal, 18)
@@ -506,6 +506,7 @@ public struct SGStandbyCover: View {
 
         ZStack {
             Canvas { ctx, size in
+                ctx.clip(to: Path(CGRect(origin: .zero, size: size)))
                 ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(bg))
                 let period: CGFloat = 12
                 var x = -size.height

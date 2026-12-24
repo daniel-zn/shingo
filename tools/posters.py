@@ -157,7 +157,7 @@ def _specimen():
     o.append(text(il + 2, 101, f"LSB {lsb}", 5.6))
     o.append(text(ir - 2, 101, f"RSB {rsb}", 5.6, anchor="end"))
     o.append(text(286, cap - 3, f"CAP · {F.H}", 5.6, anchor="end"))
-    o.append(text(286, xh - 3, f"X-HEIGHT · {F.X}", 5.6, anchor="end"))
+    o.append(text(286, xh - 3, f"X · {F.X}", 5.6, anchor="end"))
     o.append(text(286, base - 3, "BASELINE · 0", 5.6, anchor="end"))
     o.append(text(s1 - 102, 98, "45°", 5.6, anchor="end"))
     o.append(text(s2 - 284, 292, "45°", 5.6))

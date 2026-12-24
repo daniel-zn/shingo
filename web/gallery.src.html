@@ -7,7 +7,7 @@
 <!--@CSS-->
 
 /* ================================================================ gallery page */
-html, body { background: var(--ground); color: var(--on-ground); }
+html { background: var(--ground); color: var(--on-ground); }   /* not on body: it would cover the stripe field behind the page */
 body { margin: 0; font-family: var(--f-sans); -webkit-font-smoothing: antialiased; }
 .page-tex { position: fixed; inset: 0; z-index: -1; opacity: .5; }
 .wrap { max-width: 1480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 96px; }
@@ -23,12 +23,13 @@ body { margin: 0; font-family: var(--f-sans); -webkit-font-smoothing: antialiase
 .hd-side { display: grid; gap: 14px; }
 .hd-side p { margin: 0; font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
 .modes { display: flex; gap: 10px; flex-wrap: wrap; }
-.mode-chip { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: var(--ground); --c: 10px; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); box-shadow: inset 0 0 0 1.5px var(--ground-3); }
+.mode-chip { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; --c: 10px; }
+.mode-chip.cutline { --c: 10px; --ln: var(--ground-3); background-color: var(--ground); }
 .mode-chip i { width: 32px; height: 32px; }
 .mode-chip b { width: 12px; height: 32px; background: var(--sage-hi); }
 .mode-chip .sg-mono { color: var(--ground-hi); text-transform: uppercase; }
 .mode-chip .sg-fr { font-size: 12px; color: var(--on-ground); }
-.theme-switch { position: fixed; z-index: 50; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 288px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.theme-switch { position: fixed; z-index: 50; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 288px; }
 
 
 /* ---- header: a spec sheet after the RADAR poster ---- */
@@ -36,9 +37,9 @@ body { margin: 0; font-family: var(--f-sans); -webkit-font-smoothing: antialiase
 .hd2 > * { min-width: 0; }
 .hd2-top { display: flex; align-items: center; gap: 14px; }
 .hd2-top .grow { flex: 1; height: var(--hair); background: var(--ground-3); }
-.hd2-mast { display: flex; align-items: flex-start; gap: 14px; }
-.hd2-mast h1 { margin: .09em 0 0 -.012em; font-size: clamp(56px, 15.2vw, 226px); line-height: .76; color: var(--ground-hi); }
-.hd2-mast .hd-jp { font-size: clamp(24px, 4.2vw, 62px); color: var(--signal-text); padding-top: .12em; writing-mode: vertical-rl; letter-spacing: .08em; line-height: 1; }
+.hd2-mast { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.hd2-mast h1 { margin: .09em 0 0 -.012em; font-size: clamp(56px, 19.6vw, 291px); line-height: .76; color: var(--ground-hi); }
+.hd2-mast .hd-jp { font-size: clamp(24px, 5.6vw, 84px); color: var(--signal-text); padding-top: .12em; writing-mode: vertical-rl; letter-spacing: .08em; line-height: 1; }
 .hd2-rule { display: flex; align-items: center; gap: 10px; }
 .hd2-rule i.ln { flex: 1; height: var(--hair); background: var(--ground-hi); }
 .hd2-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 210px; gap: 26px; align-items: stretch; }
@@ -50,10 +51,10 @@ body { margin: 0; font-family: var(--f-sans); -webkit-font-smoothing: antialiase
 .hd2-foot { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 150px; gap: 18px; align-items: center; padding-top: 12px; border-top: var(--hair) solid var(--ground-hi); }
 .hd2-foot b { font: 900 14px var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--ground-hi); }
 .hd2-foot .barcode--v { height: 26px; --bc: var(--ground-hi); }
-.hd2-copy { display: grid; place-items: center; width: 34px; height: 34px; box-shadow: inset 0 0 0 2px var(--ground-hi); font: 900 18px var(--f-display); color: var(--ground-hi);
-  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px); }
-@media (max-width: 1100px) { .hd2-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hd2-spec { grid-column: 1 / -1; border: 0; padding: 0; } .hd2-spec .specgrid { --cols: 9 !important; } }
-@media (max-width: 700px) { .hd2-top > .sg-mono { display: none; } .hd2-top .u-code { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; } .hd2-top .grow { display: none; } .hd2-grid { grid-template-columns: minmax(0, 1fr); } .hd2-foot { grid-template-columns: auto minmax(0, 1fr); } .hd2-foot .spaced, .hd2-foot .barcode--v { display: none; } }
+.hd2-copy { display: grid; place-items: center; width: 34px; height: 34px; font: 900 18px var(--f-display); color: var(--ground-hi); }
+.hd2-copy.cutline { --c: 7px; --ln: var(--ground-hi); }
+@media (max-width: 1100px) { .hd2-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; } .hd2-col { grid-row: 1 / 3; } .hd2-spec { grid-column: 2; border: 0; padding: 0; } .hd2-spec .specgrid { --cols: 9 !important; } }
+@media (max-width: 700px) { .hd2-mast h1 { font-size: 17.2vw; } .hd2-col { grid-row: auto; } .hd2-spec { grid-column: auto; } .hd2-top > .sg-mono { display: none; } .hd2-top .u-code { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; } .hd2-top .grow { display: none; } .hd2-grid { grid-template-columns: minmax(0, 1fr); } .hd2-foot { grid-template-columns: auto minmax(0, 1fr); } .hd2-foot .spaced, .hd2-foot .barcode--v { display: none; } }
 
 /* ---- section heads: a giant tonal numeral, the spec code, word-spaced microtext, a rail ---- */
 .sech { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 22px; align-items: end; margin-bottom: 30px; padding: 0 30px 14px 0; }
@@ -64,7 +65,7 @@ body { margin: 0; font-family: var(--f-sans); -webkit-font-smoothing: antialiase
 .sech-code b { font-weight: 500; color: var(--signal-text); }
 .sech h2 { margin: 0; font-size: clamp(28px, 4.2vw, 54px); color: var(--ground-hi); line-height: .9; }
 .sech .spaced { max-width: 100%; }
-.sech-r { position: absolute; right: 0; top: 0; bottom: 14px; display: flex; overflow: hidden; }
+.sech-r { position: absolute; right: 0; top: 0; bottom: 22px; display: flex; }
 .sech-r .rail { height: 100%; }
 .sech > .xh { position: absolute; bottom: -6px; } .sech > .xh:first-of-type { left: -7px; } .sech > .xh:last-of-type { right: -7px; }
 @media (max-width: 700px) { .sech { grid-template-columns: minmax(0, 1fr); padding-right: 0; } .sech-n { font-size: 72px; } .sech-r { display: none; } }
@@ -94,7 +95,7 @@ body { margin: 0; font-family: var(--f-sans); -webkit-font-smoothing: antialiase
 .ka-stack { display: grid; row-gap: 1.5cqw; margin-top: .6cqw; }
 .ka-stack > div { position: relative; }
 .ka-stack .sg-display { display: block; font-size: 22.2cqw; line-height: .7; letter-spacing: -.012em; margin-left: -.2cqw; white-space: nowrap; }
-.ka-stack small { position: absolute; right: 0; top: 0; writing-mode: vertical-rl; font: 500 1.3cqw/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ground-dim); }
+.ka-stack small { position: absolute; right: 0; top: 0; writing-mode: vertical-rl; font: 500 1.42cqw/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ground-dim); }
 .ka-year { font-size: 3.4cqw; }
 .ka-body { display: grid; grid-template-columns: minmax(0, 1fr) 13cqw 23cqw; grid-template-rows: auto minmax(0, 1fr); gap: 2.6cqw 3cqw; min-height: 0; }
 .ka-plate { grid-column: 1 / 3; background: var(--coral); color: #0c0c0a; padding: 2.9cqw 3.4cqw 3.1cqw; display: grid; gap: .9cqw; align-content: center;
@@ -140,16 +141,19 @@ figcaption.cap span { font: 400 11px var(--f-mono); color: var(--ground-dim); te
   background: linear-gradient(var(--ground-3) 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(90deg, var(--ground-3) 1px, transparent 1px) 0 0 / 12px 12px; }
 .alpha figure .steps li { height: 26px; }
 .alpha b { font: 600 expanded 11px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
+/* motif cards: the figure over its note, three to a row */
+.alpha--side { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }   /* motifs print at the size a screen uses them */
+.alpha--side figure { height: 188px; padding: 0 10px; }
 .alpha p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--on-ground); }
 
 
 .bgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; }
-.bgs > div { display: grid; gap: 4px; min-width: 0; }
+.bgs > div { display: grid; gap: 4px; align-content: start; min-width: 0; }
 .bgs figure { margin: 0 0 4px; aspect-ratio: 390 / 844; box-shadow: inset 0 0 0 1px var(--ground-3); overflow: hidden; }
 .bgs svg { display: block; width: 100%; height: 100%; }
 .bgs b { font: 600 expanded 10.5px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
-.bgs span { font: 500 9.5px var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
-.bgs--mono { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.bgs span { font: 500 10px/1.35 var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
+.bgs--mono { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); }
 .bgs span + span { color: var(--ground-hi); }
 
 /* screens */
@@ -157,17 +161,17 @@ figcaption.cap span { font: 400 11px var(--f-mono); color: var(--ground-dim); te
 .rules > div { background: var(--ground); padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
 .rules b { font: 600 expanded 14px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
 .rules p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--on-ground); }
-.rules i { font: normal 400 11px var(--f-mono); color: var(--signal-text); }
+.rules i { font: normal 500 11px var(--f-mono); color: var(--ground-dim); }
 .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); gap: 56px 32px; justify-items: center; }
 .screens figure { margin: 0; display: grid; gap: 16px; justify-items: center; }
 .screens figcaption { width: 410px; max-width: 100%; display: grid; gap: 4px; }
 .screens figcaption b { font: 600 expanded 14px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
 .screens figcaption span { font: 400 11.5px/1.45 var(--f-mono); color: var(--ground-dim); }
-em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text-transform: uppercase; letter-spacing: .08em; }
+em.tier { font-style: normal; color: var(--ground-hi); margin-right: 6px; text-transform: uppercase; letter-spacing: .08em; }
 
 /* device frame (iPhone logical size 390 x 844 pt) */
-.phone { width: 410px; height: 864px; padding: 10px; box-sizing: border-box; border-radius: 64px; background: #030303; box-shadow: 0 0 0 1.5px var(--ground-3), 0 40px 80px rgba(0,0,0,.45); }
-.scr { position: relative; width: 390px; height: 844px; border-radius: 54px; overflow: hidden; background: var(--ground); color: var(--on-ground); isolation: isolate; }
+.phone { width: 410px; height: 864px; padding: 10px; box-sizing: border-box; border-radius: 64px; background: #030303; box-shadow: 0 0 0 1.5px var(--ground-3); }
+.scr { position: relative; width: 390px; height: 844px; border-radius: 54px; overflow: hidden; background-color: var(--ground); color: var(--on-ground); isolation: isolate; }   /* colour only: .tex prints the stripes */
 .scr > * { position: absolute; }
 .tex-fill { position: absolute; inset: 0; }
 .sb { top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 4px 30px 0 46px; box-sizing: border-box; font: 600 16px -apple-system, "SF Pro Text", system-ui, sans-serif; color: var(--sb, var(--on-ground)); z-index: 30; }
@@ -186,8 +190,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .tabbar a[aria-current]::before { background: var(--coral); }
 
 .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
-.key { height: 60px; display: grid; place-content: center; justify-items: center; gap: 3px; background: var(--sage-hi); color: var(--ink); --c: 10px; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
-.key .sg-num { font-size: 24px; }
+.key { height: 82px; display: grid; place-content: center; justify-items: center; gap: 3px; background: var(--sage-hi); color: var(--ink); --c: 10px; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.key .sg-num { font-size: 26px; }
 .key .sg-mono { font-size: 10px; letter-spacing: .14em; }
 .key--flat { background: transparent; color: var(--ground-hi); }
 .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--ground-3); }
@@ -198,7 +202,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .set small { display: block; font: 400 10.5px/1.3 var(--f-mono); color: var(--ground-dim); margin-top: 3px; }
 .av { width: 38px; height: 38px; display: grid; place-items: center; background: var(--sage-hi); color: var(--ink); font: 700 expanded 14px var(--f-title); letter-spacing: .04em; --c: 8px; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
 .av--line { background: var(--ground-3); color: var(--ground-hi); }
-.unread { width: 8px; height: 8px; background: var(--coral); transform: rotate(45deg); display: inline-block; }
+.unread { margin-right: 2px; width: 8px; height: 8px; background: var(--coral); transform: rotate(45deg); display: inline-block; }
 .dim { background: rgba(6,6,5,.62); }
 .mode-light .dim, :root[data-theme="light"] .dim { background: rgba(6,6,5,.38); }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="night"]) .dim { background: rgba(6,6,5,.38); } }
@@ -215,12 +219,20 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .pcard-top { display: flex; justify-content: space-between; align-items: center; }
 .pcard-pad { width: 34px; height: 26px; align-self: center; background: linear-gradient(var(--ink) 0 0) 50% 0/1.5px 100% no-repeat, linear-gradient(var(--ink) 0 0) 0 50%/100% 1.5px no-repeat, var(--sage); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pcard-foot { display: flex; justify-content: space-between; align-items: end; }
-.specframe { height: 220px; box-sizing: border-box; display: grid; grid-template-rows: 1fr auto; gap: 10px; padding: 18px; }
+.pinrow { display: flex; justify-content: space-between; padding: 0 9px; }   /* each mark stands under its own pin */
+.knock { background: var(--ground); padding: 12px 0 0 16px; --c: 12px; clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }   /* a reading knocked out of the backdrop */
+.rows-tight { margin-top: -8px; } .rows-tight .row { padding: 7px 0; }
+.la-v { display: grid; gap: 9px; }
+.specframe { height: 214px; box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 30px; gap: 10px 16px; padding: 18px; }
 .specframe svg { width: 100%; height: 100%; color: var(--ground-hi); }
-.specframe .playhead { position: absolute; top: 14px; bottom: 44px; left: 40%; width: 2px; background: var(--coral); }
+.specframe > .motif { grid-area: 1 / 2 / 3 / 3; }
+.specframe .spec-plot { position: relative; min-height: 0; }
+.specframe .playhead { position: absolute; top: -4px; bottom: -4px; left: 38%; width: 2px; background: var(--coral); }
 .scope { height: 252px; box-sizing: border-box; padding: 0; display: grid; place-items: center; }
 .scope > svg { width: 236px; height: 236px; color: var(--ground-hi); }
 .scope .blip { position: absolute; width: 14px; height: 14px; color: var(--ground-hi); }
+.scope .callout span { background: var(--ground); }
+.scope .blip--s { width: 9px; height: 9px; }
 .badge { position: relative; height: 300px; box-sizing: border-box; padding: 0; --c: 30px; color: var(--ink); }
 .badge > * { position: absolute; }
 .badge-strip { top: 0; left: 30px; right: 0; height: 14px; background: var(--coral); }
@@ -239,11 +251,11 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .zone::before { left: 8px; top: 8px; border-width: 1.5px 0 0 1.5px; }
 .zone::after { right: 8px; bottom: 8px; border-width: 0 1.5px 1.5px 0; }
 .u-hd.zone::before { top: 46px; }   /* clear the status bar */
-.zl { position: absolute; right: 26px; bottom: 6px; font: 400 9px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ground-dim); }
+.zl { position: absolute; right: 26px; bottom: 6px; font: 500 10px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ground-dim); }
 
 /* widgets & icons */
 .widgets { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-.wg { position: relative; overflow: hidden; border-radius: 26px; isolation: isolate; flex: none; background: var(--ground); }
+.wg { position: relative; overflow: hidden; border-radius: 26px; isolation: isolate; flex: none; background-color: var(--ground); box-shadow: 0 0 0 1px var(--ground-3); }
 .wg > * { position: absolute; }
 .wg-s { width: 170px; height: 170px; } .wg-m { width: 364px; height: 170px; max-width: 100%; }
 .appicon { width: 120px; height: 120px; border-radius: 27px; position: relative; overflow: hidden; flex: none; }
@@ -255,48 +267,51 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .sheet h3 { margin: 0 0 14px; display: flex; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: var(--hair) solid var(--ground-hi); font: 600 expanded 12px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
 .sheet h3 span:last-child { font: 400 10.5px var(--f-mono); color: var(--ground-dim); text-transform: none; letter-spacing: 0; }
 .sheet > div { min-width: 0; }
+@media (min-width: 760px) { .sheet > .wide { grid-column: span 2; } }
 .typescale > div > span { min-width: 0; overflow-wrap: anywhere; }
 /* typeface audit card: every character, drawn from the font file itself */
 .tf-card { border: 1px solid var(--ground-3); padding: 22px; display: grid; gap: 22px; }
 .tf-hero { font-size: clamp(44px, 8vw, 104px); line-height: .95; color: var(--ground-hi); }
 .tf-group h4 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; font: 600 11px var(--f-cap); letter-spacing: .08em; text-transform: uppercase; color: var(--ground-hi); }
 .tf-group h4 span { font: 400 10px var(--f-mono); color: var(--ground-dim); letter-spacing: 0; text-transform: none; }
-.tf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); border-top: 1px solid var(--ground-3); border-left: 1px solid var(--ground-3); }
+.tf-grid { --g: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); border-top: 1px solid var(--ground-3); border-left: 1px solid var(--ground-3); }
 .tf-grid > div { border-right: 1px solid var(--ground-3); border-bottom: 1px solid var(--ground-3); display: grid; justify-items: center; gap: 4px; padding: 12px 2px 7px; min-width: 0;
-  background: linear-gradient(var(--ground-3), var(--ground-3)) 0 calc(12px + 36px * .93) / 100% 1px no-repeat; }
-.tf-grid b { font: 900 36px/1 "Shingo Grid", monospace; color: var(--ground-hi); font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  background: linear-gradient(var(--ground-3), var(--ground-3)) 0 calc(12px + var(--g) * .84) / 100% 1px no-repeat; }
+.tf-grid b { font: 900 var(--g)/1 "Shingo Grid", monospace; color: var(--ground-hi); font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
 .tf-weights { display: grid; gap: 14px; }
 .tf-weights > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--ground-3); }
 .tf-weights .sg-mono { color: var(--ground-dim); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; }
 .tf-weights b { font-family: "Shingo Grid", monospace; font-size: clamp(20px, 3vw, 38px); line-height: 1.1; text-transform: uppercase; color: var(--ground-hi); font-synthesis: none; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .tf-weights > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
-.tf-grid span { font: 400 8.5px var(--f-mono); color: var(--ground-dim); }
+.tf-grid span { font: 500 10px var(--f-mono); color: var(--ground-dim); }
 .tf-lines { display: grid; gap: 6px; font: 900 clamp(22px, 3.4vw, 40px)/1.15 "Shingo Grid", monospace; color: var(--ground-hi); overflow-wrap: anywhere; }
 .tf-lines small { display: block; font: 400 10px var(--f-mono); color: var(--ground-dim); margin-top: 10px; }
 .sheet .stack { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); border-top: 1px solid var(--ground-3); border-left: 1px solid var(--ground-3); }
 .glyphs div { background: var(--ground); border-right: 1px solid var(--ground-3); border-bottom: 1px solid var(--ground-3); display: grid; justify-items: center; gap: 8px; padding: 14px 4px 10px; }
 .glyphs svg { width: 36px; height: 36px; color: var(--ground-hi); }
-.glyphs span { font: 400 9.5px var(--f-mono); color: var(--ground-dim); text-transform: uppercase; }
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 10px; }
+.glyphs span { font: 500 10px var(--f-mono); color: var(--ground-dim); text-transform: uppercase; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px 16px; }
 .swatches div { display: grid; gap: 4px; align-content: start; font: 400 10px/1.35 var(--f-mono); color: var(--ground-dim); }
+.swatches .sw3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.swatches .sw3 span { display: grid; gap: 4px; }
 .swatches i { height: 52px; box-shadow: inset 0 0 0 1px var(--ground-3); }
-.swatches b { font: 600 expanded 12px var(--f-cap); letter-spacing: .1em; text-transform: uppercase; color: var(--ground-hi); }
-.typescale { display: grid; gap: 14px; }
-.imps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 26px; }
+.swatches b { margin-top: 4px; font: 600 expanded 12px var(--f-cap); letter-spacing: .08em; text-transform: uppercase; color: var(--ground-hi); }
+.typescale { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 0 36px; }
+.imps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px 26px; }
 .imps > div { display: grid; gap: 10px; min-width: 0; }
-.imps .sg-display { font-size: clamp(40px, 4.2vw, 58px); line-height: .76; }
+.imps .sg-display { font-size: clamp(52px, 5.6vw, 82px); line-height: .76; }
 .imps .sg-mono { color: var(--ground-dim); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
-.typescale > div { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 12px; align-items: baseline; color: var(--ground-hi); }
+.typescale > div { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 12px; align-items: center; min-height: 56px; border-bottom: 1px solid var(--ground-3); color: var(--ground-hi); }
 .typescale .sg-mono { color: var(--ground-dim); font-size: 10.5px; text-transform: uppercase; }
 
 
 /* instruments */
-.insts { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); border-top: 1px solid var(--ground-3); border-left: 1px solid var(--ground-3); }
+.insts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top: 1px solid var(--ground-3); border-left: 1px solid var(--ground-3); }
 .inst { background: var(--ground); border-right: 1px solid var(--ground-3); border-bottom: 1px solid var(--ground-3); padding: 18px; display: grid; grid-template-rows: auto auto 1fr; gap: 8px; min-width: 0; }
 .inst--wide { grid-column: span 2; }
 .inst h3 { margin: 0; display: flex; justify-content: space-between; gap: 10px; font: 600 expanded 13px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
-.inst h3 span:last-child { font: 400 10px var(--f-mono); letter-spacing: 0; text-transform: none; color: var(--signal-text); }
+.inst h3 span:last-child { font: 400 10px var(--f-mono); letter-spacing: 0; text-transform: none; color: var(--ground-dim); text-align: right; }
 .inst p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--on-ground); max-width: 52ch; }
 .inst .demo { align-self: end; display: flex; align-items: center; padding: 14px 0 4px; min-width: 0; }
 @media (max-width: 700px) { .inst--wide { grid-column: auto; } }
@@ -306,7 +321,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .xp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .xp-grid figure { margin: 0; }
 .xp { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--ground-3); }
-.mo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.mo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); gap: 16px; }
 .statekey { grid-template-columns: 120px minmax(0, 1fr) minmax(12px, .6fr) auto; row-gap: 14px; }
 .statekey .sk-shape { color: var(--ground-dim); }
 @media (max-width: 600px) { .statekey { grid-template-columns: auto minmax(12px, 1fr) auto; } .statekey .sk-shape { display: none; } }
@@ -318,7 +333,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .mo-tunnel { width: 100%; height: 100%; }
 .mo-tunnel polygon[style] { fill: none; stroke: var(--ground-3); stroke-width: 1.5; animation: sg-pulse 2.4s steps(1) infinite; animation-delay: calc(var(--i) * .2s); }
 @keyframes sg-pulse { 0%, 8% { stroke: var(--ground-hi); } 9%, 100% { stroke: var(--ground-3); } }
-.mo-cells { width: 64%; margin-right: 22px; }   /* the skew leans the cells right by their height */
+.mo-cells { width: 72%; }
 .mo .sg-display { font-size: min(30px, 9cqw) !important; }
 .mo .sg-fig { font-size: min(84px, 15cqw) !important; }
 .mo-cells i { animation: sg-fill 2.4s steps(1) infinite; animation-delay: calc(var(--i) * .12s); }
@@ -332,11 +347,12 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 @media (max-width: 980px) { .xp-grid, .mo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* new screen parts */
-.map { position: relative; height: 236px; box-sizing: border-box; padding: 0; --c: 18px; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map { position: relative; height: 336px; box-sizing: border-box; padding: 0; --c: 18px; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: polygon(17px 1.5px, calc(100% - 1.5px) 1.5px, calc(100% - 1.5px) calc(100% - 18px), calc(100% - 18px) calc(100% - 1.5px), 1.5px calc(100% - 1.5px), 1.5px 18px); }
+.map .cmp { inset: 14px auto auto 14px; width: 80px; height: 82px; clip-path: none; color: var(--ground-hi); background: var(--ground); }
 .thread { display: flex; flex-direction: column; gap: 10px; }
 .msg { max-width: 78%; padding: 10px 13px; font: 500 14px/1.4 var(--f-sans); }
-.msg small { display: block; margin-top: 5px; font: 500 9.5px var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
+.msg small { display: block; margin-top: 5px; font: 500 10px var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
 .msg--in { align-self: flex-start; --c: 10px; --line: var(--ground-3); --fill: var(--ground); color: var(--on-ground); }
 .msg--out { align-self: flex-end; background: var(--ground-hi); color: var(--ground); --c: 10px;
   clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
@@ -351,6 +367,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
   clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); display: grid; gap: 12px; }
 .la .steps li { background: var(--ground-dim); color: var(--ground); height: 24px; }
 .la .steps .done { background: var(--ground); color: var(--ground-hi); }
+.la .steps .on { background: var(--coral); color: #0c0c0a; }
 .la .sg-fig { color: var(--ground); }
 
 
@@ -359,13 +376,13 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 
 /* console (desktop) */
 .con-wrap { overflow: hidden; padding-bottom: 6px; }
-.con { position: relative; isolation: isolate; width: 1240px; height: 780px; box-shadow: 0 0 0 1.5px var(--ground-3); display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 320px; grid-template-rows: 76px auto minmax(0, 1fr) 58px; color: var(--on-ground); }
+.con { position: relative; isolation: isolate; width: 100%; min-width: 1240px; height: 800px; box-sizing: border-box; box-shadow: 0 0 0 1.5px var(--ground-3); display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 344px; grid-template-rows: 76px auto minmax(0, 1fr) 58px; color: var(--on-ground); }
 .con > * { position: relative; z-index: 1; }
 .con > .sg-bg { position: absolute; inset: 0; z-index: 0; opacity: .7; }
 .con-rail { grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 18px; border-right: var(--hair) solid var(--ground-3); background: var(--ground); }
 .con-mark { width: 28px; height: 28px; margin-bottom: 16px; }
-.con-rail a { width: 52px; display: grid; justify-items: center; gap: 3px; padding: 9px 0; color: var(--ground-dim); font: 500 9px var(--f-mono); position: relative; cursor: pointer; }
+.con-rail a { width: 52px; display: grid; justify-items: center; gap: 3px; padding: 9px 0; color: var(--ground-dim); font: 500 10px var(--f-mono); position: relative; cursor: pointer; }
 .con-rail a svg { width: 20px; height: 20px; }
 .con-rail a[aria-current] { color: var(--signal-text); }
 .con-rail a[aria-current]::before { content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 4px; background: var(--coral); }
@@ -377,6 +394,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
 .con-side { grid-column: 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 12px; padding: 14px 22px 16px; border-left: var(--hair) solid var(--ground-3); background: var(--ground); }
 .con-foot { grid-column: 2 / -1; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-top: var(--hair) solid var(--ground-hi); background: var(--ground); }
 .con-foot .u-foot { grid-template-columns: auto 112px; }
+.con-foot .u-foot::before, .con-foot .u-foot::after { display: none; }   /* the console's own rule carries the foot */
 
 /* languages */
 .langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--ground-3); border: var(--hair) solid var(--ground-3); }
@@ -471,7 +489,9 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <div class="set"><span class="sg-label">Row label</span><input class="tgl" type="checkbox" id="t-1" checked aria-label="Example"></div>
         <div class="set"><span class="sg-label">Row label</span><span class="sg-mono u-dim">VALUE</span></div>
         <button class="btn btn--block" type="button">One action</button>
-        <span class="zl" style="bottom:112px">body · 24 pt gutter · print on ground</span>
+        <div class="u-label"><span>Group label</span><span>02</span></div>
+        <div class="spec spec--ground" style="row-gap:9px"><span>Spec key</span><i></i><span>Value</span><span>Spec key</span><i></i><span>Value</span><span>Spec key</span><i></i><span>Value</span></div>
+        <span class="zl" style="bottom:100px">body · 24 pt gutter · print on ground</span>
       </section>
       <nav class="tabbar chamfer"><a aria-current="page"><svg><use href="#g-i-home"/></svg>home</a><a><svg><use href="#g-i-stats"/></svg>stats</a><a><svg><use href="#g-i-scan"/></svg>scan</a><a><svg><use href="#g-i-grid"/></svg>servers</a></nav>
       <i class="home"></i>
@@ -487,13 +507,15 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div style="top:58px;left:24px;right:24px;display:flex;align-items:center;gap:10px"><span class="marktile" aria-hidden="true" style="width:28px;height:28px;"><svg viewBox="0 0 100 100"><use href="#g-mark"/></svg></span><span class="sg-mono" style="color:var(--ground-dim);font-size:10px">AX·ABOUT</span><i style="flex:1;height:1.5px;background:var(--ground-3)"></i><span class="vstamp vstamp--sig" style="font-size:11px">v 4.2<small>2611</small></span></div>
       <div class="sg-display" style="top:98px;left:22px;font-size:50px;color:var(--ground-hi)">Axiom</div>
       <div class="yearspan sg-num" style="top:152px;left:24px;right:24px;font-size:16px;color:var(--ground-hi)">20<i></i>26</div>
-      <div class="gbuild blueprint " style="position:absolute;top:184px;left:0;right:0" aria-hidden="true"><span class="gb-g">A</span><i class="gb-l" style="top:16.0%"><span>cap</span></i><i class="gb-l" style="top:31.5%"><span>x-height</span></i><i class="gb-l" style="top:84.0%"><span>baseline</span></i><i class="gb-v" style="left:8.0%"></i><i class="gb-v" style="left:54.9%"></i></div>
+      <div class="gbuild blueprint " style="position:absolute;top:184px;left:0;right:0" aria-hidden="true"><span class="gb-g">A</span><i class="gb-v" style="left:8.0%"></i><i class="gb-v" style="left:54.9%"></i><i class="gb-l" style="top:12.0%"><span>cap</span></i><i class="gb-l" style="top:27.5%"><span>x-height</span></i><i class="gb-l" style="top:80.0%"><span>baseline</span></i></div>
       <div class="coords" style="position:absolute;top:416px;left:24px;font-size:17px"><span>Relay / 4.2</span><span>Build 2611</span><span class="co-dim">38° 42′ 49″ N</span><span>A–Z / a–z / 0–9</span></div>
       <div class="specgrid" style="--cols:4;position:absolute;top:416px;right:24px;width:112px;font-size:13px;gap:3px 2px"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span class=fig>0</span><span class=fig>1</span><span class=fig>2</span><span class=fig>3</span></div>
       <p class="spaced" style="position:absolute;top:528px;left:24px;right:24px">Every packet sealed. Three relays, two keys, zero logs. Printed in two inks and one signal.</p>
       <div style="top:586px;left:24px;right:24px;display:grid;gap:0">
         <div class="set"><span class="sg-label">Licences</span><span class="sg-mono u-dim">MIT · OFL</span></div>
         <div class="set"><span class="sg-label">Privacy report</span><span class="sg-mono u-dim">ZERO LOGS</span></div>
+        <div class="set"><span class="sg-label">Field manual</span><span class="sg-mono u-dim">REV 2611</span></div>
+        <div class="set"><span class="sg-label">Service</span><span class="state state--ok">Nominal</span></div>
       </div>
       <div class="u-foot" style="position:absolute;left:24px;right:24px;bottom:38px"><div><b>Axiom / 2026</b><span>Version 4.2 · build 2611</span></div><i class="barcode--v"></i></div>
       <span class="rail" aria-hidden="true" style="position:absolute;top:416px;bottom:250px;right:6px;display:none">Axiom signal systems · rev 2611</span>
@@ -507,7 +529,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
   <figure data-tier="poster">
     <div class="phone"><div class="scr tex">
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
-      <div style="top:64px;left:22px;display:flex;align-items:flex-end;gap:8px;color:var(--ground-hi)"><span class="u-code" style="position:static">SK·09·LIS</span><span class="sg-display" style="font-size:50px">AXIOM</span></div>
+      <div style="top:64px;left:22px;display:flex;align-items:flex-end;gap:8px;color:var(--ground-hi)"><span class="u-code" style="position:static">SK·09</span><span class="sg-display" style="font-size:50px">AXIOM</span></div>
       <div class="sg-cap" style="top:124px;left:42px;font-size:12px;color:var(--ground-dim)">Secure workspace</div>
       <i class="band" style="top:56px;right:0;width:120px;height:120px;clip-path:polygon(100% 0,100% 100%,0 100%)"></i>
       <svg style="top:150px;right:20px;width:84px;height:84px;color:var(--ground-hi)"><use href="#g-x-line"/></svg>
@@ -532,10 +554,10 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Enter<br>passcode</h3><div class="u-tag hanko">認証</div><div class="u-span"><span>attempt 1</span><i></i><span>5 max</span></div></header>
-      <div class="u-hero u-hero--pad" style="display:grid;gap:14px"><svg class="motif" viewBox="0 0 342 108" style="" aria-hidden="true"><use href="#g-m-tumblers"/></svg><div style="display:flex;gap:14px"><svg width="28" height="28" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><svg width="28" height="28" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><svg width="28" height="28" style="color:var(--coral)"><use href="#g-x-solid"/></svg><svg width="28" height="28" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg><svg width="28" height="28" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg><svg width="28" height="28" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg></div></div>
+      <div class="u-hero u-hero--pad" style="display:grid;gap:14px"><svg class="motif" viewBox="0 0 342 108" style="" aria-hidden="true"><use href="#g-m-tumblers"/></svg><div class="pinrow"><svg width="26" height="26" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><svg width="26" height="26" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><svg width="26" height="26" style="color:var(--coral)"><use href="#g-x-solid"/></svg><svg width="26" height="26" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg><svg width="26" height="26" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg><svg width="26" height="26" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg></div></div>
       <div class="u-div hazard"></div>
       <section class="u-body u-body--end">
-        <div class="keypad"><div class="key"><span class="sg-num">1</span><span class="sg-mono">&nbsp;</span></div><div class="key"><span class="sg-num">2</span><span class="sg-mono">ABC</span></div><div class="key"><span class="sg-num">3</span><span class="sg-mono">DEF</span></div><div class="key"><span class="sg-num">4</span><span class="sg-mono">GHI</span></div><div class="key"><span class="sg-num">5</span><span class="sg-mono">JKL</span></div><div class="key"><span class="sg-num">6</span><span class="sg-mono">MNO</span></div><div class="key"><span class="sg-num">7</span><span class="sg-mono">PQRS</span></div><div class="key"><span class="sg-num">8</span><span class="sg-mono">TUV</span></div><div class="key"><span class="sg-num">9</span><span class="sg-mono">WXYZ</span></div><div class="key key--flat"><svg width="26" height="26"><use href="#g-reticle"/></svg><span class="sg-mono">FACE ID</span></div><div class="key"><span class="sg-num">0</span><span class="sg-mono">&nbsp;</span></div><div class="key key--flat"><svg width="22" height="22"><use href="#g-x-line"/></svg><span class="sg-mono">DEL</span></div></div>
+        <div class="keypad"><div class="key"><span class="sg-num">1</span><span class="sg-mono">&nbsp;</span></div><div class="key"><span class="sg-num">2</span><span class="sg-mono">ABC</span></div><div class="key"><span class="sg-num">3</span><span class="sg-mono">DEF</span></div><div class="key"><span class="sg-num">4</span><span class="sg-mono">GHI</span></div><div class="key"><span class="sg-num">5</span><span class="sg-mono">JKL</span></div><div class="key"><span class="sg-num">6</span><span class="sg-mono">MNO</span></div><div class="key"><span class="sg-num">7</span><span class="sg-mono">PQRS</span></div><div class="key"><span class="sg-num">8</span><span class="sg-mono">TUV</span></div><div class="key"><span class="sg-num">9</span><span class="sg-mono">WXYZ</span></div><div class="key key--flat"><svg width="26" height="26"><use href="#g-reticle"/></svg><span class="sg-mono">FACE ID</span></div><div class="key"><span class="sg-num">0</span><span class="sg-mono">+</span></div><div class="key key--flat"><svg width="22" height="22"><use href="#g-x-line"/></svg><span class="sg-mono">DEL</span></div></div>
         <div class="sg-mono u-dim" style="display:flex;justify-content:space-between;margin-top:auto"><span>CANCEL</span><span>FORGOT PASSCODE</span></div>
       </section>
       
@@ -551,11 +573,11 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Protected</h3><div class="u-tag sg-jp-v">保護中</div><div class="u-span"><span>since 8:14 AM</span><i></i><span>lis-04</span></div></header>
-      <div class="u-hero u-hero--pad" style="height:212px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end"><div class="t-right"><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Tunnel uptime</div><div class="sg-display" style="font-size:52px;color:var(--ground-hi);margin-top:6px">82%</div></div></div>
+      <div class="u-hero u-hero--pad" style="height:212px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end"><div class="t-right knock"><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Tunnel uptime</div><div class="sg-display" style="font-size:52px;color:var(--ground-hi);margin-top:6px">82%</div></div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="nframe"><b>Threats</b><div style="margin:2px 0 2px"><span class="sg-fig live-up" data-hot="" role="img" aria-label="1284" style="font-size:30px"><b class="">1</b><b class="">2</b><b class="">8</b><b class="">4</b></span></div></div>
+          <div class="nframe"><b>Threats</b><div style="margin:2px 0 2px"><span class="sg-fig live-up" data-hot="" role="img" aria-label="1284" style="font-size:30px"><b class="">1</b><b class="">2</b><b class="">8</b><b class="">4</b></span></div><div class="sg-mono u-dim" style="margin-top:12px">BLOCKED TODAY</div></div>
           <div class="nframe"><b>Data</b><div class="sg-num" style="font-size:24px;margin:0 0 12px;color:var(--ground-hi)">4.2<span class="sg-mono"> / 10 GB</span></div><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
         </div>
         <div>
@@ -577,14 +599,15 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
     <div class="phone"><div class="scr u tex"><svg class="sg-bg" aria-hidden="true"><use href="#g-bg-zones"/></svg>
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
-      <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Run log</h3><div class="u-tag u-meta">10–16<br>NOV</div><div class="u-span"><span><span class="sg-fr">journal de course</span></span><i></i><span>W46</span></div></header>
+      <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Run log</h3><div class="u-tag u-meta">09–15<br>NOV</div><div class="u-span"><span><span class="sg-fr">journal de course</span></span><i></i><span>W46</span></div></header>
       <div class="u-hero u-hero--pad"><div style="display:flex;align-items:flex-end;gap:10px"><span class="sg-fig " data-hot="" role="img" aria-label="42.6" style="font-size:76px"><b class="">4</b><b class="">2</b><b class=" p">.</b><b class="">6</b></span><span class="sg-cap" style="font-size:14px;padding-bottom:2px">km</span></div>
         <div class="dayrow"><span><svg width="30" height="30" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><i>m</i></span><span><svg width="30" height="30" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg><i>t</i></span><span><svg width="30" height="30" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><i>w</i></span><span><svg width="30" height="30" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><i>t</i></span><span><svg width="30" height="30" style="color:var(--ground-dim)"><use href="#g-x-line"/></svg><i>f</i></span><span><svg width="30" height="30" style="color:var(--ground-hi)"><use href="#g-x-solid"/></svg><i>s</i></span><span><svg width="30" height="30" style="color:var(--coral)"><use href="#g-x-solid"/></svg><i>s</i></span></div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body">
-        <div class="stats3"><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Avg pace</span><b class="sg-num">5'12"</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Moving</span><b class="sg-num">3:41:08</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Elevation</span><b class="sg-num">+412</b></div></div>
+        <div class="stats3"><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Avg pace</span><b class="sg-num">5′12″</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Moving</span><b class="sg-num">3:41:09</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Elevation</span><b class="sg-num">+412</b></div></div>
         <div class="u-label"><span>Time in zone</span><span>HR</span></div>
         <div class="zones"><span class="sg-mono">Z1</span><div class="cells"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">0:40</span><span class="sg-mono">Z2</span><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">2:21</span><span class="sg-mono">Z3</span><div class="cells"><i class="on"></i><i class="on"></i><i class="hot"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">0:31</span><span class="sg-mono">Z4</span><div class="cells"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">0:09</span></div>
+        <table class="stable stable--tight "><thead><tr><th>Day</th><th>Route</th><th class="n">km</th><th class="n">Pace</th></tr></thead><tbody><tr><td>Sun</td><td>River loop</td><td class="n">12.8</td><td class="n">5′00″</td></tr><tr><td>Sat</td><td>North gate</td><td class="n">10.2</td><td class="n">5′14″</td></tr><tr><td>Thu</td><td>Track</td><td class="n">5.0</td><td class="n">5′31″</td></tr><tr><td>Wed</td><td>Alfama hill</td><td class="n">8.4</td><td class="n">5′08″</td></tr><tr><td>Mon</td><td>Easy</td><td class="n">6.2</td><td class="n">5′20″</td></tr></tbody></table>
       </section>
       <nav class="tabbar chamfer"><a><svg><use href="#g-i-today"/></svg>today</a><a aria-current="page"><svg><use href="#g-i-log"/></svg>log</a><a><svg><use href="#g-i-routes"/></svg>routes</a><a><svg><use href="#g-i-me"/></svg>me</a></nav>
       <i class="home"></i>
@@ -611,6 +634,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <div>
           <div class="row"><svg width="18" height="18" style="color:var(--coral)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Night Train Co.</span><span class="sg-mono">TRAVEL · 2:02 PM</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">−€118.00</span></div>
           <div class="row"><svg width="18" height="18" style="transform:rotate(180deg);color:var(--ground-hi)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Salary · Nov</span><span class="sg-mono">INCOME · 9:00 AM</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">+€3,940.00</span></div>
+          <div class="row"><svg width="18" height="18" style="color:var(--ground-hi)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Relay rent</span><span class="sg-mono">SERVICE · 8:00 AM</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">−€42.00</span></div>
+          <div class="row"><svg width="18" height="18" style="color:var(--ground-hi)"><use href="#g-arrow"/></svg><span><span class="sg-label" style="display:block">Field supply</span><span class="sg-mono">KIT · SAT</span></span><span class="sg-num" style="font-size:15px;color:var(--ground-hi)">−€64.20</span></div>
         </div>
       </section>
       <nav class="tabbar chamfer"><a aria-current="page"><svg><use href="#g-i-wallet"/></svg>wallet</a><a><svg><use href="#g-i-spend"/></svg>spend</a><a><svg><use href="#g-i-send"/></svg>send</a><a><svg><use href="#g-i-me"/></svg>me</a></nav>
@@ -627,25 +652,27 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Now playing</h3><div class="u-tag u-meta">03<br>/ 12</div><div class="u-span"><span>side a</span><i></i><span>24-bit · 96 khz</span></div></header>
       <div class="u-hero u-hero--pad"><div class="chamfer brackets specframe" style="--c:24px">
-        <svg viewBox="0 0 240 80" preserveAspectRatio="none"><use href="#g-spectrum"/></svg><i class="playhead"></i>
-        <div class="sg-mono u-dim" style="display:flex;justify-content:space-between"><span>1:42</span><span>L · R</span><span>−2:51</span></div>
+        <div class="spec-plot"><svg viewBox="0 0 240 80" preserveAspectRatio="none"><use href="#g-spectrum"/></svg><i class="playhead"></i></div>
+        <svg class="motif" viewBox="0 0 38 172" aria-hidden="true"><use href="#g-m-meters"/></svg>
+        <div class="sg-mono u-dim" style="display:flex;justify-content:space-between"><span>1:42</span><span>−2:51</span></div>
       </div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body u-body--end">
         <div><h3 class="sg-wordmark" style="margin:0;font-size:22px;color:var(--ground-hi)">Night transit</h3><div class="sg-mono u-dim" style="margin-top:6px">LOW ORBIT CHOIR — SIGNAL FADE</div></div>
         <div class="slot" style="--p:38%"></div>
-        <div style="display:flex;justify-content:center;align-items:center;gap:22px;margin-top:6px;position:relative"><svg class="motif" viewBox="0 0 38 172" style="position:absolute;right:0;bottom:-6px;width:30px;height:auto" aria-hidden="true"><use href="#g-m-meters"/></svg>
+        <div style="display:flex;justify-content:center;align-items:center;gap:22px;margin:4px 0">
           <button class="btn btn--ghost btn--icon" type="button" aria-label="Previous"><svg style="transform:scaleX(-1)"><use href="#g-skip"/></svg></button>
           <button class="btn btn--coral" type="button" aria-label="Play" style="width:72px;height:72px;padding:0;--c:16px"><svg style="width:26px;height:26px"><use href="#g-play"/></svg></button>
           <button class="btn btn--ghost btn--icon" type="button" aria-label="Next"><svg><use href="#g-skip"/></svg></button>
         </div>
         <div class="ruler" style="--v:70%"><div class="ruler-ticks"></div><div class="ruler-labels"><span>VOL</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div></div>
+        <table class="stable stable--tight "><thead><tr><th>Nº</th><th>Up next</th><th class="n">Time</th></tr></thead><tbody><tr><td>04</td><td>North gate</td><td class="n">3:58</td></tr><tr><td>05</td><td>Glass harbour</td><td class="n">5:12</td></tr></tbody></table>
       <div class="u-foot"><div><b>Axiom signal systems</b><span>Audio · side A · 24-bit</span></div><i class="barcode--v"></i></div>
       </section>
       
       <i class="home"></i>
     </div></div>
-    <figcaption><b>F · Music player</b><span><em class="tier">utility</em> A printed spectrum in a cut frame with a coral playhead, left and right level meters by the controls, and play as the coral action.</span></figcaption>
+    <figcaption><b>F · Music player</b><span><em class="tier">utility</em> A printed spectrum in a cut frame with a coral playhead, left and right level meters beside it, and play as the coral action.</span></figcaption>
   </figure>
 
 
@@ -657,18 +684,11 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Nearby</h3><div class="u-tag u-meta">2.4 / 5<br>GHZ</div><div class="u-span"><span><span class="sg-fr">balayage en cours</span></span><i></i><span>6 found</span></div></header>
       <div class="u-hero u-hero--pad"><div class="chamfer brackets scope" style="--c:24px">
         <svg><use href="#g-scope"/></svg>
-        <svg class="blip" style="left:63%;top:24%;color:var(--coral)"><use href="#g-mark"/></svg>
-        <div class="callout" style="left:calc(63% + 7px);top:calc(24% + 7px);--d:30px"><i></i><b></b><span>AX-04 · 2 M</span></div>
-        <svg class="blip" style="left:31%;top:62%"><use href="#g-mark"/></svg>
-        <svg class="blip" style="left:66%;top:71%"><use href="#g-mark"/></svg>
+        <svg class="blip" style="left:55.5%;top:39.7%;color:var(--coral)"><use href="#g-mark"/></svg><div class="callout" style="left:57.6%;top:42.5%;--d:34px"><i></i><b></b><span>AX-04 · 2 M</span></div><svg class="blip" style="left:33.1%;top:39.7%"><use href="#g-mark"/></svg><svg class="blip" style="left:64.2%;top:55.7%"><use href="#g-mark"/></svg><svg class="blip blip--s" style="left:38.7%;top:19.2%"><use href="#g-mark"/></svg><svg class="blip blip--s" style="left:64.6%;top:76.3%"><use href="#g-mark"/></svg><svg class="blip blip--s" style="left:21.4%;top:58.0%"><use href="#g-mark"/></svg>
       </div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body">
-        <div>
-          <div class="row"><svg width="16" height="16" style="color:var(--coral)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">AX-04 router</span><span class="sg-mono">AX:04:E1:9C · 2 M</span></span><svg width="20" height="20" style="color:var(--ground-hi)"><use href="#g-signal"/></svg></div>
-          <div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">TV room</span><span class="sg-mono">5C:11:A0:3F · 6 M</span></span><svg width="20" height="20" style="color:var(--ground-dim)"><use href="#g-signal"/></svg></div>
-          <div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">Unknown device</span><span class="sg-mono">F2:88:07:D4 · 11 M</span></span><svg width="20" height="20" style="color:var(--ground-3)"><use href="#g-signal"/></svg></div>
-        </div>
+        <div class="rows-tight"><div class="row"><svg width="16" height="16" style="color:var(--coral)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">AX-04 router</span><span class="sg-mono">AX:04:E1:9C · 2 M</span></span><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></div><div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">TV room</span><span class="sg-mono">5C:11:A0:3F · 6 M</span></span><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i></i></span></div><div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">Printer</span><span class="sg-mono">3E:70:BB:02 · 7 M</span></span><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i></i></span></div><div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">Unknown device</span><span class="sg-mono">F2:88:07:D4 · 11 M</span></span><span class="sigbars"><i class=on></i><i class=on></i><i></i><i></i></span></div><div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">Door lock</span><span class="sg-mono">AX:09:44:1B · 14 M</span></span><span class="sigbars"><i class=on></i><i></i><i></i><i></i></span></div><div class="row"><svg width="16" height="16" style="color:var(--ground-hi)"><use href="#g-mark"/></svg><span><span class="sg-label" style="display:block">Meter</span><span class="sg-mono">88:0D:21:C6 · 16 M</span></span><span class="sigbars"><i class=on></i><i></i><i></i><i></i></span></div></div>
       </section>
       <nav class="tabbar chamfer"><a><svg><use href="#g-i-home"/></svg>home</a><a><svg><use href="#g-i-stats"/></svg>stats</a><a aria-current="page"><svg><use href="#g-i-scan"/></svg>scan</a><a><svg><use href="#g-i-grid"/></svg>servers</a></nav>
       <i class="home"></i>
@@ -683,9 +703,9 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Inbox</h3><button class="u-tag-btn btn btn--plate btn--icon" type="button" aria-label="New message"><svg><use href="#g-plus"/></svg></button><div class="u-span"><span>12 unread</span><i></i><span>end-to-end</span></div></header>
-      <div class="u-hero u-hero--pad" style="display:grid;gap:14px"><svg class="motif" viewBox="0 0 200 120" style="width:200px" aria-hidden="true"><use href="#g-m-stamp"/></svg><div class="itabs"><button type="button" aria-pressed="true">All</button><button type="button">Flagged</button><button type="button">Sealed</button></div></div>
+      <div class="u-hero u-hero--pad" style="display:grid;gap:14px"><svg class="motif" viewBox="0 0 342 120" aria-hidden="true"><use href="#g-m-stamp"/></svg><div class="itabs"><button type="button" aria-pressed="true">All</button><button type="button">Flagged</button><button type="button">Sealed</button></div></div>
       <div class="u-div div-slash"></div>
-      <section class="u-body"><div><div class="row"><span class="av">LS</span><span><span class="sg-label" style="display:block">Lena Sato</span><span class="sg-mono">ROUTE MAP FOR FRIDAY IS ATTACHED</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">9:12 AM</span><i class=unread></i></span></div><div class="row"><span class="av">OP</span><span><span class="sg-label" style="display:block">Ops desk</span><span class="sg-mono">KEY ROTATION COMPLETE · 3 DEVICES</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">8:40 AM</span><i class=unread></i></span></div><div class="row"><span class="av">RK</span><span><span class="sg-label" style="display:block">Rui Kemp</span><span class="sg-mono">OK — SEE YOU AT THE NORTH GATE</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">MON</span></span></div><div class="row"><span class="av av--line">09</span><span><span class="sg-label" style="display:block">Unit 09</span><span class="sg-mono">WEEKLY REPORT · 14 PAGES</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">SUN</span></span></div><div class="row"><span class="av">AM</span><span><span class="sg-label" style="display:block">Ada Mensah</span><span class="sg-mono">PHOTOS FROM THE FIELD TRIP</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">SAT</span></span></div></div></section>
+      <section class="u-body"><div><div class="row"><span class="av">LS</span><span><span class="sg-label" style="display:block">Lena Sato</span><span class="sg-mono">ROUTE MAP FOR FRIDAY IS ATTACHED</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">9:12 AM</span><i class=unread></i></span></div><div class="row"><span class="av">OP</span><span><span class="sg-label" style="display:block">Ops desk</span><span class="sg-mono">KEY ROTATION COMPLETE · 3 DEVICES</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">8:40 AM</span><i class=unread></i></span></div><div class="row"><span class="av av--line">RK</span><span><span class="sg-label" style="display:block">Rui Kemp</span><span class="sg-mono">OK — SEE YOU AT THE NORTH GATE</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">MON</span></span></div><div class="row"><span class="av av--line">09</span><span><span class="sg-label" style="display:block">Unit 09</span><span class="sg-mono">WEEKLY REPORT · 14 PAGES</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">SUN</span></span></div><div class="row"><span class="av av--line">AM</span><span><span class="sg-label" style="display:block">Ada Mensah</span><span class="sg-mono">PHOTOS FROM THE FIELD TRIP</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">SAT</span></span></div><div class="row"><span class="av av--line">NT</span><span><span class="sg-label" style="display:block">Night Train Co.</span><span class="sg-mono">TICKET 0917 · PLATFORM 4</span></span><span style="display:grid;justify-items:end;gap:6px"><span class="sg-mono">FRI</span></span></div></div></section>
       <nav class="tabbar chamfer"><a aria-current="page"><svg><use href="#g-i-inbox"/></svg>inbox</a><a><svg><use href="#g-i-spam"/></svg>spam</a><a><svg><use href="#g-i-contacts"/></svg>contacts</a><a><svg><use href="#g-i-me"/></svg>me</a></nav>
       <i class="home"></i>
     </div></div>
@@ -730,7 +750,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <svg class="badge-bc" viewBox="0 0 21 21" style="width:62px;height:62px;color:var(--ink)"><use href="#g-matrix"/></svg>
       </div></div>
       <div class="u-div div-slash"></div>
-      <section class="u-body u-body--end"><div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center"><svg class="motif" viewBox="0 0 60 64" style="width:52px" aria-hidden="true"><use href="#g-m-print"/></svg><div><div class="sg-cap" style="font-size:11px;color:var(--ground-hi);display:flex;justify-content:space-between"><span>Biometric</span><span>Match 98%</span></div><div style="margin-top:8px"><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></div></div></div></div><div style="display:grid;grid-template-columns:1fr auto;gap:12px"><button class="btn" type="button">Add to wallet</button><button class="btn btn--ghost" type="button">Show QR</button></div><div class="u-foot"><div><b>Axiom signal systems</b><span>Credential · AX-0917-C53</span></div><i class="barcode--v"></i></div>
+      <section class="u-body u-body--end"><div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center"><svg class="motif" viewBox="0 0 60 64" style="width:52px" aria-hidden="true"><use href="#g-m-print"/></svg><div><div class="sg-cap" style="font-size:11px;color:var(--ground-hi);display:flex;justify-content:space-between"><span>Biometric</span><span>Match 98%</span></div><div style="margin-top:8px"><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></div></div></div></div><div style="display:grid;grid-template-columns:1fr auto;gap:12px"><button class="btn" type="button">Add to wallet</button><button class="btn btn--ghost" type="button">Show QR</button></div>
+        <table class="stable stable--tight "><thead><tr><th>Last used</th><th>Time</th><th>State</th></tr></thead><tbody><tr><td>North gate</td><td>9:12 AM</td><td><span class="state state--ok">Open</span></td></tr><tr><td>Relay hall</td><td>8:40 AM</td><td><span class="state state--ok">Open</span></td></tr><tr><td>Vault</td><td>8:31 AM</td><td><span class="state state--off">Denied</span></td></tr></tbody></table><div class="u-foot"><div><b>Axiom signal systems</b><span>Credential · AX-0917-C53</span></div><i class="barcode--v"></i></div>
       </section>
       
       <i class="home"></i>
@@ -744,12 +765,12 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
     <div class="phone"><div class="scr u tex"><svg class="sg-bg" aria-hidden="true"><use href="#g-bg-giant-x"/></svg>
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Protected</h3><div class="u-tag sg-jp-v">保護中</div><div class="u-span"><span>since 8:14 AM</span><i></i><span>lis-04</span></div></header>
-      <div class="u-hero u-hero--pad" style="height:212px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end"><div class="t-right"><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Tunnel uptime</div><div class="sg-display" style="font-size:52px;color:var(--ground-hi);margin-top:6px">82%</div></div></div>
+      <div class="u-hero u-hero--pad" style="height:212px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end"><div class="t-right knock"><div class="sg-cap" style="font-size:11px;color:var(--ground-dim)">Tunnel uptime</div><div class="sg-display" style="font-size:52px;color:var(--ground-hi);margin-top:6px">82%</div></div></div>
       <div class="u-div hazard"></div>
       <section class="u-body"></section>
       <i class="dim" style="position:absolute;inset:0;z-index:5"></i>
       <div class="u-sheet" style="z-index:10">
-        <div class="hazard" style="--hz:#0c0c0a;margin-right:40px"></div>
+        <div class="hazard" style="--hz:#0c0c0a;margin-left:20px"></div>
         <div style="display:flex;justify-content:space-between;align-items:center"><svg width="44" height="44"><use href="#g-warn"/></svg><span class="sg-mono t-right">ERR 0X09<br>2:22:07 PM</span></div>
         <h3 class="sg-wordmark" style="margin:0;font-size:22px">Connection<br>dropped</h3>
         <p class="sg-mono" style="margin:0;font-size:12px;line-height:1.5">LISBON-04 STOPPED RESPONDING. THE KILL SWITCH HAS PAUSED ALL TRAFFIC UNTIL YOU RECONNECT OR PICK ANOTHER SERVER.</p>
@@ -773,7 +794,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sg-jp" style="top:444px;right:24px;font-size:40px;line-height:1.05;writing-mode:vertical-rl;color:var(--ground-hi)">圏外</div>
       <div class="caution" style="top:544px;left:24px;right:24px"><div><svg><use href="#g-warn"/></svg><b>Out of range</b><p>WE COULDN'T REACH THE NETWORK. CHECK WI-FI OR MOBILE DATA.</p></div></div>
       <div style="top:652px;left:24px;right:24px;display:grid;gap:10px"><button class="btn btn--block" type="button">Try again</button><button class="btn btn--ghost btn--block" type="button">Open offline files</button></div>
-      <i class="band" style="right:0;bottom:0;width:110px;height:110px;clip-path:polygon(100% 0,100% 100%,0 100%)"></i>
+      <i class="band" style="right:0;bottom:0;width:92px;height:92px;clip-path:polygon(100% 0,100% 100%,0 100%)"></i>
       <i class="home"></i>
     </div></div>
     <figcaption><b>L · Empty state</b><span><em class="tier">poster</em> Two hard X outlines make the illustration, and 圏外 (out of range) is what Japanese phones show. The coral wedge is the 45° motif.</span></figcaption>
@@ -805,26 +826,25 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
     <div class="phone"><div class="scr tex"><svg class="sg-bg" aria-hidden="true"><use href="#g-bg-segment"/></svg>
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       <div style="top:64px;left:28px;right:28px;display:flex;flex-direction:column;gap:11px;color:var(--ground-hi)">
-        <div style="display:flex;align-items:flex-end;gap:8px"><span class="u-code" style="position:static">SK·09·LIS</span><span class="sg-display" style="font-size:54px">AXIOM</span></div>
+        <div style="display:flex;align-items:flex-end;gap:8px"><span class="u-code" style="position:static">SK·09</span><span class="sg-display" style="font-size:54px">AXIOM</span></div>
         <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sg-fr" style="font-size:14px">lundi 16 novembre</span><span class="sg-num" style="font-size:14px">9:41<i class="sg-mer">AM</i></span></div>
-        <div style="display:flex;gap:14px;align-items:center"><div class="slab-cut" style="flex:1;height:56px"></div><svg width="58" height="58" style="color:var(--ground-hi)"><use href="#g-reg"/></svg></div>
-        <div class="yearspan sg-num" style="font-size:21px">20<i></i>26</div>
-        <div style="display:grid;gap:3px">
-          <div class="sg-wordmark" style="font-size:20px">Future engineering</div>
+        <div class="slab-cut" style="display:grid;gap:5px;padding:15px 16px 14px;color:var(--ink-fixed, #0c0c0a)">
+          <div class="sg-wordmark sg-justify" style="font-size:20px">Future engineering</div>
           <div class="sg-jp sg-justify" style="font-size:22px">未来工学</div>
-          <div class="sg-wordmark" style="font-size:20px">Ingénierie du futur</div>
+          <div class="sg-wordmark sg-justify" style="font-size:20px">Ingénierie du futur</div>
         </div>
-        <svg viewBox="0 0 300 230" style="width:84%;height:auto;align-self:center;margin-top:2px"><use href="#g-chevrons"/></svg>
+        <div class="yearspan sg-num" style="font-size:21px">20<i></i>26</div>
+        <svg viewBox="0 0 300 230" style="width:100%;height:auto;margin-top:2px"><use href="#g-chevrons"/></svg>
         <div class="hazard"></div>
         <div class="sg-wordmark" style="font-size:15px">Axiom signal systems</div>
         <div><div class="barcode--v" style="height:30px;--bc:var(--ground-hi)"></div><div class="sg-mono" style="display:flex;justify-content:space-between;font-size:10px;margin-top:4px"><span>4</span><span>902609</span><span>260911</span><span>9</span></div></div>
       </div>
-      <span class="cut" style="bottom:40px;left:44px;width:50px;height:50px;--c:10px;background:color-mix(in srgb, var(--ground-hi) 14%, transparent);display:grid;place-items:center"><svg width="20" height="20" style="color:var(--ground-hi)"><use href="#g-plus"/></svg></span>
-      <span class="cut" style="bottom:40px;right:44px;width:50px;height:50px;--c:10px;background:color-mix(in srgb, var(--ground-hi) 14%, transparent);display:grid;place-items:center"><svg width="22" height="22" style="color:var(--ground-hi)"><use href="#g-reticle"/></svg></span>
+      <span class="chamfer" style="bottom:40px;left:44px;width:50px;height:50px;box-sizing:border-box;padding:0;--c:10px;--line:var(--ground-dim);display:grid;place-items:center"><svg width="20" height="20" style="color:var(--ground-hi)"><use href="#g-plus"/></svg></span>
+      <span class="chamfer" style="bottom:40px;right:44px;width:50px;height:50px;box-sizing:border-box;padding:0;--c:10px;--line:var(--ground-dim);display:grid;place-items:center"><svg width="22" height="22" style="color:var(--ground-hi)"><use href="#g-reticle"/></svg></span>
       <span class="rail" aria-hidden="true" style="position:absolute;right:7px;top:236px;bottom:300px">Future engineering · rev 2611 · eyes only</span>
       <i class="home"></i>
     </div></div>
-    <figcaption><b>N · Lock screen</b><span><em class="tier">poster</em> The manifesto, after reference 2: the only place all three languages stack, with the chevron print, hazard bar and barcode. Flat print, no texture.</span></figcaption>
+    <figcaption><b>N · Lock screen</b><span><em class="tier">poster</em> The manifesto, after reference 2: the only place all three languages stack, with the chevron print, hazard bar and barcode.</span></figcaption>
   </figure>
 
 
@@ -840,6 +860,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <p class="sg-label" style="margin:0;font-size:15px;line-height:1.55">Most of what keeps you safe online is invisible. Packets leave your phone, cross three relays and arrive without anyone reading them.</p>
         <blockquote style="margin:0;padding-left:16px;border-left:4px solid var(--coral)"><div class="sg-fr" style="font-size:20px;line-height:1.2;color:var(--ground-hi)">« Le réseau le plus sûr est celui qu'on n'entend pas. »</div><div class="sg-mono u-dim" style="margin-top:8px">THE SAFEST NETWORK IS THE ONE YOU CAN'T HEAR</div></blockquote>
         <p class="sg-label" style="margin:0;font-size:15px;line-height:1.55">That is the brief for AXIOM 4.2: fewer alerts, faster tunnels, and a kill switch you never think about.</p>
+        <p class="sg-label" style="margin:0;font-size:15px;line-height:1.55">We counted what it takes to stay quiet:</p>
+        <div class="stats3"><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Relays</span><b class="sg-num">3</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Keys</span><b class="sg-num">2</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Logs</span><b class="sg-num">0</b></div></div>
         <div style="margin-top:auto"><div class="slot" style="--p:38%"></div><div class="sg-mono u-dim" style="display:flex;justify-content:space-between;margin-top:8px"><span>READ 38%</span><span>02 / 05</span></div></div>
       </section>
       
@@ -855,14 +877,15 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Axiom pro</h3><div class="u-tag hanko">認定</div><div class="u-span"><span>every relay</span><i></i><span>every device</span></div></header>
-      <div class="u-hero u-hero--pad" style="display:flex;justify-content:flex-end"><svg viewBox="0 0 300 230" style="width:220px;height:auto;color:var(--ground-hi)"><use href="#g-chevrons"/></svg></div>
+      <div class="u-hero u-hero--pad"><svg viewBox="0 0 300 152" style="display:block;width:100%;height:auto;color:var(--ground-hi)"><use href="#g-chevrons" width="300" height="230"/></svg></div>
       <div class="u-div div-slash"></div>
       <section class="u-body u-body--end">
-        <div class="ticket" style="--stub:84px"><div><div class="sg-cap" style="font-size:11px">Monthly</div><div class="sg-num" style="font-size:24px;margin-top:4px">€4.99</div></div><div><span class="sg-mono">PER</span><span class="sg-stencil" style="font-size:22px">MO</span></div></div>
+        <div class="ticket ticket--line" style="--stub:84px"><div><div class="sg-cap" style="font-size:11px">Monthly</div><div class="sg-num" style="font-size:24px;margin-top:4px">€4.99</div></div><div><span class="sg-mono">PER</span><span class="sg-stencil" style="font-size:22px">MO</span></div></div>
         <div class="ticket" style="--stub:84px;position:relative;background:var(--ground-hi);color:var(--ground)"><div><div class="sg-cap" style="font-size:11px;display:flex;align-items:center;gap:8px">Yearly<span class="stamp" style="font-size:11px;padding:2px 6px 1px;--gap:var(--ground-hi)">Save 35%</span></div><div class="sg-num" style="font-size:24px;margin-top:4px">€39.00</div></div><div style="border-left-color:var(--ground-dim)"><span class="sg-mono">PER</span><span class="sg-stencil" style="font-size:22px">YR</span></div></div>
-        <div class="sg-mono" style="color:var(--ground-hi)">10 DEVICES · 60 RELAY CITIES · PRIORITY TUNNELS</div>
+        <div class="spec spec--ground" style="row-gap:7px"><span>Devices</span><i></i><span>10</span><span>Relay cities</span><i></i><span>60</span><span>Tunnels</span><i></i><span>Priority</span><span>Logs</span><i></i><span>Zero</span></div>
         <button class="btn btn--coral btn--block" type="button">Start 7-day free trial</button>
-        <div class="sg-fr u-dim" style="text-align:center;font-size:11.5px">Résiliable à tout moment · paiement via l'App Store</div>
+        <div class="sg-fr u-dim" style="text-align:center;font-size:12px">Résiliable à tout moment · paiement via l'App Store</div>
+      <div class="u-foot"><div><b>Axiom signal systems</b><span>Pro · billed yearly · €39.00</span></div><i class="barcode--v"></i></div>
       </section>
       
       <i class="home"></i>
@@ -886,7 +909,9 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <section class="u-body u-body--end">
         <div class="caution"><div><svg><use href="#g-warn"/></svg><b>Firmware 4.2.1</b><p>REBOOT REQUIRED. THE TUNNEL PAUSES FOR 40 S.</p></div></div>
         <div class="set"><span><span class="sg-label">Maintenance mode</span><small>ROUTE AROUND THIS UNIT</small></span><input class="rocker" type="checkbox" id="q-m" aria-label="Maintenance mode"></div>
-        <button class="btn btn--block" type="button">Install update</button>
+        <div class="u-label"><span>Telemetry</span><span>live</span></div>
+        <div class="zones" style="grid-template-columns:52px 1fr 56px"><span class="sg-mono">SIGNAL</span><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">−48 DBM</span><span class="sg-mono">TEMP</span><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">41 °C</span><span class="sg-mono">LOAD</span><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="sg-mono t-right">58%</span></div>
+        <button class="btn btn--block" type="button" style="margin-top:6px">Install update</button>
       <div class="u-foot"><div><b>Axiom signal systems</b><span>Unit AX-04 · rev 2.6</span></div><i class="barcode--v"></i></div>
       </section>
       
@@ -907,7 +932,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <section class="u-body u-body--end" style="gap:16px">
         <div><div class="u-label" style="margin-bottom:10px"><span>Rounds</span><span>3 / 8</span></div><div class="cells cells--tall"><i class="on"></i><i class="on"></i><i class="hot"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
         <div><div class="u-label" style="margin-bottom:4px"><span>Intensity</span><span>7</span></div><div class="ruler" style="--v:70%"><div class="ruler-ticks"></div><div class="ruler-labels"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div></div>
-        <button class="keycap" type="button" style="margin-top:6px"><span>Pause</span><small>HOLD 1 S TO END</small><i class="led"></i></button>
+        <table class="stable stable--tight "><thead><tr><th>Round</th><th class="n">Work</th><th class="n">Rest</th><th class="n">Peak HR</th></tr></thead><tbody><tr><td>01</td><td class="n">00:45</td><td class="n">00:15</td><td class="n">148</td></tr><tr><td>02</td><td class="n">00:45</td><td class="n">00:15</td><td class="n">156</td></tr><tr><td>03</td><td class="n">00:45</td><td class="n">—</td><td class="n">161</td></tr></tbody></table>
+        <button class="keycap" type="button" style="margin-top:auto"><span>Pause</span><small>HOLD 1 S TO END</small><i class="led"></i></button>
       <div class="u-foot"><div><b>Axiom signal systems</b><span>Timer · round 3 / 8</span></div><i class="barcode--v"></i></div>
       </section>
       
@@ -929,8 +955,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <svg class="motif" viewBox="0 0 342 56" style="" aria-hidden="true"><use href="#g-m-flow"/></svg>
         <div class="ticket" style="position:relative"><div><div class="sg-cap" style="font-size:11px">To · Lena Sato</div><div class="sg-num" style="font-size:30px;margin-top:6px">€240.00</div><div class="sg-mono" style="margin-top:6px">FRIDAY ROUTE</div></div><div><span class="sg-mono">Nº</span><span class="sg-stencil" style="font-size:20px">0917</span></div>
           <span class="stamp" style="position:absolute;right:116px;bottom:10px;font-size:13px;--gap:var(--sage-hi)">Verified</span></div>
-        <div class="spec spec--ground"><span>From</span><i></i><span>Main ·· 4417</span><span>Arrives</span><i></i><span>Instantly</span><span>Fee</span><i></i><span>€0.00</span></div>
-        <button class="keycap" type="button" style="margin-top:6px"><span>Send €240</span><small>HOLD 1 S</small><i class="led"></i></button>
+        <div class="spec spec--ground" style="row-gap:9px"><span>From</span><i></i><span>Main ·· 4417</span><span>Arrives</span><i></i><span>Instantly</span><span>Fee</span><i></i><span>€0.00</span><span>Route</span><i></i><span>LIS-04 → OPO-07</span><span>Key</span><i></i><span>C53 · sealed</span></div>
+        <button class="keycap" type="button" style="margin-top:auto"><span>Send €240</span><small>HOLD 1 S</small><i class="led"></i></button>
         <div class="sg-fr u-dim" style="text-align:center;font-size:12px">virement instantané · sans frais</div>
       <div class="u-foot"><div><b>Axiom signal systems</b><span>Ledger · Nº 0917</span></div><i class="barcode--v"></i></div>
       </section>
@@ -947,7 +973,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Route</h3><div class="u-tag sg-jp-v">経路</div><div class="u-span"><span>alfama</span><i></i><span>north gate</span></div></header>
-      <div class="u-hero u-hero--pad"><div class="chamfer brackets map"><svg class="cmp" viewBox="0 0 80 82" aria-hidden="true" style="position:absolute;left:12px;top:12px;width:58px;height:60px;inset:auto;z-index:1;color:var(--ground-hi)"><use href="#g-m-compass"/></svg><svg viewBox="0 0 342 236" preserveAspectRatio="none" aria-hidden="true"><g stroke="var(--ground-3)" stroke-width="1.2"><path d="M0 40H342"/><path d="M0 96H342"/><path d="M0 160H342"/><path d="M0 210H342"/><path d="M52 0V236"/><path d="M128 0V236"/><path d="M206 0V236"/><path d="M286 0V236"/><path d="M-20 236L236 -20"/><path d="M110 256L366 0"/></g><polygon points="214,104 280,104 280,150 228,150 214,136" fill="var(--ground-2)"/><polygon points="60,170 112,170 112,204 74,204 60,190" fill="var(--ground-2)"/><polyline points="24,212 92,212 148,156 210,156 270,96 318,96" fill="none" stroke="var(--coral)" stroke-width="3.5" stroke-linejoin="miter"/><rect x="18" y="206" width="12" height="12" fill="var(--ground-hi)" transform="rotate(45 24 212)"/><rect x="311" y="89" width="14" height="14" fill="var(--coral)" transform="rotate(45 318 96)"/><text x="30" y="232" class="xp-m" font-size="8.5" fill="var(--ground-dim)">ALFAMA</text><text x="232" y="128" class="xp-m" font-size="8.5" fill="var(--ground-dim)">PARK</text><text x="270" y="82" class="xp-m" font-size="8.5" fill="var(--ground-hi)">NORTH GATE</text></svg></div></div>
+      <div class="u-hero u-hero--pad"><div class="chamfer brackets map"><svg viewBox="0 0 342 336" aria-hidden="true"><g stroke="var(--ground-3)" stroke-width="1.5"><path d="M0 48H342"/><path d="M0 104H342"/><path d="M0 168H342"/><path d="M0 232H342"/><path d="M0 288H342"/><path d="M52 0V336"/><path d="M128 0V336"/><path d="M206 0V336"/><path d="M286 0V336"/><path d="M0 232L232 0"/><path d="M80 336L342 74"/></g><polygon points="342,172 342,226 232,336 178,336" fill="var(--ground-3)"/><polygon points="74,176 120,176 120,210 106,224 60,224 60,190" fill="var(--ground-2)" stroke="var(--ground-3)" stroke-width="1"/><polygon points="228,112 278,112 278,146 264,160 214,160 214,126" fill="var(--ground-2)" stroke="var(--ground-3)" stroke-width="1"/><polygon points="150,56 198,56 198,82 184,96 136,96 136,70" fill="var(--ground-2)" stroke="var(--ground-3)" stroke-width="1"/><polygon points="74,240 120,240 120,266 106,280 60,280 60,254" fill="var(--ground-2)" stroke="var(--ground-3)" stroke-width="1"/><polyline points="52,288 128,288 248,168 286,168 286,48" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linejoin="miter"/><rect x="45.5" y="281.5" width="13" height="13" fill="var(--ground-hi)" stroke="var(--ground)" stroke-width="2.5" transform="rotate(45 52 288)"/><rect x="123.5" y="283.5" width="9" height="9" fill="var(--ground-hi)" stroke="var(--ground)" stroke-width="2.5" transform="rotate(45 128 288)"/><rect x="277.5" y="39.5" width="17" height="17" fill="var(--coral)" stroke="var(--ground)" stroke-width="2.5" transform="rotate(45 286 48)"/><text x="46" y="314" text-anchor="start" class="xp-t" font-size="12" fill="var(--ground-hi)">ALFAMA</text><text x="270" y="34" text-anchor="end" class="xp-t" font-size="12" fill="var(--ground-hi)">NORTH GATE</text><text x="270" y="20" text-anchor="end" class="xp-m" font-size="10" fill="var(--ground-dim)">4.8 KM</text><rect x="194" y="241" width="66" height="16" fill="var(--ground)"/><text x="198" y="253" text-anchor="start" class="xp-m" font-size="10" fill="var(--ground-dim)">RUA DA SÉ</text><text x="334" y="304" text-anchor="end" class="xp-m" font-size="10" fill="var(--ground-dim)">TEJO</text><path d="M260 314V322H320V314 M290 317V322" fill="none" stroke="var(--ground-hi)" stroke-width="1.5"/></svg><svg class="cmp" viewBox="0 0 80 82" aria-hidden="true"><use href="#g-m-compass"/></svg></div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body">
         <div class="stats3"><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Distance</span><b class="sg-num">4.8 km</b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Arrive</span><b class="sg-num">10:22<i class="sg-mer">AM</i></b></div><div><span class="sg-cap" style="font-size:10px;color:var(--ground-dim)">Climb</span><b class="sg-num">+96 m</b></div></div>
@@ -972,8 +998,10 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <div class="thread">
           <div class="msg msg--in chamfer">Route map for Friday is attached. North gate at 10:30 AM?<small>9:12 AM · AES-256</small></div>
           <div class="msg msg--out">Works. I'll bring the second key.<small>9:14 AM · read</small></div>
+          <div class="msg msg--in chamfer">Good. Same knock as last time.<small>9:14 AM</small></div>
           <div class="msg msg--in chamfer">Relay 3 was slow yesterday. Take the Alfama route.<small>9:15 AM</small></div>
-          <div class="msg msg--out">Copied. Leaving at 10:05 AM.<small>9:16 AM · sent</small></div>
+          <div class="msg msg--out">Copied. Leaving at 10:05 AM.<small>9:16 AM · read</small></div>
+          <div class="msg msg--out">I'll send the code when I'm past the bridge.<small>9:16 AM · sent</small></div>
           <div class="typing"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
         </div>
         <div class="composer" style="margin-top:auto"><div class="chamfer">Message · sealed</div><button class="btn btn--coral btn--icon" type="button" aria-label="Send"><svg><use href="#g-i-send"/></svg></button></div>
@@ -1000,6 +1028,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
           <div class="nframe"><b>Humidity</b><div class="sg-num" style="font-size:22px;color:var(--ground-hi);margin-bottom:10px">82%</div><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div></div>
         </div>
         <div><div class="u-label" style="margin-bottom:10px"><span>Wind · next 6 h</span><span>KT</span></div><svg class="motif" viewBox="0 0 342 112" style="" aria-hidden="true"><use href="#g-m-barbs"/></svg></div>
+        <table class="stable stable--tight "><thead><tr><th>Next days</th><th class="n">Low</th><th class="n">High</th><th class="n">Sky</th></tr></thead><tbody><tr><td>Wed 18</td><td class="n">−06°</td><td class="n">−01°</td><td class="n">Sleet</td></tr><tr><td>Thu 19</td><td class="n">−03°</td><td class="n">+02°</td><td class="n">Rain</td></tr><tr><td>Fri 20</td><td class="n">+01°</td><td class="n">+06°</td><td class="n">Clear</td></tr></tbody></table>
         <div class="lamps"><span class="lamp on">Rain</span><span class="lamp hot">Ice</span><span class="lamp on">Wind</span><span class="lamp">UV</span><span class="lamp">Fog</span></div>
         <div class="u-foot"><div><b>Axiom signal systems</b><span>Station LIS-04 · <span class="live-coord" style="display:inline;margin:0">38.71 N</span></span></div><i class="barcode--v"></i></div>
       </section>
@@ -1018,11 +1047,11 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div style="top:150px;left:0;right:0;text-align:center;color:var(--ground-hi)"><div class="sg-fr" style="font-size:16px">mardi 17 novembre</div><div class="sg-display" style="font-size:92px;margin-top:8px">9:41<i class="sg-mer">AM</i></div></div>
       <div class="la">
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="sg-wordmark" style="font-size:14px">Axiom · transfer</span><span class="sg-mono">Nº 0917</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="sg-cap" style="font-size:10px">Arrives in</div><span class="sg-fig live-down" data-hot="2" role="img" aria-label="00:12" style="font-size:32px"><b class="">0</b><b class="">0</b><b class="hot p">:</b><b class="">1</b><b class="">2</b></span></div><div class="t-right"><div class="sg-cap" style="font-size:10px">To Lena Sato</div><div class="sg-num" style="font-size:26px">€240.00</div></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="la-v"><div class="sg-cap" style="font-size:10px">Arrives in</div><span class="sg-fig live-down" data-hot="2" role="img" aria-label="00:12" style="font-size:32px"><b class="">0</b><b class="">0</b><b class="hot p">:</b><b class="">1</b><b class="">2</b></span></div><div class="la-v t-right"><div class="sg-cap" style="font-size:10px">To Lena Sato</div><span class="sg-fig" style="font-size:32px">€240</span></div></div>
         <ol class="steps"><li class="done">Amount</li><li class="done">Confirm</li><li class="on">Sending</li></ol>
       </div>
-      <span class="cut" style="bottom:40px;left:44px;width:50px;height:50px;--c:10px;background:color-mix(in srgb, var(--ground-hi) 14%, transparent);display:grid;place-items:center"><svg width="20" height="20" style="color:var(--ground-hi)"><use href="#g-plus"/></svg></span>
-      <span class="cut" style="bottom:40px;right:44px;width:50px;height:50px;--c:10px;background:color-mix(in srgb, var(--ground-hi) 14%, transparent);display:grid;place-items:center"><svg width="22" height="22" style="color:var(--ground-hi)"><use href="#g-i-scan"/></svg></span>
+      <span class="chamfer" style="bottom:40px;left:44px;width:50px;height:50px;box-sizing:border-box;padding:0;--c:10px;--line:var(--ground-dim);display:grid;place-items:center"><svg width="20" height="20" style="color:var(--ground-hi)"><use href="#g-plus"/></svg></span>
+      <span class="chamfer" style="bottom:40px;right:44px;width:50px;height:50px;box-sizing:border-box;padding:0;--c:10px;--line:var(--ground-dim);display:grid;place-items:center"><svg width="22" height="22" style="color:var(--ground-hi)"><use href="#g-i-scan"/></svg></span>
       <i class="home"></i>
     </div></div>
     <figcaption><b>X · Live activity</b><span><em class="tier">poster</em> The system surfaces in the same print: an expanded Dynamic Island and a Live Activity plate tracking a transfer, with slash steps and a figure countdown.</span></figcaption>
@@ -1046,7 +1075,8 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <div class="smx"><div><b>System verified</b><span>Status – active</span></div><div><b>Protocol synced</b><span>Status – stable</span></div><div><b>Unit calibrated</b><span>Status – online</span></div><div><b>Relay certified</b><span>Status – operational</span></div></div>
         <p class="sg-mono" style="margin:0;line-height:1.75;color:var(--on-ground)">TEAM <span class="redact" style="width:46px"></span> MOVES AT 10:05 AM VIA THE ALFAMA ROUTE. KEYS ROTATE AT <span class="redact" style="width:34px"></span>. RELAY 3 STAYS <span class="redact" style="width:62px"></span> UNTIL CLEARED.</p>
         <div class="banner"><span>Signal integration</span><span>----</span><span>Relay ops</span></div>
-        <div class="restrict" style="margin-top:auto">Internal use only / authorized personnel / LIS – 2026</div>
+        <table class="stable stable--tight "><thead><tr><th>Time</th><th>Order</th><th>State</th></tr></thead><tbody><tr><td>9:41 AM</td><td>Keys drawn</td><td><span class="state state--ok">Done</span></td></tr><tr><td>10:05 AM</td><td>Unit moves</td><td><span class="state state--busy">Next</span></td></tr><tr><td>10:30 AM</td><td>North gate</td><td><span class="state state--warn">Hold</span></td></tr></tbody></table>
+        <div class="restrict" style="margin-top:auto">Internal use only / LIS – 2026</div>
       </section>
       
       <i class="home"></i>
@@ -1059,9 +1089,9 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
   <figure data-tier="poster">
     <div class="phone"><div class="scr tex">
       <svg class="sg-bg" aria-hidden="true"><use href="#g-bg-pylon"/></svg>
-      <svg viewBox="0 0 300 280" style="top:250px;left:34px;width:300px;height:280px;overflow:visible" aria-hidden="true"><polyline points="60,250 60,190 60,130" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="60,130 110,130 140,100 170,100" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="170,100 200,100 250,50 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="60,250 130,250 170,210 220,210" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="miter"/><polyline points="220,210 220,140 250,110 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polygon points="57,244 66,244 66,253 63,256 54,256 54,247" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="248" width="4" height="4" fill="var(--ground-hi)"/><text x="72" y="248" class="xp-t" font-size="11" fill="var(--ground-hi)">LISBON</text><text x="72" y="259" class="xp-m" font-size="6.5" fill="var(--ground-dim)">RELAY 04 · 23 MS</text><polygon points="57,124 66,124 66,133 63,136 54,136 54,127" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="128" width="4" height="4" fill="var(--ground-hi)"/><text x="72" y="128" class="xp-t" font-size="11" fill="var(--ground-hi)">PORTO</text><text x="72" y="139" class="xp-m" font-size="6.5" fill="var(--ground-dim)">RELAY 07 · 31 MS</text><polygon points="167,94 176,94 176,103 173,106 164,106 164,97" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="168" y="98" width="4" height="4" fill="var(--ground-hi)"/><text x="182" y="98" class="xp-t" font-size="11" fill="var(--ground-hi)">LYON</text><text x="182" y="109" class="xp-m" font-size="6.5" fill="var(--ground-dim)">RELAY 02 · 48 MS</text><polygon points="247,24 256,24 256,33 253,36 244,36 244,27" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="248" y="28" width="4" height="4" fill="var(--ground-hi)"/><text x="262" y="28" class="xp-t" font-size="11" fill="var(--ground-hi)">OSAKA</text><text x="262" y="39" class="xp-m" font-size="6.5" fill="var(--ground-dim)">RELAY 12 · 212 MS</text><polygon points="217,204 226,204 226,213 223,216 214,216 214,207" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="218" y="208" width="4" height="4" fill="var(--ground-hi)"/><text x="232" y="208" class="xp-t" font-size="11" fill="var(--ground-hi)">SEOUL</text><text x="232" y="219" class="xp-m" font-size="6.5" fill="var(--ground-dim)">RELAY 09 · 188 MS</text></svg>
+      <svg viewBox="0 0 300 280" style="top:250px;left:34px;width:300px;height:280px;overflow:visible" aria-hidden="true"><polyline points="60,250 60,190 60,130" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="60,130 110,130 140,100 170,100" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="170,100 200,100 250,50 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="60,250 130,250 170,210 220,210" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="miter"/><polyline points="220,210 220,140 250,110 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polygon points="57,244 66,244 66,253 63,256 54,256 54,247" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="248" width="4" height="4" fill="var(--ground-hi)"/><text x="54" y="272" text-anchor="start" class="xp-t" font-size="12" fill="var(--ground-hi)">LISBON</text><text x="54" y="284" text-anchor="start" class="xp-m" font-size="10" fill="var(--ground-dim)">R04 · 23 MS</text><polygon points="57,124 66,124 66,133 63,136 54,136 54,127" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="128" width="4" height="4" fill="var(--ground-hi)"/><text x="56" y="104" text-anchor="middle" class="xp-t" font-size="12" fill="var(--ground-hi)">PORTO</text><text x="56" y="116" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">R07 · 31 MS</text><polygon points="167,94 176,94 176,103 173,106 164,106 164,97" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="168" y="98" width="4" height="4" fill="var(--ground-hi)"/><text x="170" y="122" text-anchor="middle" class="xp-t" font-size="12" fill="var(--ground-hi)">LYON</text><text x="170" y="134" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">R03 · 212 MS</text><polygon points="247,24 256,24 256,33 253,36 244,36 244,27" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="248" y="28" width="4" height="4" fill="var(--ground-hi)"/><text x="236" y="28" text-anchor="end" class="xp-t" font-size="12" fill="var(--ground-hi)">OSAKA</text><text x="236" y="40" text-anchor="end" class="xp-m" font-size="10" fill="var(--ground-dim)">R12 · 240 MS</text><polygon points="217,204 226,204 226,213 223,216 214,216 214,207" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="218" y="208" width="4" height="4" fill="var(--ground-hi)"/><text x="234" y="209" text-anchor="start" class="xp-t" font-size="12" fill="var(--ground-hi)">SEOUL</text><text x="234" y="221" text-anchor="start" class="xp-m" font-size="10" fill="var(--ground-dim)">R09 · 188 MS</text></svg>
       <svg class="guides" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 214H390 M0 650H390 M58 120V844 M332 120V844" stroke="var(--ground-hi)" stroke-width=".8" opacity=".55"/>
+        <path d="M0 214H390 M0 650H390 M58 120V336 M58 378V844 M332 120V444 M332 480V844" stroke="var(--ground-hi)" stroke-width=".8" opacity=".55"/>
         <path d="M326 214h12 M332 208v12 M52 650h12 M58 644v12" stroke="var(--ground-hi)" stroke-width="1.5"/>
       </svg>
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
@@ -1080,17 +1110,16 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div><i class="island"></i>
       
       <header class="u-hd"><span class="u-code">AX·09</span><h3 class="u-title">Coverage</h3><div class="u-tag sg-jp-v">網羅</div><div class="u-span"><span>sector 04</span><i></i><span>5 relays</span></div></header>
-      <div class="u-hero u-hero--pad"><div class="techframe blueprint" style="height:196px;position:relative;box-shadow:inset 0 0 0 1px var(--ground-3)"><i class="xh" aria-hidden="true"></i><i class="xh" aria-hidden="true"></i><i class="xh" aria-hidden="true"></i><i class="xh" aria-hidden="true"></i>
-        <svg viewBox="-10 -10 320 290" style="position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)" aria-hidden="true"><polyline points="60,250 60,190 60,130" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="miter"/><polyline points="60,130 110,130 140,100 170,100" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="170,100 200,100 250,50 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="60,250 130,250 170,210 220,210" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="220,210 220,140 250,110 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polygon points="57,244 66,244 66,253 63,256 54,256 54,247" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="248" width="4" height="4" fill="var(--ground-hi)"/><polygon points="57,124 66,124 66,133 63,136 54,136 54,127" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="128" width="4" height="4" fill="var(--ground-hi)"/><polygon points="167,94 176,94 176,103 173,106 164,106 164,97" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="168" y="98" width="4" height="4" fill="var(--ground-hi)"/><polygon points="247,24 256,24 256,33 253,36 244,36 244,27" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="248" y="28" width="4" height="4" fill="var(--ground-hi)"/><polygon points="217,204 226,204 226,213 223,216 214,216 214,207" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="218" y="208" width="4" height="4" fill="var(--ground-hi)"/></svg>
-        <span class="sg-mono" style="position:absolute;left:10px;bottom:8px;font-size:10px;color:var(--ground-dim)">2835 × 1890 · 200 PPI</span></div></div>
+      <div class="u-hero u-hero--pad"><div class="techframe blueprint" style="height:276px;position:relative;box-shadow:inset 0 0 0 1px var(--ground-3)"><i class="xh" aria-hidden="true"></i><i class="xh" aria-hidden="true"></i><i class="xh" aria-hidden="true"></i><i class="xh" aria-hidden="true"></i>
+        <svg viewBox="0 0 342 276" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g transform="translate(22 -13)"><polyline points="60,250 60,190 60,130" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="miter"/><polyline points="60,130 110,130 140,100 170,100" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="170,100 200,100 250,50 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="60,250 130,250 170,210 220,210" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polyline points="220,210 220,140 250,110 250,30" fill="none" stroke="var(--ground-hi)" stroke-width="1.5" stroke-linejoin="miter"/><polygon points="57,244 66,244 66,253 63,256 54,256 54,247" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="248" width="4" height="4" fill="var(--ground-hi)"/><text x="54" y="272" text-anchor="start" class="xp-t" font-size="12" fill="var(--ground-hi)">LISBON</text><text x="54" y="284" text-anchor="start" class="xp-m" font-size="10" fill="var(--ground-dim)">R04 · 23 MS</text><polygon points="57,124 66,124 66,133 63,136 54,136 54,127" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="58" y="128" width="4" height="4" fill="var(--ground-hi)"/><text x="56" y="104" text-anchor="middle" class="xp-t" font-size="12" fill="var(--ground-hi)">PORTO</text><text x="56" y="116" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">R07 · 31 MS</text><polygon points="167,94 176,94 176,103 173,106 164,106 164,97" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="168" y="98" width="4" height="4" fill="var(--ground-hi)"/><text x="170" y="122" text-anchor="middle" class="xp-t" font-size="12" fill="var(--ground-hi)">LYON</text><text x="170" y="134" text-anchor="middle" class="xp-m" font-size="10" fill="var(--ground-dim)">R03 · 212 MS</text><polygon points="247,24 256,24 256,33 253,36 244,36 244,27" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="248" y="28" width="4" height="4" fill="var(--ground-hi)"/><text x="236" y="28" text-anchor="end" class="xp-t" font-size="12" fill="var(--ground-hi)">OSAKA</text><text x="236" y="40" text-anchor="end" class="xp-m" font-size="10" fill="var(--ground-dim)">R12 · 240 MS</text><polygon points="217,204 226,204 226,213 223,216 214,216 214,207" fill="var(--ground)" stroke="var(--ground-hi)" stroke-width="1.5"/><rect x="218" y="208" width="4" height="4" fill="var(--ground-hi)"/><text x="234" y="209" text-anchor="start" class="xp-t" font-size="12" fill="var(--ground-hi)">SEOUL</text><text x="234" y="221" text-anchor="start" class="xp-m" font-size="10" fill="var(--ground-dim)">R09 · 188 MS</text></g></svg></div></div>
       <div class="u-div div-ticks"></div>
       <section class="u-body" style="gap:12px">
         <div class="u-label"><span>Relays</span><span>5 online</span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 16px">
           <div class="dcall"><b>Lisbon</b><dl><dt>Relay</dt><dd>04</dd><dt>Latency</dt><dd>23 ms</dd><dt>Pos</dt><dd>38.71 N</dd></dl></div>
           <div class="dcall"><b>Porto</b><dl><dt>Relay</dt><dd>07</dd><dt>Latency</dt><dd>31 ms</dd><dt>Pos</dt><dd>41.15 N</dd></dl></div>
-          <div class="dcall"><b>Lyon</b><dl><dt>Relay</dt><dd>02</dd><dt>Latency</dt><dd>48 ms</dd><dt>Pos</dt><dd>45.76 N</dd></dl></div>
-          <div class="dcall"><b>Osaka</b><dl><dt>Relay</dt><dd>12</dd><dt>Latency</dt><dd>212 ms</dd><dt>Pos</dt><dd>34.69 N</dd></dl></div>
+          <div class="dcall"><b>Lyon</b><dl><dt>Relay</dt><dd>03</dd><dt>Latency</dt><dd>212 ms</dd><dt>Pos</dt><dd>45.76 N</dd></dl></div>
+          <div class="dcall"><b>Osaka</b><dl><dt>Relay</dt><dd>12</dd><dt>Latency</dt><dd>240 ms</dd><dt>Pos</dt><dd>34.69 N</dd></dl></div>
         </div>
         <p class="spaced" style="margin-top:4px">Above the noise, relays hum in silence. Every route level or forty-five degrees.</p>
       </section>
@@ -1128,12 +1157,19 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
     <div style="max-width:100%"><div class="wg wg-m tex">
       <div class="sg-wordmark" style="top:18px;left:18px;font-size:15px;color:var(--ground-hi)">Night transit</div>
       <div class="sg-mono" style="top:38px;left:18px;color:var(--ground-dim)">LOW ORBIT CHOIR · 03/12</div>
-      <svg style="top:62px;left:18px;width:240px;height:62px;color:var(--ground-hi)"><use href="#g-spectrum"/></svg>
+      <svg viewBox="0 0 240 80" preserveAspectRatio="none" style="top:62px;left:18px;width:240px;height:62px;color:var(--ground-hi)"><use href="#g-spectrum"/></svg>
       <i style="top:58px;left:110px;width:2px;height:70px;background:var(--coral)"></i>
       <div class="slot" style="left:18px;width:240px;bottom:22px;--p:38%"></div>
       <span class="slab-cut" style="top:18px;right:18px;width:72px;height:72px;display:grid;place-items:center"><svg width="26" height="26" style="color:#0c0c0a"><use href="#g-play"/></svg></span>
       <div class="sg-mono" style="right:18px;bottom:16px;color:var(--ground-dim)">1:42 / 4:33</div>
     </div><div class="wcap">medium · now playing</div></div>
+
+    <div><div class="wg wg-s tex">
+      <div style="top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:baseline"><span class="sg-cap" style="font-size:11px;color:var(--ground-hi)">Interval</span><span class="sg-mono" style="color:var(--ground-dim)">3 / 8</span></div>
+      <span style="top:46px;left:16px"><!--@SEG7|02:47|37|2|live-down--></span>
+      <div class="sg-mono" style="top:90px;left:16px;color:var(--ground-dim)">WORK · 45 S</div>
+      <div class="cells cells--tall" style="left:16px;right:16px;bottom:16px"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div><div class="wcap">small · timer</div></div>
 
     <div><div style="display:flex;gap:20px;flex-wrap:wrap">
       <div class="appicon tex"><i class="band" style="inset:0;clip-path:polygon(100% 0,100% 50%,50% 100%,0 100%,0 92%,92% 0)"></i><svg style="top:30px;left:30px;width:60px;height:60px;color:var(--ground-hi)"><use href="#g-mark"/></svg></div>
@@ -1152,7 +1188,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="stack"><button class="btn" type="button">Print</button><button class="btn btn--coral" type="button">Signal<svg><use href="#g-arrow"/></svg></button><button class="btn btn--plate" type="button">Plate</button><button class="btn btn--ghost" type="button">Ghost</button><button class="btn btn--sm" type="button">Small</button><button class="btn btn--coral btn--icon" type="button" aria-label="Add"><svg><use href="#g-plus"/></svg></button></div>
     </div>
     <div>
-      <h3><span>toggles · chips</span><span>.tgl .chip → SGToggleStyle · SGChip</span></h3>
+      <h3><span>toggles, chips</span><span>.tgl .chip → SGToggleStyle · SGChip</span></h3>
       <div class="stack"><input class="tgl" type="checkbox" id="k-t1" checked aria-label="Example toggle on"><input class="tgl" type="checkbox" id="k-t2" aria-label="Example toggle off"><span class="chip chip--on"><i></i>live</span><span class="chip">wireguard</span><span class="chip chip--coral">3 alerts</span><span class="chip">sp c53</span></div>
     </div>
     <div>
@@ -1163,7 +1199,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <h3><span>field</span><span>.field .chamfer → .chamferFrame()</span></h3>
       <label class="field"><span>server name</span><span class="chamfer"><input id="k-f1" value="lisbon-04"></span></label>
     </div>
-    <div>
+    <div class="wide">
       <h3><span>nested bar · sizes</span><span>.bar → SGBar</span></h3>
       <div style="display:grid;gap:12px">
         <div class="bar" style="--h:84px;width:92%"><div class="bar__mid"><div class="bar__core"><i class="bar__slot" style="--p:70%"></i></div></div></div>
@@ -1171,7 +1207,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <div class="bar" style="--h:34px;width:50%"><div class="bar__mid"><div class="bar__core"><i class="bar__slot"></i></div></div></div>
       </div>
     </div>
-    <div>
+    <div class="wide">
       <h3><span>data furniture</span><span>.slot .ticks .yearspan .hazard .barcode .brackets</span></h3>
       <div style="display:grid;gap:14px;color:var(--ground-hi)">
         <div class="slot" style="--p:64%"></div>
@@ -1204,13 +1240,14 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
         <div><span class="sg-mono">aside · shingo grid text italic</span><span class="sg-fr" style="font-size:15px">ingénierie du futur</span></div>
         <div><span class="sg-mono">stencil · shingo grid stencil</span><span class="sg-stencil" style="font-size:30px">Unit 09</span></div>
         <div><span class="sg-mono">kanji · biz udgothic</span><span class="sg-jp" style="font-size:22px">未来工学 · 保護中</span></div>
+        <div><span class="sg-mono">display · screened 45° impression</span><span class="sg-display imp-screen" style="font-size:48px">Relay</span></div>
         <div><span class="sg-mono">readout · shingo grid figures</span><span><!--@SEG7|8:14 AM|40|1--></span></div>
       </div>
     </div>
   </div>
   <!--@TYPEFACE-->
   <div class="alpha-h" style="margin-top:30px"><span class="sg-cap">Content motifs</span><span class="sg-mono">shapes taken from each screen's subject · same rules as the alphabet</span></div>
-  <div class="alpha"><div><figure><svg class="motif" viewBox="0 0 342 108" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-tumblers"/></svg></figure><b>Lock tumblers</b><p>Passcode. Six pin stacks; entered digits align on the shear line, the latest pin in coral.</p></div><div><figure><svg class="motif" viewBox="0 0 200 120" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-stamp"/></svg></figure><b>Postage and cancel</b><p>Inbox. A perforated stamp with a square postmark and cancel bars.</p></div><div><figure><svg class="motif" viewBox="0 0 342 100" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-dip"/></svg></figure><b>DIP switch bank</b><p>Settings. Eight switches print the config word; the last one changed is coral.</p></div><div><figure><svg class="motif" viewBox="0 0 342 112" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-barbs"/></svg></figure><b>Wind barbs</b><p>Conditions. Meteorological barbs for the next six hours: lines are 10 kt, a pennant is 50.</p></div><div><figure><svg class="motif" viewBox="0 0 342 56" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-flow"/></svg></figure><b>Packet flow</b><p>Transfer. Account to person as slash packets; the one in flight is coral.</p></div><div><figure><svg class="motif" viewBox="0 0 60 64" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-print"/></svg></figure><b>Cut fingerprint</b><p>Credential. Ridges drawn as broken cut-corner loops.</p></div><div><figure><svg class="motif" viewBox="0 0 80 82" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-compass"/></svg></figure><b>Compass rose</b><p>Route. Eight points from diamonds; north in coral.</p></div><div><figure><svg class="motif" viewBox="0 0 38 172" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-meters"/></svg></figure><b>Level meters</b><p>Player. Left and right cell columns; the peak cell runs hot.</p></div><div><figure><svg class="motif" viewBox="0 0 342 140" style="max-height:96px;width:auto;max-width:100%" aria-hidden="true"><use href="#g-m-micro"/></svg></figure><b>Security microtext</b><p>Wallet. Repeating micro type printed under the card, like a banknote.</p></div></div>
+  <div class="alpha alpha--side"><div><figure><svg class="motif" viewBox="0 0 342 108" style="width:342px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-tumblers"/></svg></figure><b>Lock tumblers</b><p>Passcode. Six pin stacks; entered digits align on the shear line, the latest pin in coral.</p></div><div><figure><svg class="motif" viewBox="0 0 342 120" style="width:342px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-stamp"/></svg></figure><b>Postage and cancel</b><p>Inbox. A perforated stamp with a square postmark and cancel bars.</p></div><div><figure><svg class="motif" viewBox="0 0 342 100" style="width:342px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-dip"/></svg></figure><b>DIP switch bank</b><p>Settings. Eight switches print the config word; the last one changed is coral.</p></div><div><figure><svg class="motif" viewBox="0 0 342 112" style="width:342px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-barbs"/></svg></figure><b>Wind barbs</b><p>Conditions. Meteorological barbs for the next six hours: lines are 10 kt, a pennant is 50.</p></div><div><figure><svg class="motif" viewBox="0 0 342 56" style="width:342px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-flow"/></svg></figure><b>Packet flow</b><p>Transfer. Account to person as slash packets; the one in flight is coral.</p></div><div><figure><svg class="motif" viewBox="0 0 60 64" style="width:96px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-print"/></svg></figure><b>Cut fingerprint</b><p>Credential. Ridges drawn as broken cut-corner loops.</p></div><div><figure><svg class="motif" viewBox="0 0 80 82" style="width:80px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-compass"/></svg></figure><b>Compass rose</b><p>Route. Eight points from diamonds; north in coral.</p></div><div><figure><svg class="motif" viewBox="0 0 38 172" style="width:38px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-meters"/></svg></figure><b>Level meters</b><p>Player. Left and right cell columns; the peak cell runs hot.</p></div><div><figure><svg class="motif" viewBox="0 0 342 140" style="width:342px;height:auto;max-width:100%" aria-hidden="true"><use href="#g-m-micro"/></svg></figure><b>Security microtext</b><p>Wallet. Repeating micro type printed under the card, like a banknote.</p></div></div>
   <!--@BACKDROPS-->
 </section>
 
@@ -1219,7 +1256,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
   <div class="sec-h"><span class="sg-num">05</span><h2 class="sg-display">Instruments</h2><span class="sg-mono">useful, decorative parts extrapolated from the system · every one is live</span></div>
   <div class="insts">
     <div class="inst inst--wide"><h3><span>Figure readout</span><span>seg7() · SGReadout</span></h3><p>Big numerals for timers, speed, balances, counters and clocks, set in Shingo Grid figures; values that tick sit in fixed cells so they never jump. Any digit can light coral. Clocks are 12-hour and carry a small AM or PM marker; timers keep mm:ss.</p>
-      <div class="demo" style="gap:28px;flex-wrap:wrap"><!--@SEG7|9:41 AM|56|1--><!--@SEG7|02:47|56|2--><!--@SEG7|42.6|56|--><!--@SEG7|-18|56|0--></div></div>
+      <div class="demo" style="gap:28px;flex-wrap:wrap"><!--@SEG7|9:41 AM|52|1--><!--@SEG7|02:47|52|2--><!--@SEG7|42.6|52|--><!--@SEG7|-18|52|0--></div></div>
     <div class="inst"><h3><span>Cell meter</span><span>.cells · SGCellMeter</span></h3><p>Cells slanted at the system's 45°, like a hazard stripe that fills up. For levels, rounds and caps. The last cell can run hot.</p>
       <div class="demo" style="display:grid;gap:12px"><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i><i></i><i></i><i></i><i></i></div><div class="cells cells--tall"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div class="inst"><h3><span>Ruler slider</span><span>.ruler · SGRuler</span></h3><p>A tick scale with a coral needle for volume, zoom, temperature or intensity. Drag it.</p>
@@ -1233,7 +1270,7 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
     <div class="inst"><h3><span>Caution tag</span><span>.caution · SGCaution</span></h3><p>A notice in a print hairline frame with a hazard spine down its edge; coral stays on the warning mark, for inline warnings that shouldn't interrupt.</p>
       <div class="demo" style="display:block"><div class="caution"><div><svg><use href="#g-warn"/></svg><b>Firmware 4.2.1</b><p>REBOOT REQUIRED. TUNNEL PAUSES FOR 40 S.</p></div></div></div></div>
     <div class="inst"><h3><span>Rubber stamp</span><span>.stamp · SGStamp</span></h3><p>An inspection stamp: stencil caps in a single straight frame. For verified, paid, sealed and void states.</p>
-      <div class="demo" style="gap:22px"><span class="stamp">Verified</span><span class="stamp" style="--st:var(--ground-hi)">Sealed</span><span class="stamp">Void</span></div></div>
+      <div class="demo" style="gap:14px;flex-wrap:wrap"><span class="stamp">Verified</span><span class="stamp" style="--st:var(--ground-hi)">Sealed</span><span class="stamp">Void</span></div></div>
     <div class="inst"><h3><span>Ticket stub</span><span>.ticket · SGTicket</span></h3><p>A plate with square notches and a perforation: boarding passes, receipts, plans, invites.</p>
       <div class="demo" style="display:block"><div class="ticket"><div><div class="sg-cap" style="font-size:11px">Transfer · LIS → OPO</div><div class="sg-num" style="font-size:24px;margin-top:6px">€240.00</div></div><div><span class="sg-mono">Nº</span><span class="sg-stencil" style="font-size:20px">0917</span></div></div></div></div>
     <div class="inst"><h3><span>Keycap</span><span>.keycap · SGKeycapStyle</span></h3><p>A flat machine push button: a cut coral plate with an indicator square and a hold hint. For the one action that should feel mechanical. Press it.</p>
@@ -1256,16 +1293,22 @@ em.tier { font-style: normal; color: var(--signal-text); margin-right: 6px; text
       <div class="demo" style="display:block"><div class="chamfer brackets" style="--c:10px;padding:10px 12px"><svg viewBox="0 0 240 60" style="width:100%;height:52px;color:var(--ground-hi)"><use href="#g-wave"/></svg></div></div></div>
     <div class="inst"><h3><span>Status lamps</span><span>.lamps · SGLamps</span></h3><p>A row of square indicators for system state at a glance: power, link, encryption, fault. A fault lamp blinks coral.</p>
       <div class="demo" style="display:block"><div class="lamps"><span class="lamp on">PWR</span><span class="lamp on">Link</span><span class="lamp on">Enc</span><span class="lamp">Sync</span><span class="lamp hot">Fault</span></div></div></div>
-    <div class="inst"><h3><span>Status matrix</span><span>.smx</span></h3><p>A two-by-two of system states, each a wide-caps line over a mono status. For dashboards, device pages and briefs.</p>
-      <div class="demo" style="display:block"><div class="smx"><div><b>System verified</b><span>Status – active</span></div><div><b>Protocol synced</b><span>Status – stable</span></div><div><b>Unit calibrated</b><span>Status – online</span></div><div><b>Relay certified</b><span>Status – operational</span></div></div></div></div>
+    <div class="inst"><h3><span>Status matrix</span><span>.smx · SGStatusMatrix</span></h3><p>A two-by-two of system states, each a wide-caps line over a mono status with the state's own shape. For dashboards and device pages.</p>
+      <div class="demo" style="display:block"><div class="smx"><div><b>System verified</b><span>Status – active</span></div><div><b>Relay 03</b><span class="warn">Status – caution</span></div><div><b>Relay 02</b><span class="fault">Status – fault</span></div><div><b>Relay 12</b><span class="off">Status – offline</span></div></div></div></div>
     <div class="inst"><h3><span>Redaction</span><span>.redact</span></h3><p>Solid print bars over withheld words. Use for masked account numbers, private names and sealed fields.</p>
       <div class="demo" style="display:block"><p class="sg-mono" style="margin:0;line-height:1.7;color:var(--on-ground)">AX-09 IS A <span class="redact" style="width:52px"></span> RELAY DIVISION FOCUSED ON SEALED ROUTING AND <span class="redact" style="width:80px"></span> INFRASTRUCTURE.</p></div></div>
     <div class="inst"><h3><span>ID plate</span><span>.idplate .boxl</span></h3><p>A ruled plate with the mark, a unit name, boxed letters for the region and a log ID.</p>
       <div class="demo" style="display:block"><div class="idplate"><span><svg width="26" height="26"><use href="#g-x-solid"/></svg></span><span>AX-OPS</span><span><span class="boxl"><i class="on">L</i><i>I</i><i>S</i></span></span><span>Log ID: 2611-A-09</span></div></div></div>
     <div class="inst"><h3><span>Banner and restriction</span><span>.banner .restrict</span></h3><p>An inverted print band with a dashed centre, and the restriction line that closes a classified screen.</p>
-      <div class="demo" style="display:grid;gap:12px"><div class="banner"><span>Signal integration</span><span>----</span><span>Relay ops</span></div><div class="restrict">Internal use only / authorized personnel / LIS – 2026</div></div></div>
+      <div class="demo" style="display:grid;gap:12px"><div class="banner"><span>Signal integration</span><span>----</span><span>Relay ops</span></div><div class="restrict">Internal use only / LIS – 2026</div></div></div>
+    <div class="inst"><h3><span>Outlined ticket</span><span>.ticket--line · SGTicket</span></h3><p>The stub as a cut hairline on the ground, for a screen that already carries a solid plate.</p>
+      <div class="demo" style="display:block"><div class="ticket ticket--line"><div><div class="sg-cap" style="font-size:11px">Relay · LIS → LYS</div><div class="sg-num" style="font-size:24px;margin-top:6px">9:41 AM</div></div><div><span class="sg-mono">GATE</span><span class="sg-stencil" style="font-size:20px">04</span></div></div></div></div>
+    <div class="inst"><h3><span>Signal bars</span><span>.sigbars · SGSignalBars</span></h3><p>Link strength in four square steps, small enough for a table cell. Unlit bars stay in ground-3, so the scale always shows.</p>
+      <div class="demo" style="display:flex;justify-content:space-between"><span style="display:grid;gap:9px;justify-items:start"><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span><span class="sg-mono u-dim">FULL</span></span><span style="display:grid;gap:9px;justify-items:start"><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i></i></span><span class="sg-mono u-dim">GOOD</span></span><span style="display:grid;gap:9px;justify-items:start"><span class="sigbars"><i class=on></i><i class=on></i><i></i><i></i></span><span class="sg-mono u-dim">FAIR</span></span><span style="display:grid;gap:9px;justify-items:start"><span class="sigbars"><i class=on></i><i></i><i></i><i></i></span><span class="sg-mono u-dim">WEAK</span></span><span style="display:grid;gap:9px;justify-items:start"><span class="sigbars"><i></i><i></i><i></i><i></i></span><span class="sg-mono u-dim">NONE</span></span></div></div>
+    <div class="inst inst--wide"><h3><span>Tight table</span><span>.stable--tight · SGSpecTable(tight:)</span></h3><p>The spec table without its index and column codes, with the rows closed up. For a short read-only list on a phone.</p>
+      <div class="demo" style="display:block"><div class="stable-wrap"><table class="stable stable--tight"><thead><tr><th>Relay</th><th>Link</th><th class="n">Latency</th><th>State</th></tr></thead><tbody><tr><td>Lisbon</td><td><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></td><td class="n">23 ms</td><td><span class="state state--ok">Nominal</span></td></tr><tr><td>Porto</td><td><span class="sigbars"><i class=on></i><i class=on></i><i class=on></i><i></i></span></td><td class="n">31 ms</td><td><span class="state state--ok">Nominal</span></td></tr><tr><td>Lyon</td><td><span class="sigbars"><i class=on></i><i></i><i></i><i></i></span></td><td class="n">212 ms</td><td><span class="state state--warn">Caution</span></td></tr><tr><td>Osaka</td><td><span class="sigbars"><i></i><i></i><i></i><i></i></span></td><td class="n">—</td><td><span class="state state--off">Offline</span></td></tr></tbody></table></div></div></div>
     <div class="inst inst--wide"><h3><span>Constructed type</span><span>constructed()</span></h3><p>Block letters drawn on a 6-unit grid with 1.4-unit strokes and only top-left and bottom-right cuts. For one wordmark or unit code per poster, never for running text.</p>
-      <div class="demo"><svg viewBox="0 0 330 64" style="width:100%;max-width:520px;height:auto"><!--@CONSTRUCT--></svg></div></div>
+      <div class="demo"><svg viewBox="2 2 326 60" style="width:100%;height:auto"><!--@CONSTRUCT--></svg></div></div>
     <div class="inst"><h3><span>Exploded X</span><span>exploded_x()</span></h3><p>The hard X broken into five slabs, set over a scene as the one coral element.</p>
       <div class="demo" style="display:block"><svg viewBox="0 0 200 130" style="width:100%;height:auto"><!--@XEXPL--></svg></div></div>
     <div class="inst"><h3><span>Stencil serial</span><span>.sg-stencil</span></h3><p>The Heavy, bridged: every slit rises left to right, and the two corners the plates leave square are the two a mitre opens. For unit numbers, serials and stamped labels. Use it like spray paint on equipment, once per screen.</p>

@@ -50,20 +50,46 @@ public typealias SGSegDisplay = SGReadout
 // MARK: - Cell meter
 
 public struct SGCellMeter: View {
-    public var count: Int, filled: Int, hot: Int?, tall: Bool
-    public init(count: Int = 12, filled: Int, hot: Int? = nil, tall: Bool = false) {
-        self.count = count; self.filled = filled; self.hot = hot; self.tall = tall
+    /// Cell height in points: slim inside table rows, regular in tiles, tall as a hero.
+    public enum Size: CGFloat { case slim = 10, regular = 14, tall = 22 }
+    public var count: Int, filled: Int, hot: Int?, size: Size
+    public init(count: Int = 12, filled: Int, hot: Int? = nil, size: Size = .regular) {
+        self.count = count; self.filled = filled; self.hot = hot; self.size = size
+    }
+    public init(count: Int = 12, filled: Int, hot: Int? = nil, tall: Bool) {
+        self.init(count: count, filled: filled, hot: hot, size: tall ? .tall : .regular)
     }
     public var body: some View {
-        HStack(spacing: 3) {
+        let h = size.rawValue
+        HStack(spacing: 4) {
             ForEach(0..<count, id: \.self) { i in
                 Rectangle()
                     .fill(i == hot ? SG.coral : (i < filled ? SG.groundHi : SG.ground3))
-                    .frame(height: tall ? 22 : 14)
-                    .transformEffect(CGAffineTransform(a: 1, b: 0, c: -1, d: 1, tx: tall ? 22 : 14, ty: 0)) // skewX(-45°): the system diagonal
+                    .frame(height: h)
+                    .transformEffect(CGAffineTransform(a: 1, b: 0, c: -1, d: 1, tx: h, ty: 0)) // skewX(-45°): the system diagonal
             }
         }
+        .padding(.trailing, h) // the slant leans right by its own height; keep it inside the gutter
         .accessibilityValue(Text("\(filled) of \(count)"))
+    }
+}
+
+// MARK: - Signal bars
+
+/// Four rising bars for link strength in a row or a table cell. `level` 0...4.
+public struct SGSignalBars: View {
+    public var level: Int
+    public init(_ level: Int) { self.level = level }
+    public var body: some View {
+        HStack(alignment: .bottom, spacing: 3) {
+            ForEach(0..<4, id: \.self) { i in
+                Rectangle().fill(i < level ? SG.groundHi : SG.ground3).frame(width: 4, height: 16 * (0.4 + 0.2 * CGFloat(i)))
+            }
+        }
+        .frame(height: 16, alignment: .bottom)
+        .accessibilityElement()
+        .accessibilityLabel(Text("Signal"))
+        .accessibilityValue(Text("\(level) of 4"))
     }
 }
 
@@ -175,6 +201,7 @@ public struct HazardFill: View {
     public init(a: Color = SG.coral, b: Color = SG.inkFixed, period: CGFloat = 16) { self.a = a; self.b = b; self.period = period }
     public var body: some View {
         Canvas { ctx, size in
+            ctx.clip(to: Path(CGRect(origin: .zero, size: size)))   // a Canvas does not clip to its frame
             ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(b))
             var x = -size.height
             while x < size.width + size.height {
@@ -257,20 +284,23 @@ public struct TicketShape: Shape {
     }
 }
 
+/// `outlined` prints the ticket as a cut hairline on the ground, for a screen that already carries a solid plate.
 public struct SGTicket<Main: View, Stub: View>: View {
-    var stubWidth: CGFloat; let main: Main; let stub: Stub
-    public init(stubWidth: CGFloat = 104, @ViewBuilder main: () -> Main, @ViewBuilder stub: () -> Stub) {
-        self.stubWidth = stubWidth; self.main = main(); self.stub = stub()
+    var stubWidth: CGFloat; var outlined: Bool; let main: Main; let stub: Stub
+    public init(stubWidth: CGFloat = 104, outlined: Bool = false, @ViewBuilder main: () -> Main, @ViewBuilder stub: () -> Stub) {
+        self.stubWidth = stubWidth; self.outlined = outlined; self.main = main(); self.stub = stub()
     }
     public var body: some View {
         HStack(spacing: 0) {
             main.padding(.horizontal, 16).padding(.vertical, 14).frame(maxWidth: .infinity, alignment: .leading)
             Path { p in p.move(to: .zero); p.addLine(to: CGPoint(x: 0, y: 200)) }
-                .stroke(SG.sageLo, style: StrokeStyle(lineWidth: 2, dash: [5, 4])).frame(width: 2)
+                .stroke(outlined ? SG.groundDim : SG.sageLo, style: StrokeStyle(lineWidth: 2, dash: [5, 4])).frame(width: 2)
             stub.padding(14).frame(width: stubWidth - 2, alignment: .trailing)
         }
-        .foregroundStyle(SG.ink)
-        .background(SG.sageHi)
+        .foregroundStyle(outlined ? SG.groundHi : SG.ink)
+        .background(outlined ? SG.ground : SG.sageHi)
+        // stroked at twice the hairline: the clip keeps the inner half, so the line follows the notches
+        .overlay { if outlined { TicketShape(stub: stubWidth).stroke(SG.groundDim, lineWidth: SG.hair * 2) } }
         .clipShape(TicketShape(stub: stubWidth))
     }
 }
@@ -424,7 +454,7 @@ public struct SGColorBar: View {
                 let (name, color) = item
                 VStack(alignment: .leading, spacing: 4) {
                     Rectangle().fill(color).frame(height: 14).overlay(Rectangle().strokeBorder(SG.ground3, lineWidth: 1))
-                    Text(name).sgMono(8.5).foregroundStyle(SG.groundDim)
+                    Text(name).sgMono(10).foregroundStyle(SG.groundDim)
                 }
             }
         }

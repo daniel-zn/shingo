@@ -320,12 +320,12 @@ public struct SGSpecGrid: View {
 /// One giant glyph in tonal ink (ground-3) on grid paper, with labelled horizontal guides and
 /// plain vertical guides, each given as a fraction of the sheet's height or width (`.gbuild`).
 /// The sheet is fixed at 1.8:1 and the glyph is set at 54% of its width, so the baseline sits
-/// at 84% and the cap line at 16%; the default guides follow the face (`SGFace`), and the
-/// default verticals mark the glyph's origin and advance.
+/// at 80% (leaving room for descenders) and the cap line at 12%; the default guides follow the
+/// face (`SGFace`), and the default verticals mark the glyph's origin and advance.
 public struct SGGlyphBuild: View {
     var glyph: String; var guides: [(String, CGFloat)]; var verticals: [CGFloat]?
     public init(_ glyph: String,
-                guides: [(String, CGFloat)] = [("cap", 0.84 - 0.972 * SGFace.capHeight), ("x-height", 0.84 - 0.972 * SGFace.xHeight), ("baseline", 0.84)],
+                guides: [(String, CGFloat)] = [("cap", 0.80 - 0.972 * SGFace.capHeight), ("x-height", 0.80 - 0.972 * SGFace.xHeight), ("baseline", 0.80)],
                 verticals: [CGFloat]? = nil) {
         self.glyph = glyph; self.guides = guides; self.verticals = verticals
     }
@@ -333,11 +333,11 @@ public struct SGGlyphBuild: View {
         Canvas { ctx, size in
             let w = size.width, h = size.height
             guard w > 0, h > 0 else { return }
-            // the glyph: 54% of the width, from 8% in, its baseline on 84% of the height
+            // the glyph: 54% of the width, from 8% in, its baseline on 80% of the height
             let g = ctx.resolve(Text(glyph).font(SGFont.display(w * 0.54)).foregroundStyle(SG.ground3))
             let gs = g.measure(in: CGSize(width: CGFloat.infinity, height: CGFloat.infinity))
             let base = g.firstBaseline(in: gs)
-            ctx.draw(g, in: CGRect(x: w * 0.08, y: h * 0.84 - base, width: gs.width, height: gs.height))
+            ctx.draw(g, in: CGRect(x: w * 0.08, y: h * 0.80 - base, width: gs.width, height: gs.height))
             // guides in the dim ink, labels sitting just above their line at the trailing edge
             for (label, f) in guides {
                 let y = (h * f).rounded()

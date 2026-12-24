@@ -35,10 +35,10 @@ public struct SGCode: View {
     var text: String
     public init(_ text: String) { self.text = text }
     public var body: some View {
-        SGScrambleText(text, weight: .label).sgMono(7).tracking(1.6).foregroundStyle(SG.groundDim)
+        SGScrambleText(text, weight: .label).sgMono(10).foregroundStyle(SG.groundDim)
             .fixedSize()
             .rotationEffect(.degrees(-90))
-            .frame(width: 9, height: CGFloat(text.count) * 6.5)
+            .frame(width: 11, height: CGFloat(text.count) * 6.4) // Plex Mono: .6 em plus the .04 em tracking
     }
 }
 
@@ -127,7 +127,7 @@ public struct SGFooter: View {
             HStack(alignment: .bottom, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(line).sgWordmark(12).foregroundStyle(SG.groundHi)
-                    Text(ref).sgMono(9.5).foregroundStyle(SG.groundDim)
+                    Text(ref).sgMono(10).foregroundStyle(SG.groundDim)
                 }
                 Spacer(minLength: 0)
                 Barcode(axis: .horizontal, color: SG.groundHi).frame(width: 112, height: 26)

@@ -197,7 +197,7 @@
     b[0].addEventListener('click', function () { set(Math.max(min, v - 1)); });
     b[1].addEventListener('click', function () { set(Math.min(max, v + 1)); });
   });
-  document.querySelectorAll('.stable tbody').forEach(function (tb) {
+  document.querySelectorAll('.stable:not(.stable--tight) tbody').forEach(function (tb) {
     tb.addEventListener('click', function (e) { var r = e.target.closest('tr'); if (!r) return; if (r.getAttribute('aria-selected') === 'true') return; tb.querySelectorAll('tr').forEach(function (x) { x.setAttribute('aria-selected', x === r ? 'true' : 'false'); }); scramble(r, 'touch'); });
   });
   /* cut-plate fader / slider: linear drag, keyboard steps, tap-to-mute toggle (zero easing) */

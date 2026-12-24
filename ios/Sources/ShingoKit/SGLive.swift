@@ -159,7 +159,7 @@ public struct SGHUDReadout: ViewModifier {
                 if pressed {
                     Brackets(length: 9).stroke(SG.coral, lineWidth: SG.hair).padding(-4)
                         .overlay(alignment: .topTrailing) {
-                            SGScrambleText("▸ " + label.uppercased(), weight: .touch).sgMono(9.5).foregroundStyle(SG.inkFixed)
+                            SGScrambleText("▸ " + label.uppercased(), weight: .touch).sgMono(10).foregroundStyle(SG.inkFixed)
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(SG.coral).fixedSize().offset(y: -18)
                         }

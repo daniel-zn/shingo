@@ -16,7 +16,7 @@ One spec. Everything in the repo follows it, and anything new must too.
 
 **Shape**
 
-3. **One angle, one direction.** Every diagonal rises left to right at 45°. Corner cuts sit top-left and bottom-right at 6, 12 or 24 pt. Nothing is tilted, textured, shadowed or rounded; device chrome is the only exception.
+3. **One angle, one direction.** Every diagonal rises left to right at 45°. Corner cuts sit top-left and bottom-right at 6, 12 or 24 pt. Nothing is tilted, textured, shadowed or rounded; device chrome is the only exception. A hairline follows the cut at an even weight, so an outlined plate is never open at its corners, and a slanted run (cells, slashes, steps) keeps its lean inside the gutter.
 4. **The alphabet.** Twelve primitives make everything: cut plate, tag, nested bar (a solid bar with a slot), slash, hazard, notch frame, hard X, diamond, chevrons, brackets, cell run and wedge.
 5. **Content motifs.** Where a screen has a subject, its shape comes from that subject, drawn by the same rules: lock tumblers, postage stamp, DIP switches, wind barbs, packet flow, cut fingerprint, compass rose, level meters and security microtext.
 6. **Icons.** One family on a 24-unit grid with 2-unit strokes, square caps and miter joins.
@@ -133,14 +133,14 @@ ios/                          Swift package "ShingoKit" (iOS 17+), all colours d
   Sources/ShingoKit/SGControlPlates.swift  SGActionTile, SGFaderPlate (SGSlider), SGSplitCluster, SGStandbyCover, SGPlateButtonStyle
   Sources/ShingoKit/SGSelectorRail.swift   SGSelectorRail, SGSelectorRailItem (4-up swipeable cut-plate rail)
   Sources/ShingoKit/SGImpression.swift  SGDisplayText: display type solid, screened, keyline or tone; SGScreenFill, SGKeyline
-  Sources/ShingoKit/SGShapes.swift      SGHardX, DiamondMark, ChamferRect, TagCut, Brackets, UnitPolygon, SignalBars
+  Sources/ShingoKit/SGShapes.swift      SGHardX, DiamondMark, ChamferRect, TagCut, Brackets, UnitPolygon (SignalBars deprecated alias → SGSignalBars)
   Sources/ShingoKit/SGTextures.swift    StripeField, Barcode, Spectrum, Scope
   Sources/ShingoKit/SGComponents.swift  SGBar, SGButtonStyle, SGToggleStyle, SGSegmented, SGChip, SGSlot, SGGroupLabel, SGTabBar
   Sources/ShingoKit/SGBackdrop.swift     SGBackdrop: eleven of the line backdrops
   Sources/ShingoKit/SGMonolith.swift     SGMonolith: all 22 monoliths (generated, do not edit)
   Sources/ShingoKit/SGLive.swift        SGHaptics, SGScrambleText, SGLiveCountdown, sgHazardWipe transition, sgHUD readout
   Sources/ShingoKit/SGScreen.swift      SGUtilityScreen, SGCode: the screen grammar
-  Sources/ShingoKit/SGInstruments.swift  SGSegDisplay, SGCellMeter, SGRuler, SGSteps, SGIndexTabs, SGCaution, SGStamp, SGTicket, SGKeycapStyle, SGRockerStyle, SGDataPlate, SGSpecRow, SGMatrixCode, .printMarks(), SGColorBar, SGTicker, SGBootLog, SGLamps, SGBlueprint, SGCallout, SGWave
+  Sources/ShingoKit/SGInstruments.swift  SGSegDisplay, SGCellMeter, SGSignalBars, SGRuler, SGSteps, SGIndexTabs, SGCaution, SGStamp, SGTicket, SGKeycapStyle, SGRockerStyle, SGDataPlate, SGSpecRow, SGMatrixCode, .printMarks(), SGColorBar, SGTicker, SGBootLog, SGLamps, SGBlueprint, SGCallout, SGWave
   Sources/ShingoKit/SGPatterns.swift    SGState, SGSpecTable, SGXCheckboxStyle, SGDiamondRadio, SGStepper, SGSearchField, SGTelex, SGSkeleton, SGToast, SGDisclosure, SGCodeCallout, SGActionList, SGActionSection, SGActionRow
   Sources/ShingoKit/SGLanguage.swift    VerticalText, Hanko, HazardBar, ChevronStack, YearSpan, ManifestoExample
   Sources/ShingoKit/Examples/           LaunchExample, DashboardExample, IntervalExample with light/dark #Previews
@@ -230,13 +230,13 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 
 | Web | SwiftUI | Notes |
 |---|---|---|
-| `.tex`, `.facet` | `StripeField(facets:)` | 45° stripes, 6 pt period |
+| `.tex`, `.facet` | `StripeField(facets:)` | two flat inks, hard edge, 45° "/", 6 pt period |
 | `.sg-bg` + `#g-bg-{monolith}` | `SGMonolith(.bulkhead)` | generated from `tools/monoliths.py` |
 | `.u`, `.u-hd`, `.u-hero`, `.hazard`, `.u-body` | `SGUtilityScreen` | the screen grammar |
 | `.bar` (+ `--bleed-r`) | `SGBar(height:bleed:progress:)` | band 16%, cut 42% of height |
 | `#g-x-line` / `#g-x-solid` | `SGHardX()` stroke / fill | square-cut ends |
 | `#g-mark` | `DiamondMark()` with `eoFill` | |
-| `.chamfer`, `.cut` | `.chamferFrame()`, `ChamferRect` | cuts 6 / 12 / 24 |
+| `.chamfer`, `.cut`, `.cutline` | `.chamferFrame()`, `ChamferRect` (`strokeBorder`) | cuts 6 / 12 / 24; `.cutline` is a cut hairline on a single element |
 | `.brackets` | `.brackets()`, `Brackets` | HUD corners |
 | `.slab-cut` | `TagCut` | the coral tag slab |
 | `.hazard` | `HazardBar` | |
@@ -244,18 +244,19 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 | `.tgl` | `SGToggleStyle()` | |
 | `.seg` | `SGSegmented` | |
 | `.slot`, `.yearspan`, `.barcode` | `SGSlot`, `YearSpan`, `Barcode` | |
-| `#g-spectrum`, `#g-scope` | `Spectrum`, `Scope` | |
-| `seg7()` → `.sg-fig` (`.live-down` / `.live-up` fixed cells), `.cells`, `.ruler` | `SGReadout` (`tabular:`), `SGCellMeter`, `SGRuler` | readouts and levels |
+| `#g-spectrum`, `#g-scope` | `Spectrum`, `Scope(sweep:)` | the sweep is hatched, not tinted |
+| `seg7()` → `.sg-fig` (`.live-down` / `.live-up` fixed cells), `.cells` (`--slim`, `--tall`), `.sigbars`, `.ruler` | `SGReadout` (`tabular:`), `SGCellMeter(size:)`, `SGSignalBars`, `SGRuler` | readouts and levels |
 | `.sg-mer`, `window.shingo.clock(date)` | `SGReadout(_:meridiem:)`, `SGClock.string(_:)` | 12-hour clocks: the AM / PM marker and the time string |
 | `.steps`, `.itabs`, `.caution`, `.stamp` | `SGSteps`, `SGIndexTabs`, `SGCaution`, `SGStamp` | |
-| `.ticket`, `.keycap`, `.rocker`, `.dataplate` | `SGTicket`, `SGKeycapStyle`, `SGRockerStyle`, `SGDataPlate` | |
+| `.ticket` (`--line`), `.keycap`, `.rocker`, `.dataplate` | `SGTicket(outlined:)`, `SGKeycapStyle`, `SGRockerStyle`, `SGDataPlate` | |
 | `.marks`, `.colorbar`, `.ticker`, `.bootlog`, `.lamps` | `.printMarks()`, `SGColorBar`, `SGTicker`, `SGBootLog`, `SGLamps` | |
 | `.callout`, `.blueprint`, `#g-wave`, `#g-matrix` | `SGCallout`, `SGBlueprint`, `SGWave`, `SGMatrixCode` | |
 | `.xh`, `.techframe`, `.rail`, `.spaced` | `SGCrosshair`, `.sgTechFrame()`, `SGRail`, `SGSpacedText` | print furniture |
 | `.coords`, `.vstamp`, `.marktile`, `.dcall`, `.specgrid`, `.gbuild` | `SGCoordStack`, `SGVersionStamp`, `SGMarkTile`, `SGDataCallout`, `SGSpecGrid`, `SGGlyphBuild` | print furniture |
 | `.imp-screen`, `.imp-keyline`, `.imp-tone` | `SGDisplayText(_:size:impression:)` (`SGScreenFill`, `SGKeyline`) | the four impressions; display type 40 pt+ |
 | `.state--ok/warn/fault/off/busy` | `SGState(.nominal/.caution/.fault/.offline/.syncing)` | one shape per state |
-| `.stable` | `SGSpecTable` | coded columns, coral bar on selection |
+| `.smx` (`.warn`, `.fault`, `.off`) | `SGStatusMatrix`, `SGStateMark` | the same shapes in a two-column matrix |
+| `.stable` (`--tight`) | `SGSpecTable` (`selection:` or read-only) | coded columns, coral bar on selection; read-only initializer drops the index and codes for a short list on a phone |
 | `.xcheck`, `.dradio`, `.stepper` | `SGXCheckboxStyle`, `SGDiamondRadio`, `SGStepper` | the form set |
 | `.search`, `.selectf` | `SGSearchField`, `Picker` in a `ChamferRect` frame | |
 | `.telex`, `window.shingo.telex()` | `SGTelex` | types in; faults buzz |
@@ -304,6 +305,7 @@ ShingoKit covers the tokens (dark, light and night + night filter), type and its
 
   1000 units per em, cap height 700, x-height 540, ascenders 740, descenders −190. The plate cut is 150 deep in the Heavy (142 and 134 in the lighter weights), with the inner corner cut to match so a stroke keeps its weight round the turn. The Medium sets caps at 10 to 13 px, so its bars stay close to its stems. The Text cut reads in sentences at 13 to 20 px: its lowercase o is 530 wide on a 540 x-height, widths that do not follow from the O (dashes, the m, the ampersand) are scaled to its body, and apostrophes sit close so l’été and I’ll hold together. Stems stand about a stem apart in the Heavy and open up as the weight drops; spacing is optical (each side gets the base bearing minus part of the white it already holds), and the few pairs that cannot reach are kerned (LT, LY, TJ, P., 3/8…). Being square-shouldered, the face needs none of the classic diagonal pairs.
 - Every cut covers ASCII in full, A–Z and a full lowercase (a two-storey a; n, u, m and w cut like the capitals), figures, punctuation, arrows (← ↑ → ↓), ◆, №, primes, guillemets, € $ %, the accented capitals and lowercase for English, French and Portuguese, and Œ œ Æ æ ø; anything else (ß, ™, ©) falls through to the system sans. The figures share one body width and the capitals' rules: a slashed zero whose slash runs between the two square corners, a 1 with a flag cut right through, a closed 4 on a 45° stroke, a straight 7. The S and the 5 are cut at their extremes and square at the waist; the 2 is square at its extremes and cut at both waist turns, so its neck runs "/". Tabular alternates (`tnum`) share one advance, and the tabular 1 stands on a foot so it fills its cell. The gallery's Components section has an audit card with every cut and every character, read from the font file.
+- **Spacing** is optical: open sides sit closer than straight stems. Two arms at the same height would then close into one bar (ET, CT, TT, LS), so `clearance()` measures the narrowest white between every two letters and the font kerns each pair up to a floor of 1.2 bearings.
 - **The stencil** carries capitals and figures; lowercase sets in the capitals. A square corner where a bar and a stem join is opened by a mitre slit through its inner corner; a glyph no mitre reaches is bridged once (across the H's crossbar, the stem of I K T Y, the falling stroke of M N V W X, a bar of F Z 4 7); the zero's slash floats clear of its frame. Letters keep the Heavy's spacing, so a bridge never shifts a line.
 - IBM Plex Mono is licensed under the SIL Open Font License 1.1 (licence text next to the font in `ios/Sources/ShingoKit/Resources/Fonts/OFL-IBMPlexMono.txt`). You may bundle it in an app; keep the licence text with it.
 - Japanese uses Hiragino Sans, which ships with iOS, and BIZ UDGothic on the web. BIZ UDGothic isn't bundled because it's 4 MB.
