@@ -132,7 +132,7 @@ public struct SGActionTile<Icon: View>: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(code)
                             .sgMono(10)
-                            .foregroundStyle(isSignalBlock ? p.inkFixed.opacity(0.75) : p.inkDim)
+                            .foregroundStyle(isSignalBlock ? p.inkFixed.opacity(0.82) : p.inkDim)
                         if signalBar && !isSignalBlock {
                             Rectangle()
                                 .fill(p.coral)
@@ -169,7 +169,7 @@ public struct SGActionTile<Icon: View>: View {
                         .sgMono(10)
                         .foregroundStyle(
                             isSignalBlock
-                                ? p.inkFixed.opacity(0.75)
+                                ? p.inkFixed.opacity(0.82)
                                 : (sublabelIsSignal ? p.signalPlate : p.inkDim)
                         )
                         .lineLimit(1)

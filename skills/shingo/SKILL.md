@@ -7,11 +7,11 @@ description: Apply the Shingō 信号 industrial print design system (sci-fi ind
 
 Interfaces are **printed** on a striped ground like a two-ink screen print: wide hard type, one 45° diagonal, hazard bars, chevrons, big hard figures, stencil serials, mono telemetry and one coral signal per screen. Every screen exists in light and dark.
 
-Source of truth, in this order: `README.md` (rules 1–20), `tokens/tokens.json`, `web/shingo.css`, `ios/Sources/ShingoKit/`. The gallery `dist/index.html` shows every piece; `dist/starter.html` is a complete page to copy.
+Source of truth, in this order: `README.md` (rules 1–22), `tokens/tokens.json`, `web/shingo.css`, `ios/Sources/ShingoKit/`. The gallery `dist/index.html` shows every piece; `dist/starter.html` is a complete page to copy and `dist/desk.html` (source `templates/desk.js`) a whole working app.
 
 ## Set up
 
-**Web.** Link `shingo.css`, inline `shingo-sprite.svg` at the top of `<body>`, add `shingo-live.js` at the end. Put `class="tex"` on the root and `data-sg-live` on regions that get the live layer. Glyphs: `<svg><use href="#g-i-scan"/></svg>`.
+**Web.** Link `shingo.css`, inline `shingo-sprite.svg` at the top of `<body>`, add `shingo-chart.js` (for charts) and `shingo-live.js` at the end. Call `shingo.mount(root)` after adding markup later. Put `class="tex"` on the root and `data-sg-live` on regions that get the live layer. Glyphs: `<svg><use href="#g-i-scan"/></svg>`.
 
 **iOS.** Add `ios/` as a local Swift package, call `SGFont.register()` at launch, use `SG.*` colours (dynamic for both modes), `SGFont.*` type and the `SG*` views.
 
@@ -29,9 +29,12 @@ Source of truth, in this order: `README.md` (rules 1–20), `tokens/tokens.json`
 10. Notifications are telex (`.telex`, `window.shingo.telex()` / `SGTelex`) for timestamped feeds or cut-plate toasts (`.toast` / `SGToast`, coral left bar) for compact transient confirmations. Loading is hatch (`.skel--run` / `SGSkeleton`). No spinners, no shimmer.
 11. Motion is never eased. Slides (tickers, marching hazard/hatch, the wipe band) move continuously and linearly; state changes (blinks, fills, pulses) use `steps()`. Text decodes from class-keeping glyph noise on arrival (titles → labels → data), on change (new values) and on touch (control labels); never paragraphs, inputs or readouts. Respect reduced motion.
 12. English runs the UI. At most one Japanese accent (vertical tag `.sg-jp-v` or seal `.hanko`) and one French aside (`.sg-fr`, usually in the span rule) per screen. Use `tokens/lexicon.json`.
-13. Larger screens keep the grammar and add a rail (see `.con` in the gallery).
+13. Larger screens keep the grammar and add a rail: `.con` with `.con-rail`, `-top`, `-kpi`, `-main`, `-side`, `-foot`; add `.con--fluid` for a real app so it reflows down to a phone.
 14. Print furniture frames the sheet (README rule 19): `.xh` crosshairs and `.techframe`, `.rail` spec rails, `.spaced` word-spaced microtext, `.coords` coordinate stacks, `.vstamp` stamps, `.marktile` (the only coral furniture), `.dcall` data callouts, `.specgrid`, `.gbuild` glyph construction. Generators in `tools/print_kit.py`, SwiftUI in `SGPrint.swift`. Poster screens use it freely; utility screens on the imprint rule and in heroes.
 15. Impressions (README rule 20): display type 40 px+ and figure readouts print solid by default, or screened (`.imp-screen`), as a keyline (`.imp-keyline`) or in the stripe tone (`.imp-tone`); SwiftUI `SGDisplayText(_:size:impression:)`. At most one line per screen that is not solid, and only where it means something (the missing thing as a keyline, a count behind as tone). Posters may stack them. Never for labels, body or controls.
+16. Charts (README rule 21): `shingo.chart(el, spec)` or `data-chart` / `SGChart`, `SGRankedBars`, `SGHalftone`, `SGStateStrip`, `SGSpark`. Series are impressions in a fixed order (solid, screen, keyline, tone), never hues; a comparison is `print: 'tone'`. Coral only past the limit, else on the latest reading. Traces are stepped. One axis. More than four series: fold the rest into one, or use small charts side by side. Label simulated data as simulated.
+17. Overlays (README rule 22): `shingo.dialog()` / `.sgDialog`, `.menu` + `data-menu` / `SGMenu`, `shingo.palette()` / `.sgCommandPalette`, `.keycap[data-hold]` / `SGHoldKey`. The page behind is hatched back; no scrim, blur or shadow. The safe answer first and focused; the button names the action. If a key prints HOLD, it must be held.
+18. Keyboard: never remove a focus style. Cut plates show focus inside the plate; everything else outside, in `--signal-text`. Disabled controls keep a readable label.
 
 ## Build a screen
 
@@ -51,5 +54,6 @@ Source of truth, in this order: `README.md` (rules 1–20), `tokens/tokens.json`
 - [ ] Grammar order intact; one tag; one hero; one backdrop.
 - [ ] State shapes, spec tables, telex and hatch used where relevant; every clock time 12-hour with AM or PM.
 - [ ] Slides linear and continuous, state changes stepped, all off under reduced motion; no horizontal scroll at 390 px.
+- [ ] Everything reachable and usable by keyboard; series told apart by impression; `node tools/audit.js` passes when working in this repo.
 
 If a need is not covered, extrapolate from the alphabet (cut plate, tag, nested bar, slash, hazard, notch frame, hard X, diamond, chevrons, brackets, cell run, wedge) rather than importing a new style, then add it to `web/shingo.css`, `ShingoKit` and the gallery together.

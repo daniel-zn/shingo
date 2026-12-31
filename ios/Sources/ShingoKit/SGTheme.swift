@@ -37,7 +37,7 @@ public enum SG {
     public static let ground3   = Color(light: 0x9FA297, dark: 0x2E2F2A)   // rules, frames, tracks
     public static let onGround  = Color(light: 0x1C1D19, dark: 0xC9CCC2)   // body text on the ground
     public static let groundHi  = Color(light: 0x0F100D, dark: 0xDCDFD5)   // the print: titles, line art
-    public static let groundDim = Color(light: 0x4D4F47, dark: 0x8B8D85)   // secondary print
+    public static let groundDim = Color(light: 0x3F413A, dark: 0x8B8D85)   // secondary print
     // plates: solid print with knocked-out text (two-ink screen print, no third tone)
     public static let sage      = Color(light: 0x0F100D, dark: 0xDCDFD5)
     public static let sageHi    = Color(light: 0x0F100D, dark: 0xDCDFD5)
@@ -52,7 +52,7 @@ public enum SG {
     public static let coral     = Color(hex: 0xFF715E)
     public static let coralDeep = Color(hex: 0xE65B48)
     /// Coral used as text: full coral on ink, a deeper coral on sage so small type stays legible.
-    public static let signalText = Color(light: 0x8F2B1C, dark: 0xFF715E)
+    public static let signalText = Color(light: 0x7A2013, dark: 0xFF715E)
     /// Coral as text inside a print plate, where the ground flips: full coral on ink plates, deep coral on bone plates.
     public static let signalPlate = Color(light: 0xFF715E, dark: 0x8F2B1C)
 
@@ -63,7 +63,7 @@ public enum SG {
         public static let ground3     = Color(hex: 0x2F2920)
         public static let onGround    = Color(hex: 0xC6B491)
         public static let groundHi    = Color(hex: 0xD6C29A)
-        public static let groundDim   = Color(hex: 0x8A7C62)
+        public static let groundDim   = Color(hex: 0x8F8166)
         public static let sage        = Color(hex: 0xD6C29A)
         public static let sageHi      = Color(hex: 0xD6C29A)
         public static let sageLo      = Color(hex: 0x8A7C62)
@@ -137,12 +137,12 @@ public struct SGPalette: Sendable {
 
     public static let light = SGPalette(
         ground: Color(hex: 0xBCBFB4), ground2: Color(hex: 0xB0B3A8), ground3: Color(hex: 0x9FA297),
-        onGround: Color(hex: 0x1C1D19), groundHi: Color(hex: 0x0F100D), groundDim: Color(hex: 0x4D4F47),
+        onGround: Color(hex: 0x1C1D19), groundHi: Color(hex: 0x0F100D), groundDim: Color(hex: 0x3F413A),
         sage: Color(hex: 0x0F100D), sageHi: Color(hex: 0x0F100D), sageLo: Color(hex: 0x4D4F47),
         sageLine: Color(hex: 0x4D4F47), sageGhost: Color(hex: 0x2E2F2A),
         ink: Color(hex: 0xBCBFB4), inkDim: Color(hex: 0x8E9187), inkFixed: Color(hex: 0x0C0C0A),
         coral: Color(hex: 0xFF715E), coralDeep: Color(hex: 0xE65B48),
-        signalText: Color(hex: 0x8F2B1C), signalPlate: Color(hex: 0xFF715E)
+        signalText: Color(hex: 0x7A2013), signalPlate: Color(hex: 0xFF715E)
     )
 
     public static let night = SGPalette(

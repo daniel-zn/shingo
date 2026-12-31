@@ -4,7 +4,9 @@
 
 ![key art in both modes](docs/keyart.png)
 
-Open `dist/index.html` in a browser for the full gallery: key art, the shape alphabet, content motifs, backdrops, 28 iPhone screens, widgets, components, instruments, the poster series, motion studies, patterns for any app, a desktop console and language rules. Use the switch in the corner to flip modes.
+Open `dist/index.html` in a browser for the full gallery: key art, the shape alphabet, content motifs, backdrops, 28 iPhone screens, widgets, components, instruments, the poster series, motion studies, patterns for any app, charts, overlays, a desktop console and language rules. Press ⌘K (or Ctrl K) to jump to any of them by name, class or SwiftUI view, and use the switch in the corner to flip modes.
+
+Then open `dist/desk.html`: a relay desk that runs, with twelve simulated relays, live charts, faults to answer, drains and reroutes. It is made only from the kit.
 
 ## Art direction
 
@@ -74,6 +76,11 @@ One spec. Everything in the repo follows it, and anything new must too.
 
 20. **One ink, four impressions.** The print ink lands four ways. **Solid** is the default. Display type 40 pt and up, and figure readouts, may also print **screened** (`.imp-screen`: the 45° drafting hatch, a tint made the way print makes one), as a **keyline** (`.imp-keyline`: a hairline round the letter and nothing inside) or in the stripe's own **tone** (`.imp-tone`: ground-3, felt before it is read). The key art stacks the wordmark in the first three. A screen takes at most one line that is not solid, and uses it to mean something: the empty state prints the missing SIGNAL as a keyline. Anything that must be read at a glance, and all body text, labels and controls, stays solid. SwiftUI: `SGDisplayText(_:size:impression:)`.
 
+**Data and overlays**
+
+21. **A series is an impression.** One ink has no second hue to give, so the series of a chart are told apart the way rule 20 prints type, always in the same order: **solid** (what the chart is about), **screen**, **keyline**, then **tone** (what it is compared with: last week, a plan, the rest). A chart then survives a photocopier, colour blindness and all three modes. Coral marks one thing: the samples past the limit or, when there are none, the latest reading. Traces are stepped, because a sample holds until the next one; nothing is smoothed. A limit is a dashed rule with its name and number on it. A column's cut sits away from the edge that carries the value. Every chart reads out under the pointer and by arrow key, and turns into a table. A held or missing reading prints as a keyline, never as a guess.
+22. **An overlay is a second sheet.** Nothing floats, so nothing casts a shadow or blurs what is behind it: the page is screened back with the 45° hatch in the ground ink, and a cut sheet lies on it. A dialog lists the answer that keeps things as they are first, gives it the focus, and names the action on its button ("Drain Lyon", not "OK"). A key that says HOLD 1 S has to be held for one second. Focus always shows: a ring outside a cut plate would be clipped with its corners, so it prints **inside**, in the plate's own text ink, and everything else takes a ring in `--signal-text`. A control out of service loses its ink, not its label.
+
 | dashboard | interval timer | transfer | device |
 |---|---|---|---|
 | ![](docs/dark/screen-c.png) | ![](docs/dark/screen-r.png) | ![](docs/dark/screen-s.png) | ![](docs/light/screen-q.png) |
@@ -84,13 +91,25 @@ One spec. Everything in the repo follows it, and anything new must too.
 
 ![console](docs/dark/console.png)
 
+| data | overlays |
+|---|---|
+| ![](docs/light/data.png) | ![](docs/dark/overlays.png) |
+
+The relay desk (`dist/desk.html`), in service and after a relay fails:
+
+![desk](docs/dark/desk.png)
+
+![desk, traffic held](docs/light/desk-fault.png)
+
 ## Light, dark and night
 
 | | ground (striped) | print | plates | signal |
 |---|---|---|---|---|
 | **Dark** | ink `#0b0b0a` | bone `#dcdfd5` | bone, text knocked out | coral `#ff715e` (text `#ff715e`) |
-| **Light** | sage `#bcbfb4` | ink `#0f100d` | ink, text knocked out | coral `#ff715e` (text `#8f2b1c`) |
+| **Light** | sage `#bcbfb4` | ink `#0f100d` | ink, text knocked out | coral `#ff715e` (text `#7a2013`) |
 | **Night** | warm ink `#0d0b09` | parchment `#d6c29a` | parchment, text knocked out | muted coral `#ee6448` (text `#ee6448`) |
+
+Every text ink reaches 4.5:1 on every surface it may print on, in all three modes; the pairs are listed in `tools/check_tokens.py` and the build fails if one drops below.
 
 Use role tokens, never raw hex. Things printed on the ground use `--ground-*`: `--ground-hi` is the print and `--ground-dim` is secondary print. Things on plates use `--sage-*` and `--ink`. Force a mode on any web subtree with `.mode-light`, `.mode-dark`, or `.mode-night` (or `data-theme="light"|"dark"|"night"` on `:root`). In Night mode, full-color icons and media take `.sg-night-filter` (sRGB channel multiplier `R 0.95 · G 0.83 · B 0.56`) so blue glare recedes. On iOS, every `SG` colour follows the system appearance or `.preferredColorScheme`, with `SG.Night`, `SGPalette`, `.sgThemeMode(.night)` and `.sgNightFilter()` for Night mode.
 
@@ -105,8 +124,10 @@ Use role tokens, never raw hex. Things printed on the ground use `--ground-*`: `
 tokens/tokens.json            colours (dark, light, night), type, geometry, screen grammar, rules
 tokens/lexicon.json           EN / 日本語 / FR phrase list with readings
 web/shingo.css                tokens + components + screen grammar (.u-*)
-web/shingo-live.js            live layer: scramble, live readouts, hazard wipe, HUD reticle, telex, steppers, table rows
+web/shingo-live.js            live layer: scramble, live readouts, hazard wipe, HUD reticle, telex, steppers, table rows, dialog, menu, command palette, hold keys
+web/shingo-chart.js           charts: trace, columns, bars, halftone, strip, spark
 templates/starter.src.html    a complete app page built only from the kit (source of dist/starter.html)
+templates/desk.src.html, desk.js  the relay desk: a working app on the kit (source of dist/desk.html)
 web/gallery.src.html          gallery source
 web/partials/languages.html   the language section
 tools/screens.py              regenerates the gallery screens from the grammar
@@ -116,14 +137,18 @@ tools/print_kit.py            print furniture generators: crosshairs, rails, spa
 tools/posters.py              the second poster series (XP·07–12)
 tools/monoliths.py            the monolith backdrops as polygon data (web symbols and SwiftUI are generated from it)
 tools/build.py                glyphs, motifs, backdrops, key art, posters; builds dist/
-tools/check_tokens.py         fails the build if tokens.json, shingo.css and SGTheme.swift disagree
+tools/sections.py             the gallery's Data and Overlays sections
+tools/check_tokens.py         fails the build if tokens.json, shingo.css and SGTheme.swift disagree, or if a text ink drops under 4.5:1
+tools/audit.js                checks the rules by machine: source, built pages, keyboard focus, and the desk in use
 tools/screenshot.js           renders every screen in both modes (preinstalled Playwright)
 dist/index.html               the built, self-contained gallery
 dist/shingo.css               the kit stylesheet for other apps (Shingo Grid from dist/fonts/, the rest from Google Fonts)
 dist/fonts/                   the Shingo Grid WOFF2 files
 dist/shingo-live.js           the live layer, standalone
+dist/shingo-chart.js          the charts, standalone
 dist/shingo-sprite.svg        every glyph, icon, motif and backdrop as <symbol id="g-…">
 dist/starter.html             the starter page, built (open it next to shingo.css)
+dist/desk.html                the relay desk, built (open it next to shingo.css and the two scripts)
 tokens/shingo.tokens.json     the colour, dimension and font tokens in W3C DTCG format (generated)
 skills/shingo/SKILL.md        instructions for an AI agent applying Shingō to a new app
 CLAUDE.md                     repo conventions for agents working in this repo
@@ -142,6 +167,8 @@ ios/                          Swift package "ShingoKit" (iOS 17+), all colours d
   Sources/ShingoKit/SGScreen.swift      SGUtilityScreen, SGCode: the screen grammar
   Sources/ShingoKit/SGInstruments.swift  SGSegDisplay, SGCellMeter, SGSignalBars, SGRuler, SGSteps, SGIndexTabs, SGCaution, SGStamp, SGTicket, SGKeycapStyle, SGRockerStyle, SGDataPlate, SGSpecRow, SGMatrixCode, .printMarks(), SGColorBar, SGTicker, SGBootLog, SGLamps, SGBlueprint, SGCallout, SGWave
   Sources/ShingoKit/SGPatterns.swift    SGState, SGSpecTable, SGXCheckboxStyle, SGDiamondRadio, SGStepper, SGSearchField, SGTelex, SGSkeleton, SGToast, SGDisclosure, SGCodeCallout, SGActionList, SGActionSection, SGActionRow
+  Sources/ShingoKit/SGChart.swift       SGChart (trace, columns, stacked), SGRankedBars, SGHalftone, SGStateStrip, SGSpark, SGImpressionSwatch
+  Sources/ShingoKit/SGOverlay.swift     .sgDialog, SGMenu, .sgCommandPalette, SGHoldKey
   Sources/ShingoKit/SGLanguage.swift    VerticalText, Hanko, HazardBar, ChevronStack, YearSpan, ManifestoExample
   Sources/ShingoKit/Examples/           LaunchExample, DashboardExample, IntervalExample with light/dark #Previews
   Sources/ShingoKit/Resources/Fonts/    Shingo Grid (7 files, MIT) and IBM Plex Mono (SIL OFL)
@@ -164,17 +191,25 @@ node tools/screenshot.js docs
 
 `build.py` also writes the standalone kit in `dist/`, regenerates `tokens/shingo.tokens.json` and runs the token check. `npm run build` does all of it in one go.
 
+```bash
+npm run audit
+```
+
+The audit opens the built pages in Chromium and checks what a machine can check: no easing, blur, soft shadow or round corner; no 24-hour time; no text under 10 px; no sideways scroll and nothing cut off at phone, tablet or desktop width; nothing that scrolls out of the keyboard's reach; nothing moving under reduced motion; every control named, reachable and visibly focused. Then it uses the relay desk the way a person would. It takes about fifteen seconds. Run one part with `node tools/audit.js source`, `pages`, `focus` or `use`.
+
 ## Apply Shingō to another app
 
 The repo is built to be lifted into anything. Pick the route that fits.
 
 **A web app**
 
-1. Copy `dist/shingo.css`, `dist/fonts/`, `dist/shingo-live.js` and `dist/shingo-sprite.svg` into the app, keeping `fonts/` next to the stylesheet. Plex Mono and BIZ UDGothic come from Google Fonts; self-host them if you need to.
+1. Copy `dist/shingo.css`, `dist/fonts/`, `dist/shingo-live.js`, `dist/shingo-chart.js` (if you draw charts) and `dist/shingo-sprite.svg` into the app, keeping `fonts/` next to the stylesheet. Plex Mono and BIZ UDGothic come from Google Fonts; self-host them if you need to.
 2. Inline the sprite once at the top of `<body>` (or fetch it and inject it), then use any glyph with `<svg><use href="#g-i-scan"/></svg>`.
-3. Put `class="tex"` on the page or app root for the striped ground, and `data-sg-live` on any region that should get the live layer (decode, readouts, HUD, wipe). Phone screens use `.scr`, desktop consoles `.con`. `data-decode-view` decodes any other element when it scrolls into view, `data-decode-change` decodes a value whenever its text changes, and `data-no-decode` opts a node out.
-4. Start from `dist/starter.html`: a masthead, readout hero, hazard divider, spec table, telex feed, form set and imprint, in both modes, responsive down to 390 px.
-5. Script hooks: `window.shingo.telex(stack, state, message, time)`, `window.shingo.clock(date)` (a 12-hour time string, `9:41 AM`, for telex timestamps), `window.shingo.wipe(el, fn)`, `window.shingo.scramble(region)` (the arrival decode), `window.shingo.decode(el, 'title'|'label'|'data'|'touch')` and `window.shingo.decodeOnChange(el)`. States are `ok`, `warn`, `fault`, `off` and `busy`.
+3. Put `class="tex"` on the page or app root for the striped ground, and `data-sg-live` on any region that should get the live layer (decode, readouts, HUD, wipe). Phone screens use `.scr`, desktop consoles `.con` (`.con--fluid` drops the side panel under the body at 1000 px and turns the rail into a tab bar at 700 px). `data-decode-view` decodes any other element when it scrolls into view, `data-decode-change` decodes a value whenever its text changes, and `data-no-decode` opts a node out.
+4. Start from `dist/starter.html`: a masthead, readout hero, hazard divider, spec table, chart, telex feed, form set, dialog, ⌘K palette and imprint, in every mode, responsive down to 390 px. For a whole application, read `templates/desk.js`.
+5. Script hooks: `window.shingo.telex(stack, state, message, time)`, `window.shingo.clock(date)` (a 12-hour time string, `9:41 AM`, for telex timestamps), `window.shingo.wipe(el, fn)`, `window.shingo.scramble(region)` (the arrival decode), `window.shingo.decode(el, 'title'|'label'|'data'|'touch')` and `window.shingo.decodeOnChange(el)`. States are `ok`, `warn`, `fault`, `off` and `busy`. Call `shingo.mount(root)` after adding markup of your own; it wires only what is new.
+6. Charts: `shingo.chart(el, { type: 'trace', title: 'Route latency', unit: 'ms', x: times, series: [{ name: 'Today', data }, { name: 'Last week', data: was, print: 'tone' }], limit: { name: 'Limit', value: 200 } })`, or the same object as JSON in `data-chart`. `push(values, label)` moves a trace on by one sample and `set(patch)` changes anything. Types: `trace`, `columns` (`stack: true`), `bars`, `halftone` and `strip`; `data-spark="1,2,3"` for a table cell.
+7. Overlays: `shingo.dialog({ code, title, body, actions })` resolves to the chosen value, or `null` on Esc. `shingo.palette(items)` binds ⌘K and Ctrl K to a list of `{ group, label, hint, keys, words, run }`. `data-menu="id"` opens a `.menu` and fires `sg:menu`; `data-hold="1000"` makes a `.keycap` wait and fires `sg:hold`; a selected table row fires `sg:row`.
 
 **Another design tool or platform**
 
@@ -203,6 +238,9 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 - [ ] Utility screens follow the grammar: masthead → hero → divider → body → imprint.
 - [ ] States use the state shapes; lists are spec tables; loading is hatch; clock times are 12-hour (`9:41 AM`).
 - [ ] Slides are continuous and linear, state changes step, nothing eases, and everything stops under reduced motion.
+- [ ] Chart series are impressions in the fixed order; coral only past the limit or on the latest reading.
+- [ ] Everything works from the keyboard, focus shows on every control, and `npm run audit` passes.
+
 
 ## Use in an iOS app
 
@@ -271,6 +309,12 @@ Point the agent at `skills/shingo/SKILL.md`. It holds the rules in checklist for
 | `details.disclosure` | `SGDisclosure` | collapsible cut-plate card with mechanical `▸`/`▾` marker |
 | `.codebox` | `SGCodeCallout` | framed cut-plate pairing / verification code in wide tabular figures |
 | `.arow-list`, `.arow-head`, `.arow` | `SGActionList`, `SGActionSection`, `SGActionRow` | clipped scrollable cut-plate panel; active/focused row inverts to print + coral bar |
+| `shingo.chart()`: `trace`, `columns`, `stack` | `SGChart(_:_:unit:x:series:limit:)` | series print as impressions; drag to read; VoiceOver audio graph |
+| `bars`, `halftone`, `strip`, `data-spark`, `.ck` | `SGRankedBars`, `SGHalftone`, `SGStateStrip`, `SGSpark`, `SGImpressionSwatch` | |
+| `shingo.dialog()`, `.dlg` | `.sgDialog(isPresented:code:title:message:actions:)` | the page under it is hatched back |
+| `.menu` + `data-menu` | `SGMenu` | an action list under its control |
+| `shingo.palette()`, `.cmdk` | `.sgCommandPalette(isPresented:commands:)`, `SGCommand` | ⌘K with a hardware keyboard |
+| `.keycap[data-hold]` | `SGHoldKey` | fills evenly, fires at the end |
 | decode (`data-decode-view`, `data-decode-change`, `data-no-decode`), `.live-*`, `.sg-wipe`, `.sg-hud` | `SGScrambleText(_:weight:delay:)`, `SGLiveCountdown`, `.sgHazardWipe`, `.sgHUD` | the live layer |
 
 ## Three languages
@@ -287,7 +331,7 @@ Shingō started from two references: a sage and coral poster (palette, striped g
 
 ## SwiftUI coverage
 
-ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover, swipeable selector rail), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton, toast, disclosure plate, code callout, action list). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
+ShingoKit covers the tokens (dark, light and night + night filter), type and its four impressions, alphabet shapes, components, control plates (action tiles, linear fader plate, split control cluster, standby cover, swipeable selector rail), instruments, icons, the screen grammar, all 22 monoliths, eleven line backdrops, the live layer (scramble, countdowns, wipe, HUD, haptics) and the patterns (states, spec table, form set, search, telex, skeleton, toast, disclosure plate, code callout, action list), charts and overlays (dialog, menu, command palette, hold key). Web-only so far: the motifs, six of the backdrops, the ops furniture, constructed type, the relay network diagram, the posters and the console layout.
 
 ## Fonts
 

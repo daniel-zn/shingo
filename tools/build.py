@@ -19,17 +19,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = dict(ink="var(--ink)", sage="var(--sage)", hi="var(--sage-hi)", lo="var(--sage-lo)",
          line="var(--sage-line)", ghost="var(--sage-ghost)", coral="var(--coral)",
          oninc="var(--on-ground)", ghi="var(--ground-hi)", ground="var(--ground)", ground2="var(--ground-2)")
-PALETTE = {
-    "dark":  {"ground": "#0b0b0a", "ground-2": "#1b1c18", "ground-3": "#2e2f2a", "on-ground": "#c9ccc2", "ground-hi": "#dcdfd5", "ground-dim": "#8b8d85",
-              "sage": "#dcdfd5", "sage-hi": "#dcdfd5", "sage-lo": "#8b8d85", "sage-line": "#8b8d85", "sage-ghost": "#c9ccc2",
-              "ink": "#0b0b0a", "ink-dim": "#55574f", "coral": "#ff715e", "coral-deep": "#e65b48", "signal-text": "#ff715e", "signal-plate": "#8f2b1c"},
-    "light": {"ground": "#bcbfb4", "ground-2": "#b0b3a8", "ground-3": "#9fa297", "on-ground": "#1c1d19", "ground-hi": "#0f100d", "ground-dim": "#4d4f47",
-              "sage": "#0f100d", "sage-hi": "#0f100d", "sage-lo": "#4d4f47", "sage-line": "#4d4f47", "sage-ghost": "#2e2f2a",
-              "ink": "#bcbfb4", "ink-dim": "#8e9187", "coral": "#ff715e", "coral-deep": "#e65b48", "signal-text": "#8f2b1c", "signal-plate": "#ff715e"},
-    "night": {"ground": "#0d0b09", "ground-2": "#1c1813", "ground-3": "#2f2920", "on-ground": "#c6b491", "ground-hi": "#d6c29a", "ground-dim": "#8a7c62",
-              "sage": "#d6c29a", "sage-hi": "#d6c29a", "sage-lo": "#8a7c62", "sage-line": "#8a7c62", "sage-ghost": "#aba086",
-              "ink": "#0d0b09", "ink-dim": "#544a3a", "coral": "#ee6448", "coral-deep": "#cc4c32", "signal-text": "#ee6448", "signal-plate": "#7c2416"},
-}
+# the palette is read from tokens/tokens.json, so exported SVGs can never drift from the kit
+PALETTE = {m: {k: v for k, v in json.loads((ROOT / "tokens" / "tokens.json").read_text())["color"][m].items() if not k.startswith("$")}
+           for m in ("dark", "light", "night")}
 ROLES = {"ground": "striped background", "ground-2": "stripe highlight", "ground-3": "rules, frames, tracks",
          "on-ground": "body text on the ground", "ground-hi": "the print: titles, line art, plates of text", "ground-dim": "secondary print",
          "sage": "solid print plates", "sage-hi": "plates you press or carry (= print)", "sage-lo": "perforations, pressed plates", "sage-line": "hairlines on plates",
@@ -771,7 +763,7 @@ def explorations():
     posters = [_xp_tunnel(), _xp_lattice(), _xp_slash(), _xp_signal(), _xp_relay(), _xp_ops()] + series_two.posters()
     cells = "".join(f'<i style="--i:{i}"></i>' for i in range(12))
     return f'''<section class="sec">
-  <div class="sec-h"><span class="sg-num">06</span><h2 class="sg-display">Explorations</h2><span class="sg-mono">two poster series of six and motion studies · the first built from the alphabet, the second from the reference prints: specimen, pulse, sector, transit, proof, unit</span></div>
+  <div class="sec-h"><span class="sg-num">08</span><h2 class="sg-display">Explorations</h2><span class="sg-mono">two poster series of six and motion studies · the first built from the alphabet, the second from the reference prints: specimen, pulse, sector, transit, proof, unit</span></div>
   <div class="xp-grid">{"".join(f'<figure>{p}</figure>' for p in posters)}</div>
   <div class="alpha-h" style="margin-top:36px"><span class="sg-cap">Motion and live behaviour</span><span class="sg-mono">never eased · slides glide, states step · still when reduced motion is on · on the screens above: tap a tab, point at data</span></div>
   <div class="mo-grid">
@@ -821,7 +813,7 @@ def patterns():
       </div></div>
     <div class="inst"><h3><span>Search and select</span><span>.search .selectf</span></h3><p>The search field leads with the scan reticle and a key hint. The select is a cut field with a solid caret. Both take the coral edge on focus.</p>
       <div class="demo" style="display:grid;gap:12px"><label class="search"><svg><use href="#g-i-scan"/></svg><input id="pf-s" placeholder="Search relays, units, logs"><kbd>⌘K</kbd></label>
-        <label class="selectf"><select id="pf-sel"><option>WireGuard</option><option>IKEv2</option><option>Sealed relay</option></select></label></div></div>
+        <label class="selectf"><select id="pf-sel" aria-label="Protocol"><option>WireGuard</option><option>IKEv2</option><option>Sealed relay</option></select></label></div></div>
     <div class="inst"><h3><span>Telex</span><span>.telex · SGTelex</span></h3><p>Notifications type themselves in like a teleprinter, with a state, the message and a timestamp. Faults take the coral edge.</p>
       <div class="demo" style="display:grid;gap:10px"><div class="telex-stack" id="pf-telex" data-telex-feed></div><button class="btn btn--sm" type="button" data-telex-send="pf-telex">Send telex</button></div></div>
     <div class="inst"><h3><span>Skeleton</span><span>.skel · SGSkeleton</span></h3><p>While data loads, blocks print as drafting hatch, sliding steadily rather than shimmering.</p>
@@ -1023,7 +1015,8 @@ def console():
     cur = ' aria-current="page"'
     rail = "".join(f'<a{cur if i == 1 else ""}><svg><use href="#g-i-{g}"/></svg><span>{n:02d}</span></a>' for i, (g, n) in enumerate([("home", 1), ("grid", 2), ("stats", 3), ("scan", 4), ("log", 5), ("me", 6)]))
     return f'''<section class="sec">
-  <div class="sec-h"><span class="sg-num">07</span><h2 class="sg-display">Console</h2><span class="sg-mono">the same system beyond the phone · 1240 × 800 desktop layout · every part comes from the kit · point at data, click rows</span></div>
+  <div class="sec-h"><span class="sg-num">09</span><h2 class="sg-display">Console</h2><span class="sg-mono">the same system beyond the phone · 1240 × 800 desktop layout · every part comes from the kit · point at data, click rows</span></div>
+  <p class="con-app"><a class="btn btn--print" href="desk.html">Open the relay desk</a><span>This plate is a picture of a console. The desk is one that works: twelve simulated relays, live charts, incidents to answer, drains and reroutes, made only from the kit.</span></p>
   <div class="con-wrap"><div class="con scr-like tex">
     <svg class="sg-bg" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><use href="#g-bg-massing"/></svg>
     <nav class="con-rail"><span class="con-mark">{pk.marktile(30)}</span>{rail}</nav>
@@ -1046,10 +1039,10 @@ def console():
       <div class="u-label"><span>Selected · relay 03</span><span>LYON</span></div>
       <div class="chamfer brackets" style="padding:6px;--c:14px"><svg viewBox="8 6 312 284" style="display:block;width:100%;height:auto">{relay_net({**NET_CITIES, "Osaka": (250, 30, "R12 · OFFLINE", (-14, -2, "end"))}, NET_ROUTES, hot=1, sub_pt=11)}</svg></div>
       <div class="spec spec--ground"><span>Protocol</span><i></i><span>WireGuard</span><span>Latency</span><i></i><span>212 ms</span><span>Hops</span><i></i><span>3</span></div>
-      <label class="selectf"><select id="con-sel"><option>Reroute via Porto</option><option>Reroute via Seoul</option><option>Hold</option></select></label>
+      <label class="selectf"><select id="con-sel" aria-label="Reroute"><option>Reroute via Porto</option><option>Reroute via Seoul</option><option>Hold</option></select></label>
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="optrow" style="cursor:default">Hops</span><div class="stepper" data-min="1" data-max="5"><button type="button" aria-label="Fewer hops">−</button><output id="con-hops">3</output><button type="button" aria-label="More hops">+</button></div></div>
       <label class="optrow"><input class="xcheck" type="checkbox" id="con-x1" checked>Kill switch on reroute</label>
-      <button class="keycap" type="button" style="margin-top:auto"><span>Reroute</span><small>HOLD 1 S</small><i class="led"></i></button>
+      <button class="keycap" type="button" data-hold="1000" style="margin-top:auto"><span>Reroute</span><small>HOLD 1 S</small><i class="led"></i></button>
     </aside>
     <footer class="con-foot"><div class="u-foot" style="margin:0;border:0;padding:0"><div><b>Axiom signal systems</b><span>Console · build 2611 · eyes only</span></div><i class="barcode--v"></i></div>
       <div class="ticker" style="flex:1"><span>{" ◆ RELAY 04 · 23 MS · <b>AES-256</b> · 1,284 BLOCKED · RELAY 02 LOST · REROUTING VIA PORTO · " * 2}</span></div></footer>
@@ -1098,19 +1091,23 @@ def dtcg():
 
 
 def kit():
-    """Standalone kit for other apps: dist/shingo.css, shingo-live.js, shingo-sprite.svg, starter.html."""
+    """Standalone kit for other apps: dist/shingo.css, shingo-live.js, shingo-chart.js, shingo-sprite.svg, starter.html, desk.html."""
     d = ROOT / "dist"
     css = (ROOT / "web" / "shingo.css").read_text()
     (d / "shingo.css").write_text(f"/* Shingō kit · generated from web/shingo.css */\n@import url(\"{FONTS_URL}\");\n\n" + css)
-    (d / "shingo-live.js").write_text((ROOT / "web" / "shingo-live.js").read_text())
+    for js in ("shingo-live.js", "shingo-chart.js"):
+        (d / js).write_text((ROOT / "web" / js).read_text())
     (d / "fonts").mkdir(exist_ok=True)
     for f in (ROOT / "web" / "fonts").glob("*.woff2"):
         (d / "fonts" / f.name).write_bytes(f.read_bytes())
     (d / "shingo-sprite.svg").write_text(sprite().replace(' width="0" height="0" style="position:absolute" aria-hidden="true"', "") + "\n")
     st = seg7_tags((ROOT / "templates" / "starter.src.html").read_text()).replace("<!--@SPRITE-->", sprite())
     (d / "starter.html").write_text(st)
+    # the relay desk: a working app on the kit (templates/desk.src.html + templates/desk.js)
+    desk = (ROOT / "templates" / "desk.src.html").read_text().replace("<!--@MARK-->", pk.marktile(30)).replace("<!--@DESKJS-->", (ROOT / "templates" / "desk.js").read_text())
+    (d / "desk.html").write_text(desk.replace("<!--@SPRITE-->", sprite()))
     dtcg()
-    print("kit: dist/shingo.css, shingo-live.js, shingo-sprite.svg, starter.html; tokens/shingo.tokens.json")
+    print("kit: dist/shingo.css, shingo-live.js, shingo-chart.js, shingo-sprite.svg, starter.html, desk.html; tokens/shingo.tokens.json")
 
 
 OLD_BG = ["tunnel", "slashes", "stack-card", "stack-badge", "plates", "diamonds", "lattice", "bars", "notch", "wedge",
@@ -1184,6 +1181,7 @@ def typeface_card():
 
 
 import print_kit as pk  # noqa: E402
+import sections  # noqa: E402
 
 
 def header():
@@ -1231,7 +1229,12 @@ def section_heads(src):
                 f'<div class="sech-b"><div class="sech-code"><b>SG·§{n}</b><span>Rev 2611</span>{pk.xh(dim=True)}<span>{int(n):02d} / {total:02d}</span></div>'
                 f'<h2 class="sg-display">{title}</h2><p class="spaced" style="width:{width}px">{desc}</p></div>'
                 f'<span class="sech-r">{pk.rail(f"Manual · {n}")}</span>{pk.xh()}{pk.xh()}</header>')
-    return re.sub(r'<div class="sec-h"><span class="sg-num">(\d\d)</span><h2 class="sg-display">(.*?)</h2><span class="sg-mono">(.*?)</span></div>', rep, src)
+    head = r'<div class="sec-h"><span class="sg-num">(\d\d)</span><h2 class="sg-display">(.*?)</h2><span class="sg-mono">(.*?)</span></div>'
+    if heads != [f"{i + 1:02d}" for i in range(total)]:
+        sys.exit(f"section numbers are out of order: {heads}")
+    toc = "".join(f'<a href="#s{n}"><span>§{n}</span>{t}</a>' for n, t, _ in re.findall(head, src))
+    src = re.sub(r'<section class="sec">(\s*)(<div class="sec-h"><span class="sg-num">(\d\d)</span>)', r'<section class="sec" id="s\3">\1\2', src)
+    return re.sub(head, rep, src).replace("<!--@TOC-->", f'<nav class="toc" aria-label="Sections">{toc}</nav>')
 
 
 def printkit():
@@ -1270,13 +1273,13 @@ def main():
     defs = sprite().split("<defs>")[1].split("</defs>")[0]
     src = (ROOT / "web" / "gallery.src.html").read_text()
     src = seg7_tags(src)
-    src = src.replace("<!--@EXPLORE-->", explorations() + "\n" + console())
+    src = src.replace("<!--@EXPLORE-->", "\n".join([sections.data(), sections.overlays(), explorations(), console()]))
     src = src.replace("<!--@PATTERNS-->", patterns() + deck_controls() + printkit())
     src = src.replace("<!--@HEADER-->", header())
     src = src.replace("<!--@TYPEFACE-->", typeface_card())
     src = src.replace("<!--@BACKDROPS-->", backdrops_gallery(src))
     (ROOT / "ios" / "Sources" / "ShingoKit" / "SGMonolith.swift").write_text(monoliths.swift())
-    src = src.replace("<!--@LIVEJS-->", (ROOT / "web" / "shingo-live.js").read_text())
+    src = src.replace("<!--@LIVEJS-->", (ROOT / "web" / "shingo-chart.js").read_text() + "\n" + (ROOT / "web" / "shingo-live.js").read_text())
     src = src.replace("<!--@CONSTRUCT-->", constructed("AXIOM", unit=10, x=2, y=2)[0] + constructed("AX-09", unit=4.2, x=2, y=72)[0])
     src = src.replace("<!--@XEXPL-->", exploded_x(100, 65, 52))
     src = src.replace("<!--@LANGUAGES-->", (ROOT / "web" / "partials" / "languages.html").read_text())
@@ -1285,6 +1288,9 @@ def main():
     src = src.replace("<!--@SWATCHES-->", "".join(
         f'<div><div class="sw3">' + "".join(f'<span><i style="background:{PALETTE[m][k]}"></i>{PALETTE[m][k]}</span>' for m in ("dark", "light", "night")) + f'</div><b>{k}</b><span>{v}</span></div>'
         for k, v in ROLES.items()) + f'<div><div class="sw3">' + "".join(f'<span><i style="background:{c}"></i>{c}</span>' for c in ("#0c0c0a", "#0c0c0a", "#0d0b09")) + '</div><b>ink-fixed</b><span>text on coral, in every mode</span></div>')
+    # a page with this many tab bars needs a name for each
+    tabs = iter(range(1, 99))
+    src = re.sub(r'<nav class="tabbar chamfer">', lambda m: f'<nav class="tabbar chamfer" aria-label="Tabs, example {next(tabs)}">', src)
     # gallery chrome decodes as it scrolls into view (web/shingo-live.js)
     src = re.sub(r'class="(sech|alpha-h|inst|hd2)(\b[^"]*)"', r'class="\1\2" data-decode-view', src)
     css = embed_fonts((ROOT / "web" / "shingo.css").read_text())

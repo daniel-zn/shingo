@@ -50,14 +50,14 @@
 }
 .mode-light {
   --ground: #bcbfb4;  --ground-2: #b0b3a8;  --ground-3: #9fa297;
-  --on-ground: #1c1d19;  --ground-hi: #0f100d;  --ground-dim: #4d4f47;
+  --on-ground: #1c1d19;  --ground-hi: #0f100d;  --ground-dim: #3f413a;
   --sage: #0f100d;  --sage-hi: #0f100d;  --sage-lo: #4d4f47;  --sage-line: #4d4f47;  --sage-ghost: #2e2f2a;
-  --ink: #bcbfb4;  --ink-dim: #8e9187;  --ink-fixed: #0c0c0a;  --signal-text: #8f2b1c;  --signal-plate: #ff715e;  --coral: #ff715e;  --coral-deep: #e65b48;
+  --ink: #bcbfb4;  --ink-dim: #8e9187;  --ink-fixed: #0c0c0a;  --signal-text: #7a2013;  --signal-plate: #ff715e;  --coral: #ff715e;  --coral-deep: #e65b48;
   color-scheme: light;
 }
 .mode-night {
   --ground: #0d0b09;  --ground-2: #1c1813;  --ground-3: #2f2920;
-  --on-ground: #c6b491;  --ground-hi: #d6c29a;  --ground-dim: #8a7c62;
+  --on-ground: #c6b491;  --ground-hi: #d6c29a;  --ground-dim: #8f8166;
   --sage: #d6c29a;  --sage-hi: #d6c29a;  --sage-lo: #8a7c62;  --sage-line: #8a7c62;  --sage-ghost: #aba086;
   --ink: #0d0b09;  --ink-dim: #544a3a;  --ink-fixed: #0d0b09;  --coral: #ee6448;  --coral-deep: #cc4c32;  --signal-text: #ee6448;  --signal-plate: #7c2416;
   color-scheme: dark;
@@ -65,20 +65,20 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]):not([data-theme="night"]) {
     --ground: #bcbfb4;  --ground-2: #b0b3a8;  --ground-3: #9fa297;
-    --on-ground: #1c1d19;  --ground-hi: #0f100d;  --ground-dim: #4d4f47;
+    --on-ground: #1c1d19;  --ground-hi: #0f100d;  --ground-dim: #3f413a;
     --sage: #0f100d;  --sage-hi: #0f100d;  --sage-lo: #4d4f47;  --sage-line: #4d4f47;  --sage-ghost: #2e2f2a;
-    --ink: #bcbfb4;  --ink-dim: #8e9187;  --ink-fixed: #0c0c0a;  --signal-text: #8f2b1c;  --signal-plate: #ff715e;  color-scheme: light;
+    --ink: #bcbfb4;  --ink-dim: #8e9187;  --ink-fixed: #0c0c0a;  --signal-text: #7a2013;  --signal-plate: #ff715e;  color-scheme: light;
   }
 }
 :root[data-theme="light"] {
   --ground: #bcbfb4;  --ground-2: #b0b3a8;  --ground-3: #9fa297;
-  --on-ground: #1c1d19;  --ground-hi: #0f100d;  --ground-dim: #4d4f47;
+  --on-ground: #1c1d19;  --ground-hi: #0f100d;  --ground-dim: #3f413a;
   --sage: #0f100d;  --sage-hi: #0f100d;  --sage-lo: #4d4f47;  --sage-line: #4d4f47;  --sage-ghost: #2e2f2a;
-  --ink: #bcbfb4;  --ink-dim: #8e9187;  --ink-fixed: #0c0c0a;  --signal-text: #8f2b1c;  --signal-plate: #ff715e;  color-scheme: light;
+  --ink: #bcbfb4;  --ink-dim: #8e9187;  --ink-fixed: #0c0c0a;  --signal-text: #7a2013;  --signal-plate: #ff715e;  color-scheme: light;
 }
 :root[data-theme="night"] {
   --ground: #0d0b09;  --ground-2: #1c1813;  --ground-3: #2f2920;
-  --on-ground: #c6b491;  --ground-hi: #d6c29a;  --ground-dim: #8a7c62;
+  --on-ground: #c6b491;  --ground-hi: #d6c29a;  --ground-dim: #8f8166;
   --sage: #d6c29a;  --sage-hi: #d6c29a;  --sage-lo: #8a7c62;  --sage-line: #8a7c62;  --sage-ghost: #aba086;
   --ink: #0d0b09;  --ink-dim: #544a3a;  --ink-fixed: #0d0b09;  --coral: #ee6448;  --coral-deep: #cc4c32;  --signal-text: #ee6448;  --signal-plate: #7c2416;
   color-scheme: dark;
@@ -374,7 +374,7 @@
 
 /* slash steps: a process as "/" plates, like cells and hazard stripes */
 .steps { display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; }
-.steps li { flex: 1; height: 30px; display: grid; place-items: center; padding-left: 6px; background: var(--ground-3); color: var(--ground-dim);
+.steps li { flex: 1; height: 30px; display: grid; place-items: center; padding-left: 6px; background: var(--ground-3); color: var(--on-ground);
   font: 600 expanded 11px var(--f-cap); letter-spacing: .06em; text-transform: uppercase;
   clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
 .steps li:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%); padding-left: 0; }
@@ -384,7 +384,7 @@
 
 /* index tabs: manual-divider tabs on a print rule */
 .itabs { display: flex; gap: 4px; border-bottom: 2px solid var(--ground-hi); }
-.itabs button { all: unset; cursor: pointer; padding: 8px 12px 6px 18px; background: var(--ground-3); color: var(--ground-dim);
+.itabs button { all: unset; cursor: pointer; padding: 8px 12px 6px 18px; background: var(--ground-3); color: var(--on-ground);
   font: 600 expanded 11px var(--f-cap); letter-spacing: .06em; text-transform: uppercase;
   clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); }
 .itabs button[aria-pressed="true"] { background: var(--ground-hi); color: var(--ground); }
@@ -871,7 +871,7 @@ details.disclosure > summary > .disclosure__tag, details.disclosure > summary > 
 .sg-rail-item.is-active .sg-tile__code, .sg-rail-item[aria-pressed="true"] .sg-tile__code,
 .sg-rail-item[aria-current="true"] .sg-tile__code, .sg-rail-item[aria-selected="true"] .sg-tile__code,
 .sg-rail-item.is-active .sg-tile__sub, .sg-rail-item[aria-pressed="true"] .sg-tile__sub,
-.sg-rail-item[aria-current="true"] .sg-tile__sub, .sg-rail-item[aria-selected="true"] .sg-tile__sub { color: var(--ink-fixed, #0c0c0a); opacity: .75; }
+.sg-rail-item[aria-current="true"] .sg-tile__sub, .sg-rail-item[aria-selected="true"] .sg-tile__sub { color: var(--ink-fixed, #0c0c0a); opacity: .82; }
 .sg-tile--signal .sg-tile__rule,
 .sg-rail-item.is-active .sg-tile__rule, .sg-rail-item[aria-pressed="true"] .sg-tile__rule,
 .sg-rail-item[aria-current="true"] .sg-tile__rule, .sg-rail-item[aria-selected="true"] .sg-tile__rule { background: var(--ink-fixed, #0c0c0a); opacity: .28; }
@@ -977,3 +977,209 @@ details.disclosure > summary > .disclosure__tag, details.disclosure > summary > 
 .sg-rail-empty__title { font: 700 14.5px/1.1 var(--f-title); font-synthesis: none; letter-spacing: .04em; text-transform: uppercase; color: var(--ground-hi); }
 .sg-rail-empty__sub { font: 500 10px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ground-dim); }
 @media (max-width: 640px) { .sg-rail { --rail-visible: 2; --rail-gap: 10px; } }
+
+/* ================================================== focus
+   A ring drawn outside a cut plate is clipped off with its corners, so a clipped control
+   shows focus INSIDE the plate: a second frame knocked out in the plate's own text ink, which is
+   always legible on it. Everything else takes a ring outside, in --signal-text (coral on ink,
+   deep coral on sage; full coral would vanish on the sage ground). */
+.btn:focus-visible, .sg-tile:focus-visible, .sg-rail-item:focus-visible, .sg-cluster__primary:focus-visible, .sg-cluster__secondary:focus-visible,
+.itabs button:focus-visible, .seg button:focus-visible { outline: 2px solid currentColor; outline-offset: -7px; }
+.btn--sm:focus-visible, .itabs button:focus-visible, .seg button:focus-visible { outline-offset: -5px; }
+.stepper button:focus-visible { outline: 2px solid var(--ground); outline-offset: -7px; }
+.keycap:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.sg-fader__toggle:focus-visible, .sg-fader__track:focus-visible { outline: 2px solid var(--ink); }
+.tgl:focus-visible, .rocker:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
+.tgl:checked:focus-visible { outline-color: var(--signal-plate); }
+.dradio:focus-visible { outline: 0; background: var(--signal-text); }
+.dradio:focus-visible::before { inset: 3.6px; }
+.xcheck:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 3px; }
+.search:focus-within, .selectf select:focus-visible { --ln: var(--signal-text); box-shadow: inset 0 0 0 3px var(--ln); --cl: calc(var(--c) * .7071 + 3px); }
+.field .chamfer:focus-within { --line: var(--signal-text); }
+details.disclosure > summary:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -4px; }
+.stable tbody tr:focus-visible, .stable-wrap:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
+.tabbar a:focus-visible, .con-rail :is(a, button):focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
+
+/* text for screen readers only */
+.sg-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* forced colours (Windows high contrast) drop every background, and Shingō prints its shapes in backgrounds:
+   give plates a real border and keep the marks that carry meaning */
+@media (forced-colors: active) {
+  .btn, .keycap, .sg-tile, .chip, .seg button, .itabs button, .stepper button, .arow, .steps li, .ticket, .dataplate, .toast, .dlg, .arow-list { clip-path: none; border: 1px solid ButtonText; }
+  .state::before, .smx span::before, .cells i, .sigbars i, .lamp::before, .tgl, .tgl::after, .rocker, .xcheck, .dradio, .ck, .halftone i, .strip i, .chart svg { forced-color-adjust: none; }
+}
+
+/* ================================================== console shell
+   Rule 18: larger screens keep the grammar and add a rail. Masthead across the top, readouts (or one hero)
+   under it, the body, a side panel for the selection, the imprint and ticker at the foot.
+   .con is the grid; .con-rail, -top, -kpi, -main, -side and -foot are its places, and every one but -main is optional.
+   Under 1000 px the side panel drops below the body; under 700 px the rail becomes a tab bar. */
+.con { position: relative; isolation: isolate; box-sizing: border-box; width: 100%; min-height: 100vh; min-height: 100dvh; display: grid; color: var(--on-ground);
+  grid-template-columns: 72px minmax(0, 1fr) var(--con-side, 344px); grid-template-rows: 76px auto minmax(0, 1fr) 58px; }
+.con > * { position: relative; z-index: 1; min-width: 0; }
+.con > .sg-bg { position: absolute; inset: 0; z-index: 0; opacity: .7; }
+.con-rail { grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 18px; border-right: var(--hair) solid var(--ground-3); background: var(--ground); }
+.con-mark { width: 28px; height: 28px; margin-bottom: 16px; }
+.con-rail :is(a, button) { all: unset; box-sizing: border-box; width: 52px; min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 7px 0; color: var(--ground-dim); font: 500 10px var(--f-mono); position: relative; cursor: pointer; }
+.con-rail :is(a, button) svg { width: 20px; height: 20px; }
+.con-rail :is(a, button):hover { color: var(--ground-hi); }
+.con-rail :is(a, button)[aria-current] { color: var(--signal-text); }
+.con-rail :is(a, button)[aria-current]::before { content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 4px; background: var(--coral); }
+.con-top { grid-column: 2 / -1; display: flex; align-items: center; gap: 18px; padding: 0 24px; border-bottom: var(--hair) solid var(--ground-hi); background: var(--ground); }
+.con-kpi { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 18px 24px 4px; align-items: end; }
+.con-kpi .sg-fig { color: var(--ground-hi); }
+.con-kpi .smx { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.con-main { grid-column: 2; grid-row: 3; padding: 14px 24px; overflow: hidden; }
+.con-side { grid-column: 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 12px; padding: 14px 22px 16px; border-left: var(--hair) solid var(--ground-3); background: var(--ground); }
+.con-foot { grid-column: 2 / -1; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-top: var(--hair) solid var(--ground-hi); background: var(--ground); }
+.con-foot .u-foot { grid-template-columns: auto 112px; margin: 0; border: 0; padding: 0; }
+.con-foot .u-foot::before, .con-foot .u-foot::after { display: none; }   /* the console's own rule carries the foot */
+.con--fluid { --con-side: clamp(300px, 26vw, 384px); }
+@media (max-width: 1000px) {
+  .con--fluid { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: 76px auto minmax(0, 1fr) auto 58px; }
+  .con--fluid > .con-rail { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; box-sizing: border-box; }
+  .con--fluid .con-side { grid-column: 2; grid-row: 4; border-left: 0; border-top: var(--hair) solid var(--ground-hi); }
+  .con--fluid .con-foot { grid-row: 5; }
+}
+@media (max-width: 700px) {
+  .con--fluid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .con--fluid > :is(.con-top, .con-kpi, .con-main, .con-side, .con-foot) { grid-column: 1; grid-row: auto; padding-left: 16px; padding-right: 16px; }
+  .con--fluid .con-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .con--fluid .con-foot { min-height: 58px; }
+  .con--fluid > .con-rail { position: fixed; z-index: 40; inset: auto 0 0; height: auto; flex-direction: row; justify-content: space-around; gap: 0; padding: 0 8px env(safe-area-inset-bottom, 0px); border: 0; border-top: var(--hair) solid var(--ground-hi); }
+  .con--fluid .con-mark { display: none; }
+  .con--fluid .con-rail :is(a, button) { flex: 1; min-height: 60px; }
+  .con--fluid .con-rail :is(a, button)[aria-current]::before { left: 22%; right: 22%; top: -1.5px; bottom: auto; width: auto; height: 4px; }
+}
+
+/* ================================================== data
+   Rule 21: a series is an impression. The system has one ink, so series are told apart the way rule 20
+   prints type: solid, screened (the 45° hatch), keyline, tone. Always in that order, never by hue; the
+   chart then survives a photocopier, colour blindness and all three modes. Coral marks one thing: the latest
+   reading, or what breaks the limit. Traces are stepped, because a sample holds until the next one.
+   A bar's free end carries its cut away from the reading edge, so the cut never lies about the value.
+   web/shingo-chart.js draws them: shingo.chart(el, spec), or data-chart='{…}'. SwiftUI: SGChart.swift. */
+.chart { --plot-h: 168px; margin: 0; display: grid; gap: 10px; min-width: 0; color: var(--ground-hi); }
+.chart-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.chart-h > b { font: 600 12px/1.1 var(--f-cap); letter-spacing: .06em; text-transform: uppercase; }
+.chart-h > small { font: 400 10.5px var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
+.chart-t { all: unset; margin-left: auto; padding: 6px 0 6px 12px; cursor: pointer; font: 500 10px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ground-dim); }
+.chart-t:hover { color: var(--ground-hi); }
+.chart-t:focus-visible { outline: 2px solid var(--signal-text); }
+.chart-k { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 0; padding: 0; list-style: none; font: 500 10.5px/1.2 var(--f-mono); text-transform: uppercase; color: var(--on-ground); }
+.chart-k li { display: inline-flex; align-items: center; gap: 7px; }
+/* the key: the four impressions as swatches */
+.ck { flex: none; width: 18px; height: 10px; box-sizing: border-box; }
+.ck--solid { background: var(--ground-hi); }
+.ck--screen { background: repeating-linear-gradient(-45deg, var(--ground-hi) 0 1.5px, transparent 1.5px 4px); border-top: 1.5px solid var(--ground-hi); }
+.ck--keyline { box-shadow: inset 0 0 0 1.5px var(--ground-hi); }
+.ck--tone { background: var(--ground-3); border-top: 1.5px solid var(--ground-dim); }
+.ck--hot { background: var(--coral); }
+.ck--limit { height: 0; border-top: 1.5px dashed var(--ground-dim); }
+.chart-trace .ck--solid { height: 3px; } .chart-trace .ck--keyline { height: 1px; box-shadow: none; background: var(--ground-hi); }
+.chart-p { position: relative; min-width: 0; height: var(--plot-h); outline: 0; touch-action: pan-y; }
+.chart-p:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 4px; }
+.chart-p svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.chart-p text { font: 400 10px var(--f-mono); fill: var(--ground-dim); text-transform: uppercase; }
+.chart-p .ln-solid { fill: none; stroke: var(--ground-hi); stroke-width: 2.5; }
+.chart-p .ln-keyline { fill: none; stroke: var(--ground-hi); stroke-width: 1; }
+.chart-p .ln-screen { fill: none; stroke: var(--ground-hi); stroke-width: 1.5; }
+.chart-p .ln-hot { fill: none; stroke: var(--coral); stroke-width: 4; }
+.chart-p .ln-tone { fill: none; stroke: var(--ground-dim); stroke-width: 1.5; }
+.chart-p .f-solid { fill: var(--ground-hi); } .chart-p .f-tone { fill: var(--ground-3); } .chart-p .f-hot { fill: var(--coral); } .chart-p .f-ground { fill: var(--ground); }
+.chart-p .f-keyline { fill: none; stroke: var(--ground-hi); stroke-width: 1.5; }
+.chart-p .hatch { stroke: var(--ground-hi); stroke-width: 1.5; }
+.chart-p .grid { stroke: var(--ground-3); stroke-width: 1; } .chart-p .base { stroke: var(--ground-hi); stroke-width: 1.5; }
+.chart-p .limit { stroke: var(--ground-dim); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart-p .now { font: 900 15px var(--f-display); fill: var(--ground-hi); letter-spacing: .02em; }
+.chart-p .cur { stroke: var(--ground-hi); stroke-width: 1.5; }
+/* the readout: one cut plate, every series at that sample, values first */
+.chart-r { --c: 8px; position: absolute; z-index: 3; top: 0; left: 0; pointer-events: none; min-width: 112px; padding: 9px 12px 9px 13px; background: var(--ground-hi); color: var(--ground); font: 500 10.5px/1.25 var(--f-mono); text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.chart-r[hidden] { display: none; }
+.chart-r > small { display: block; margin-bottom: 5px; font: 500 10px var(--f-mono); color: var(--ink-dim); }
+.chart-r > div { display: flex; align-items: center; gap: 7px; }
+.chart-r > div > b { font: 900 13px/1.3 var(--f-display); letter-spacing: .02em; }
+.chart-r > div > span { color: var(--ink-dim); }
+.chart-r .ck { --ground-hi: var(--ground); --ground-3: var(--ink-dim); width: 12px; height: 8px; }
+
+/* ranked bars: name, bar, value. The top edge is the reading; the cut sits under it. */
+.hbars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px 12px; align-items: center; margin: 0; font: 500 11px var(--f-mono); text-transform: uppercase; }
+.hbars dt { font: 600 11px/1.1 var(--f-cap); letter-spacing: .05em; color: var(--ground-hi); }
+.hbars dd { margin: 0; }
+.hbars dd:nth-of-type(odd) { height: 12px; background: linear-gradient(var(--ground-3) 0 0) 0 100% / 100% 1px no-repeat; }
+.hbars dd:nth-of-type(even) { text-align: right; color: var(--ground-hi); font-variant-numeric: tabular-nums; }
+.hbars i { display: block; height: 100%; min-width: 2px; width: var(--v); background: var(--ground-hi); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); }
+.hbars i.hot { background: var(--coral); }
+
+/* halftone: a matrix whose cells are dots of ink. The dot's area is the value, as in a printed screen. */
+.halftone { display: grid; grid-template-columns: auto repeat(var(--cols), minmax(0, 1fr)); gap: 2px; align-items: center; font: 400 10px var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
+.halftone > span { padding-right: 8px; white-space: nowrap; }
+.halftone > span.x { padding: 4px 0 0; }
+.halftone > i { position: relative; display: block; aspect-ratio: 1; max-height: 26px; width: 100%; background: var(--ground-2); }
+.halftone > i::before { content: ""; position: absolute; left: 50%; top: 50%; height: calc(var(--d) * 100%); aspect-ratio: 1; max-width: 100%; transform: translate(-50%, -50%); background: var(--ground-hi); }
+.halftone > i.hot::before { background: var(--coral); }
+.halftone > i[aria-current] { box-shadow: 0 0 0 2px var(--ground-hi); z-index: 1; }
+
+/* state strip: one unit's history, a tick per sample in the state's own mark (rule 15) */
+.strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; font: 500 11px var(--f-mono); text-transform: uppercase; color: var(--ground-hi); }
+.strip > b { font: 600 11px/1.1 var(--f-cap); letter-spacing: .05em; }
+.strip > span { text-align: right; font-variant-numeric: tabular-nums; }
+.strip > div { display: flex; gap: 2px; height: 20px; }
+.strip i { flex: 1; min-width: 0; background: var(--ground-hi); }
+.strip .warn { background: repeating-linear-gradient(-45deg, var(--ground-hi) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--ground-hi); }
+.strip .fault { background: var(--coral); }
+.strip .off { background: linear-gradient(var(--ground-dim) 0 0) 0 100% / 100% 2px no-repeat; }
+.strip .busy { background: repeating-linear-gradient(-45deg, var(--ground-dim) 0 1.5px, transparent 1.5px 4px); }
+
+/* spark: a stepped trace small enough for a table cell; the last sample is the signal */
+.spark { display: inline-block; width: 76px; height: 18px; vertical-align: middle; overflow: visible; }
+.spark path { fill: none; stroke: var(--ground-hi); stroke-width: 1.5; }
+.spark rect { fill: var(--coral); }
+
+/* ================================================== overlays
+   Nothing floats, so nothing casts a shadow or blurs what is behind it. An overlay is a second sheet laid
+   on the first: the page under it is screened back with the 45° hatch, in the ground ink. */
+.dlg { --c: var(--cut-l); --line: var(--ground-hi); box-sizing: border-box; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; overflow: visible; isolation: isolate; background: transparent; color: var(--on-ground); }
+.dlg[open] { display: grid; }
+.dlg::before, .dlg::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.dlg::before { inset: 0; background: var(--line); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+.dlg::after { inset: 2px; background: var(--ground); clip-path: polygon(calc(var(--c) - .8px) 0, 100% 0, 100% calc(100% - var(--c) + .8px), calc(100% - var(--c) + .8px) 100%, 0 100%, 0 calc(var(--c) - .8px)); }
+.dlg::backdrop { background: repeating-linear-gradient(-45deg, var(--ground, #0b0b0a) 0 4.5px, transparent 4.5px 6px); }
+.dlg-h { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: end; padding: 26px 26px 14px 28px; }
+.dlg-h h2 { margin: 0; font: 900 26px/.96 var(--f-display); font-synthesis: none; text-transform: uppercase; color: var(--ground-hi); text-wrap: balance; }
+.dlg > .hazard, .dlg > .div-ticks, .dlg > .div-slash, .dlg-in > .hazard { margin: 0 26px; }
+.dlg-b { padding: 16px 26px 4px; font: 500 14.5px/1.5 var(--f-sans); overflow: auto; }
+.dlg-b p { margin: 0 0 12px; max-width: 46ch; }
+.dlg-f { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 12px 30px 26px 26px; }
+@media (max-width: 460px) { .dlg-f .btn { flex: 1 1 100%; } }
+
+/* menu: an action list that opens from a control */
+.menu { position: fixed; inset: auto; margin: 0; border: 0; box-sizing: border-box; width: max-content; min-width: 200px; max-width: calc(100vw - 24px); background: transparent; color: var(--ground-hi); --line: var(--ground-hi); }
+.menu:not(:popover-open) { display: none; }                   /* .arow-list sets a display, which would show a closed menu */
+.menu .arow { padding-right: 14px; }
+
+/* command palette: the search field over an action list. ⌘K or Ctrl K. */
+.cmdk { width: min(620px, calc(100vw - 24px)); margin: min(14vh, 120px) auto auto; }
+.cmdk-q { display: flex; align-items: center; gap: 12px; margin: 0 20px 0 26px; padding: 18px 0 12px; border-bottom: var(--hair) solid var(--ground-hi); }
+.cmdk-q svg { flex: none; width: 20px; height: 20px; color: var(--ground-hi); }
+.cmdk-q input { all: unset; flex: 1; min-width: 0; font: 500 18px/1.3 var(--f-sans); color: var(--ground-hi); }
+.cmdk-q input::placeholder { color: var(--ground-dim); }
+.cmdk kbd { flex: none; padding: 3px 6px; box-shadow: inset 0 0 0 1px var(--ground-dim); font: 500 10px/1 var(--f-mono); color: var(--ground-dim); text-transform: uppercase; }
+.cmdk-l { display: grid; gap: 3px; max-height: min(52vh, 420px); overflow-y: auto; padding: 8px 20px 10px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ground-dim) transparent; }
+.cmdk-l .arow kbd { color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.cmdk-l .arow-head { margin-top: 6px; }
+.cmdk-l .arow b { font-weight: 700; }
+.cmdk-0 { padding: 22px 6px; font: 500 14px var(--f-sans); }
+.cmdk-f { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 34px 16px 26px; font: 500 10px/1 var(--f-mono); text-transform: uppercase; color: var(--ground-dim); border-top: 1px solid var(--ground-3); margin: 0 2px; }
+
+/* hold: the key that says HOLD 1 S means it. The plate fills in the pressed ink at an even speed, then fires sg:hold. */
+.keycap[data-hold] { touch-action: none; user-select: none; -webkit-user-select: none; }
+.keycap[data-hold]::after { background: linear-gradient(90deg, var(--kc-shade, var(--coral-deep)) var(--hold, 0%), var(--kc, var(--coral)) 0); }
+.keycap[data-hold].is-held .led { animation: sg-blink .25s steps(1) infinite; }
+.keycap > span { min-width: 0; }
+.keycap[disabled] { cursor: not-allowed; color: var(--on-ground); }
+.keycap[disabled]::after { background: var(--ground-3); } .keycap[disabled] .led { background: var(--ground-dim); }
+.btn[disabled] { cursor: not-allowed; background: var(--ground-3); color: var(--on-ground); }
+@property --hold { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
