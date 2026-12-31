@@ -311,21 +311,35 @@ public struct SGKeycapStyle: ButtonStyle {
     var print: Bool; var hint: String
     public init(print: Bool = false, hint: String = "") { self.print = print; self.hint = hint }
     public func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-        ZStack {
+        Key(style: self, configuration: configuration)
+    }
+
+    /// A view of its own, so it can read `isEnabled`: out of service, the key loses its ink but not its label.
+    private struct Key: View {
+        let style: SGKeycapStyle
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
             HStack {
                 configuration.label.font(SGFont.display(22)).textCase(.uppercase).tracking(22 * 0.04)
                 Spacer()
-                if !hint.isEmpty { Text(hint).sgMono(10) }
-                Rectangle().fill(SG.inkFixed).frame(width: 8, height: 8)
+                if !style.hint.isEmpty { Text(style.hint).sgMono(10) }
+                Rectangle().fill(isEnabled ? SG.inkFixed : SG.groundDim).frame(width: 8, height: 8)
             }
             .padding(.horizontal, 22)
             .frame(maxHeight: .infinity)
-            .background(ChamferRect(cut: 14).fill(print ? (pressed ? SG.groundDim : SG.groundHi) : (pressed ? SG.coralDeep : SG.coral)))
+            .background(ChamferRect(cut: 14).fill(plate))
+            .foregroundStyle(isEnabled ? (style.print ? SG.ground : SG.inkFixed) : SG.onGround)
+            .frame(height: 60)
+            .onChange(of: configuration.isPressed) { _, isDown in if isDown { SGHaptics.key() } }
         }
-        .foregroundStyle(print ? SG.ground : SG.inkFixed)
-        .frame(height: 60)
-        .onChange(of: pressed) { _, isDown in if isDown { SGHaptics.key() } }
+
+        private var plate: Color {
+            guard isEnabled else { return SG.ground3 }
+            if style.print { return configuration.isPressed ? SG.groundDim : SG.groundHi }
+            return configuration.isPressed ? SG.coralDeep : SG.coral
+        }
     }
 }
 

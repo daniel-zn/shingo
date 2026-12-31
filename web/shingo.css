@@ -997,7 +997,7 @@ details.disclosure > summary > .disclosure__tag, details.disclosure > summary > 
 .search:focus-within, .selectf select:focus-visible { --ln: var(--signal-text); box-shadow: inset 0 0 0 3px var(--ln); --cl: calc(var(--c) * .7071 + 3px); }
 .field .chamfer:focus-within { --line: var(--signal-text); }
 details.disclosure > summary:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -4px; }
-.stable tbody tr:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
+.stable tbody tr:focus-visible, .stable-wrap:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
 .tabbar a:focus-visible, .con-rail :is(a, button):focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
 
 /* text for screen readers only */

@@ -64,37 +64,50 @@ public struct SGButtonStyle: ButtonStyle {
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        let shape = ChamferRect(cut: compact ? 7 : 10)
-        configuration.label
-            .font(SGFont.cap(compact ? 12 : 14)).textCase(.uppercase).tracking(compact ? 1.4 : 1.7)
-            .padding(.horizontal, compact ? 14 : 22)
-            .frame(minHeight: compact ? 32 : 48)
-            .foregroundStyle(fg)
-            .background {
-                switch kind {
-                case .ghost: shape.strokeBorder(ghostColor, lineWidth: SG.hair)
-                default: shape.fill(bg)
+        Plate(style: self, configuration: configuration)
+    }
+
+    /// A view of its own, so it can read `isEnabled`: out of service, a plate loses its ink but not its label.
+    private struct Plate: View {
+        let style: SGButtonStyle
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            let shape = ChamferRect(cut: style.compact ? 7 : 10)
+            configuration.label
+                .font(SGFont.cap(style.compact ? 12 : 14)).textCase(.uppercase).tracking(style.compact ? 1.4 : 1.7)
+                .padding(.horizontal, style.compact ? 14 : 22)
+                .frame(minHeight: style.compact ? 32 : 48)
+                .foregroundStyle(fg)
+                .background {
+                    switch style.kind {
+                    case .ghost: shape.strokeBorder(style.ghostColor, lineWidth: SG.hair)
+                    default: shape.fill(bg)
+                    }
                 }
-            }
-            .opacity(configuration.isPressed ? 0.8 : 1)
-            .contentShape(shape)
-    }
-    private var bg: Color {
-        switch kind {
-        case .print: SG.groundHi
-        case .signal: SG.coral
-        case .plate: SG.sageHi
-        case .ink: SG.inkFixed
-        case .ghost: .clear
+                .opacity(configuration.isPressed ? 0.8 : 1)
+                .contentShape(shape)
         }
-    }
-    private var fg: Color {
-        switch kind {
-        case .print: SG.ground
-        case .signal: SG.inkFixed
-        case .plate: SG.ink
-        case .ink: Color(hex: 0xDCDFD5)
-        case .ghost: ghostColor
+        private var bg: Color {
+            guard isEnabled else { return SG.ground3 }
+            return switch style.kind {
+            case .print: SG.groundHi
+            case .signal: SG.coral
+            case .plate: SG.sageHi
+            case .ink: SG.inkFixed
+            case .ghost: .clear
+            }
+        }
+        private var fg: Color {
+            guard isEnabled else { return SG.onGround }
+            return switch style.kind {
+            case .print: SG.ground
+            case .signal: SG.inkFixed
+            case .plate: SG.ink
+            case .ink: Color(hex: 0xDCDFD5)
+            case .ghost: style.ghostColor
+            }
         }
     }
 }

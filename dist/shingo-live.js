@@ -23,6 +23,21 @@
 
   /* ---------- wiring: each element is wired once, however often mount() runs ---------- */
   var wired = new WeakMap();
+  /* a table wider than its sheet scrolls sideways: give the keyboard a way in, only while there is something to scroll to */
+  function wireWrap(wrap) {
+    function check() {
+      var wide = wrap.scrollWidth > wrap.clientWidth + 1 && !wrap.querySelector('a[href], button, input, select, [tabindex="0"]');
+      if (wide === wrap.hasAttribute('data-scrolls')) return;
+      if (wide) {
+        var cap = wrap.querySelector('caption');
+        wrap.setAttribute('data-scrolls', ''); wrap.tabIndex = 0; wrap.setAttribute('role', 'group');
+        if (!wrap.hasAttribute('aria-label')) wrap.setAttribute('aria-label', (cap ? cap.textContent.trim() : 'Table') + ', scrolls sideways');
+      } else { wrap.removeAttribute('data-scrolls'); wrap.removeAttribute('tabindex'); wrap.removeAttribute('role'); }
+    }
+    check();
+    if (window.ResizeObserver) { var ro = new ResizeObserver(check); ro.observe(wrap); if (wrap.firstElementChild) ro.observe(wrap.firstElementChild); }
+  }
+
   function each(root, sel, fn) {
     var list = Array.prototype.slice.call(root.querySelectorAll(sel));
     if (root.matches && root.matches(sel)) list.unshift(root);
@@ -393,6 +408,7 @@
       b[1].addEventListener('click', function () { set(Math.min(max, v + 1)); });
     });
     each(root, '.stable:not(.stable--tight) tbody', wireTable);
+    each(root, '.stable-wrap', wireWrap);
     each(root, '[data-menu]', wireMenu);
     each(root, '.keycap[data-hold]', wireHold);
     /* cut-plate fader / slider: linear drag, keyboard steps, tap-to-mute toggle (zero easing) */

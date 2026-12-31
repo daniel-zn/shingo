@@ -143,6 +143,7 @@
       svg('path', { 'class': 'br', d: 'M' + -b + ' ' + (-b + 6) + 'V' + -b + 'H' + (-b + 6) + 'M' + (b - 6) + ' ' + -b + 'H' + b + 'V' + (-b + 6) + 'M' + b + ' ' + (b - 6) + 'V' + b + 'H' + (b - 6) + 'M' + (-b + 6) + ' ' + b + 'H' + -b + 'V' + (b - 6) }, n);
       svg('path', { 'class': 'bx', d: 'M' + (-s + k) + ' ' + -s + 'H' + s + 'V' + (s - k) + 'L' + (s - k) + ' ' + s + 'H' + -s + 'V' + (-s + k) + 'Z' }, n);
       var mark = svg('g', {}, n), f = small ? .72 : 1, name = svg('text', { x: t[0] * f, y: t[1] * (small ? .8 : 1), 'text-anchor': t[2] }, n), sub = small ? null : svg('text', { 'class': 'sub', x: t[0], y: t[1] + 14, 'text-anchor': t[2] }, n);
+      if (sub) n.insertBefore(document.createTextNode(' '), sub); // so the two lines read as two words
       if (small) { name.textContent = id; name.setAttribute('style', 'font-size:10.5px'); } else name.textContent = r.name;
       n.addEventListener('click', function () { pick(id); }); n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(id); } });
       nodes[id] = { g: n, mark: mark, sub: sub, s: s, is: '' };
@@ -176,7 +177,7 @@
       }
       var say = st === 'fault' || st === 'off' ? LABEL[st] : st === 'busy' ? 'Syncing' : Math.round(cost(r)) + ' ms';
       if (n.sub) put(n.sub, r.code + ' · ' + say);
-      n.g.setAttribute('aria-label', r.name + (n.sub ? ' ' + r.code + ' · ' + say : '') + ', ' + LABEL[st] + (on ? ', on the route' : ''));
+      n.g.setAttribute('aria-label', r.name + (n.sub ? ' ' + r.code + ' · ' + say : ' ' + id) + ', ' + LABEL[st] + (on ? ', on the route' : ''));
     });
   }
 

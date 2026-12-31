@@ -1,6 +1,6 @@
 // The art direction, checked by machine. Run after a build:   node tools/audit.js [source|pages|focus|use …]
 //   source   no easing, no blur, no soft shadow, no rounded corner, no 24-hour time, in CSS, templates and SwiftUI
-//   pages    gallery, starter and desk, in every mode and at phone, tablet and desktop width: no page error, no sideways scroll,
+//   pages    gallery, starter and desk, in every mode and at phone, tablet and desktop width: no page error, no sideways scroll, nothing that scrolls out of the keyboard's reach,
 //            no text under 10 px (the key art is a poster printed at a reduced size), no round corner outside the device frames, no soft shadow, nothing moving under reduced motion,
 //            every control named, no id used twice
 //   focus    every kind of control can take the keyboard, and shows it
@@ -53,7 +53,7 @@ async function open(b, file, mode, w, extra) {
 function inPage() {
   // device chrome (the phone, its status bar, widgets and icons) is the one place rule 3 lets corners round
   const FRAME = '.phone, .phone > *, .phone .scr, .bat, .island, .island-x, .home, .wg, .appicon, .lockw, .di, .phone *:is(.bat, .island, .home)';
-  const out = { small: {}, round: {}, soft: {}, move: {}, name: {}, dup: [], wide: document.documentElement.scrollWidth - innerWidth };
+  const out = { small: {}, round: {}, soft: {}, move: {}, name: {}, stuck: {}, dup: [], wide: document.documentElement.scrollWidth - innerWidth };
   const key = e => (e.className && e.className.baseVal === undefined && String(e.className).trim() ? '.' + String(e.className).trim().split(/\s+/).slice(0, 2).join('.') : e.tagName.toLowerCase()), add = (o, k) => { o[k] = (o[k] || 0) + 1; };
   const soft = v => v !== 'none' && v.split(/,(?![^(]*\))/).some(s => { const n = s.replace(/rgba?\([^)]*\)|color\([^)]*\)/g, '').match(/-?[\d.]+px/g); return n && parseFloat(n[2]) > 0; });
   document.querySelectorAll('body *').forEach(e => {
@@ -64,6 +64,8 @@ function inPage() {
       if (!chrome && parseFloat(c.borderTopLeftRadius) > 0) add(out.round, key(e) + ps);
       if (!chrome && soft(c.boxShadow)) add(out.soft, key(e) + ps);
     });
+    if (e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.tabIndex < 0 && !e.closest('[aria-hidden="true"]')
+      && !e.querySelector('a[href], button, input, select, textarea, [tabindex="0"]')) add(out.stuck, key(e));
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (own && !e.closest('svg, .ka') && parseFloat(getComputedStyle(e).fontSize) < 10 - 1e-6) add(out.small, key(e) + ' ' + getComputedStyle(e).fontSize);
   });
@@ -81,6 +83,7 @@ async function page(b, file, mode, w) {
   const { p, errs, ctx } = await open(b, file, mode, w), at = `${file} ${mode} ${w}`, r = await p.evaluate(inPage);
   ok(at + ' loads without an error', !errs.length, errs.join(' | '));
   ok(at + ' does not scroll sideways', r.wide <= 0, r.wide + ' px too wide');
+  ok(at + ' has a way in by keyboard to everything that scrolls', !Object.keys(r.stuck).length, list(r.stuck));
   ok(at + ' has no text under 10 px', !Object.keys(r.small).length, list(r.small));
   ok(at + ' has square corners', !Object.keys(r.round).length, list(r.round));
   ok(at + ' has no soft shadow', !Object.keys(r.soft).length, list(r.soft));

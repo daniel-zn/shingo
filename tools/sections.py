@@ -90,13 +90,13 @@ def data():
 
     cards = [
         _card("Stepped trace", "trace · SGChart(.trace)", "A sample holds until the next one, so the line is stepped and never smoothed. Whatever crosses the limit prints over it in coral; the latest reading is named in the margin.", _chart(trace), wide=True),
-        _card("Four impressions", ".ck · SGImpression", "One ink has no second hue to give, so a series is told apart by how it is printed. The order never changes, and it survives a photocopier.", f'<ul class="ckset">{keys}</ul>'),
+        _card("Four impressions", ".ck · SGImpressionSwatch", "One ink has no second hue to give, so a series is told apart by how it is printed. The order never changes, and it survives a photocopier.", f'<ul class="ckset">{keys}</ul>'),
         _card("Columns", "columns · SGChart(.columns)", "Side by side, solid and screen. Cuts sit top-left; the square corner on the right is the value.", _chart(columns)),
         _card("Columns with a limit", "limit", "A limit is a dashed rule with its name and number on it. Only the columns past it turn coral.", _chart(limit)),
-        _card("Stacked columns", "stack: true", "Three impressions in one column, two points of ground between them. Read the total at the top.", _chart(stack)),
-        _card("Ranked bars", "bars · SGChart(.bars)", "Name, bar, number. The cut falls under the reading edge, so it never shortens the value.", _chart(bars)),
-        _card("State strip", "strip · SGChart(.strip)", "One tick a day in the state's own mark: solid, hatched, coral, or gone.", _chart(strip)),
-        _card("Halftone", "halftone · SGChart(.halftone)", "A matrix printed the way a newspaper prints grey: the bigger the dot, the more ink. Eight sizes, and one coral dot at the peak.", _chart(halftone), wide=True),
+        _card("Stacked columns", "stack: true · SGChart(.stacked)", "Three impressions in one column, two points of ground between them. Read the total at the top.", _chart(stack)),
+        _card("Ranked bars", "bars · SGRankedBars", "Name, bar, number. The cut falls under the reading edge, so it never shortens the value.", _chart(bars)),
+        _card("State strip", "strip · SGStateStrip", "One tick a day in the state's own mark: solid, hatched, coral, or gone.", _chart(strip)),
+        _card("Halftone", "halftone · SGHalftone", "A matrix printed the way a newspaper prints grey: the bigger the dot, the more ink. Eight sizes, and one coral dot at the peak.", _chart(halftone), wide=True),
         _card("Sparks", "data-spark · SGSpark", "A stepped trace small enough for a table cell. The coral square is the last sample.", table, wide=True),
     ]
     return ('<section class="sec">\n  <div class="sec-h"><span class="sg-num">06</span><h2 class="sg-display">Data</h2><span class="sg-mono">charts in one ink · a series is an impression, never a hue · point at them, use the arrow keys, or turn them into a table</span></div>\n'
@@ -124,7 +124,7 @@ def overlays():
              '<label class="search is-focus" style="flex:1 1 200px"><svg aria-hidden="true"><use href="#g-i-scan"/></svg><input value="Lyon" aria-label="Focused search, shown for reference"></label>')
     cards = [
         _card("Dialog", "shingo.dialog() · .sgDialog", "A second sheet laid on the first. Nothing floats, so nothing casts a shadow or blurs: the page under it is screened back with the 45° hatch. The safe answer comes first and holds the focus. Esc keeps things as they are.", dlg, wide=True, src=dlg_src),
-        _card("Command palette", "shingo.palette() · SGCommandPalette", "Every place and every command under one key. It matches the start of a word first, then the middle, then loose letters.", pal, wide=True, src=pal_src),
+        _card("Command palette", "shingo.palette() · .sgCommandPalette", "Every place and every command under one key. It matches the start of a word first, then the middle, then loose letters.", pal, wide=True, src=pal_src),
         _card("Menu", ".menu · data-menu · SGMenu", "An action list that opens from a control and closes on the next click. Arrow keys, Home, End and the first letter all move.", menu, style="display:grid;gap:12px;justify-items:start"),
         _card("Hold to confirm", "data-hold · SGHoldKey", "A key that says HOLD 1 S means it. The plate fills at an even speed and fires at the end. For what can't be undone in a tap; Space and Enter hold it too.", hold, style="display:grid;gap:12px"),
         _card("Focus", ":focus-visible", "A ring drawn outside a cut plate is clipped with its corners, so the frame prints inside, in the plate's own text ink. Everything else takes a coral ring outside.", focus, style="display:flex;gap:10px;flex-wrap:wrap"),
