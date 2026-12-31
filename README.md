@@ -195,7 +195,7 @@ node tools/screenshot.js docs
 npm run audit
 ```
 
-The audit opens the built pages in Chromium and checks what a machine can check: no easing, blur, soft shadow or round corner; no 24-hour time; no text under 10 px; no sideways scroll at phone, tablet or desktop width; nothing that scrolls out of the keyboard's reach; nothing moving under reduced motion; every control named, reachable and visibly focused. Then it uses the relay desk the way a person would. It takes about fifteen seconds. Run one part with `node tools/audit.js source`, `pages`, `focus` or `use`.
+The audit opens the built pages in Chromium and checks what a machine can check: no easing, blur, soft shadow or round corner; no 24-hour time; no text under 10 px; no sideways scroll and nothing cut off at phone, tablet or desktop width; nothing that scrolls out of the keyboard's reach; nothing moving under reduced motion; every control named, reachable and visibly focused. Then it uses the relay desk the way a person would. It takes about fifteen seconds. Run one part with `node tools/audit.js source`, `pages`, `focus` or `use`.
 
 ## Apply Shingō to another app
 

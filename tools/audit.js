@@ -1,6 +1,6 @@
 // The art direction, checked by machine. Run after a build:   node tools/audit.js [source|pages|focus|use …]
 //   source   no easing, no blur, no soft shadow, no rounded corner, no 24-hour time, in CSS, templates and SwiftUI
-//   pages    gallery, starter and desk, in every mode and at phone, tablet and desktop width: no page error, no sideways scroll, nothing that scrolls out of the keyboard's reach,
+//   pages    gallery, starter and desk, in every mode and at phone, tablet and desktop width: no page error, no sideways scroll, nothing cut off at the edge, nothing that scrolls out of the keyboard's reach,
 //            no text under 10 px (the key art is a poster printed at a reduced size), no round corner outside the device frames, no soft shadow, nothing moving under reduced motion,
 //            every control named, no id used twice
 //   focus    every kind of control can take the keyboard, and shows it
@@ -53,7 +53,7 @@ async function open(b, file, mode, w, extra) {
 function inPage() {
   // device chrome (the phone, its status bar, widgets and icons) is the one place rule 3 lets corners round
   const FRAME = '.phone, .phone > *, .phone .scr, .bat, .island, .island-x, .home, .wg, .appicon, .lockw, .di, .phone *:is(.bat, .island, .home)';
-  const out = { small: {}, round: {}, soft: {}, move: {}, name: {}, stuck: {}, dup: [], wide: document.documentElement.scrollWidth - innerWidth };
+  const out = { small: {}, round: {}, soft: {}, move: {}, name: {}, stuck: {}, cut: {}, dup: [], wide: document.documentElement.scrollWidth - innerWidth };
   const key = e => (e.className && e.className.baseVal === undefined && String(e.className).trim() ? '.' + String(e.className).trim().split(/\s+/).slice(0, 2).join('.') : e.tagName.toLowerCase()), add = (o, k) => { o[k] = (o[k] || 0) + 1; };
   const soft = v => v !== 'none' && v.split(/,(?![^(]*\))/).some(s => { const n = s.replace(/rgba?\([^)]*\)|color\([^)]*\)/g, '').match(/-?[\d.]+px/g); return n && parseFloat(n[2]) > 0; });
   document.querySelectorAll('body *').forEach(e => {
@@ -67,12 +67,18 @@ function inPage() {
     if (e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.tabIndex < 0 && !e.closest('[aria-hidden="true"]')
       && !e.querySelector('a[href], button, input, select, textarea, [tabindex="0"]')) add(out.stuck, key(e));
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    // a container that clips hides the overflow from the width test above, so look for words and controls past the edge (a ticker runs off it on purpose)
+    if ((own || e.matches('button, a[href], input, select, textarea, [tabindex="0"]')) && !e.closest('svg, [aria-hidden="true"], .ticker')) {
+      const b = e.getBoundingClientRect(); let inside = b.width && (b.right > innerWidth + 1 || b.left < -1);
+      for (let a = e; inside && a && a !== document.body; a = a.parentElement) if (/auto|scroll/.test(getComputedStyle(a).overflowX)) inside = false;
+      if (inside) add(out.cut, key(e));
+    }
     if (own && !e.closest('svg, .ka') && parseFloat(getComputedStyle(e).fontSize) < 10 - 1e-6) add(out.small, key(e) + ' ' + getComputedStyle(e).fontSize);
   });
   document.getAnimations().forEach(a => { if (a.playState === 'running') add(out.move, a.animationName || 'transition'); });
   document.querySelectorAll('button, a[href], input, select, textarea, [role="button"], [role="slider"], [tabindex="0"]').forEach(e => {
     if (!e.getClientRects().length || e.closest('[aria-hidden="true"]') || e.type === 'hidden') return;
-    const label = e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') || '').split(' ').map(i => (document.getElementById(i) || {}).textContent || '').join('') || (e.labels && [...e.labels].map(l => l.textContent).join('')) || e.textContent || e.title || e.placeholder || '';
+    const label = e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') || '').split(' ').map(i => (document.getElementById(i) || {}).textContent || '').join('') || (e.labels && [...e.labels].map(l => { const c = l.cloneNode(true); c.querySelectorAll('select, input, textarea').forEach(x => x.remove()); return c.textContent; }).join('')) || (e.tagName === 'SELECT' ? '' : e.textContent) || e.title || e.placeholder || '';
     if (!label.trim()) add(out.name, key(e));
   });
   const seen = {}; document.querySelectorAll('[id]').forEach(e => { if (seen[e.id]) out.dup.push(e.id); seen[e.id] = 1; });
@@ -83,6 +89,7 @@ async function page(b, file, mode, w) {
   const { p, errs, ctx } = await open(b, file, mode, w), at = `${file} ${mode} ${w}`, r = await p.evaluate(inPage);
   ok(at + ' loads without an error', !errs.length, errs.join(' | '));
   ok(at + ' does not scroll sideways', r.wide <= 0, r.wide + ' px too wide');
+  ok(at + ' cuts nothing off at the edge', !Object.keys(r.cut).length, list(r.cut));
   ok(at + ' has a way in by keyboard to everything that scrolls', !Object.keys(r.stuck).length, list(r.stuck));
   ok(at + ' has no text under 10 px', !Object.keys(r.small).length, list(r.small));
   ok(at + ' has square corners', !Object.keys(r.round).length, list(r.round));
