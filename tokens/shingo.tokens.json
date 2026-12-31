@@ -116,7 +116,7 @@
       },
       "ground-dim": {
         "$type": "color",
-        "$value": "#4d4f47",
+        "$value": "#3f413a",
         "$description": "secondary print"
       },
       "sage": {
@@ -166,7 +166,7 @@
       },
       "signal-text": {
         "$type": "color",
-        "$value": "#8f2b1c",
+        "$value": "#7a2013",
         "$description": "coral used as text: full coral on ink, deep coral on sage for legibility"
       },
       "signal-plate": {
@@ -203,7 +203,7 @@
       },
       "ground-dim": {
         "$type": "color",
-        "$value": "#8a7c62",
+        "$value": "#8f8166",
         "$description": "secondary print"
       },
       "sage": {

@@ -89,7 +89,7 @@ One spec. Everything in the repo follows it, and anything new must too.
 | | ground (striped) | print | plates | signal |
 |---|---|---|---|---|
 | **Dark** | ink `#0b0b0a` | bone `#dcdfd5` | bone, text knocked out | coral `#ff715e` (text `#ff715e`) |
-| **Light** | sage `#bcbfb4` | ink `#0f100d` | ink, text knocked out | coral `#ff715e` (text `#8f2b1c`) |
+| **Light** | sage `#bcbfb4` | ink `#0f100d` | ink, text knocked out | coral `#ff715e` (text `#7a2013`) |
 | **Night** | warm ink `#0d0b09` | parchment `#d6c29a` | parchment, text knocked out | muted coral `#ee6448` (text `#ee6448`) |
 
 Use role tokens, never raw hex. Things printed on the ground use `--ground-*`: `--ground-hi` is the print and `--ground-dim` is secondary print. Things on plates use `--sage-*` and `--ink`. Force a mode on any web subtree with `.mode-light`, `.mode-dark`, or `.mode-night` (or `data-theme="light"|"dark"|"night"` on `:root`). In Night mode, full-color icons and media take `.sg-night-filter` (sRGB channel multiplier `R 0.95 · G 0.83 · B 0.56`) so blue glare recedes. On iOS, every `SG` colour follows the system appearance or `.preferredColorScheme`, with `SG.Night`, `SGPalette`, `.sgThemeMode(.night)` and `.sgNightFilter()` for Night mode.

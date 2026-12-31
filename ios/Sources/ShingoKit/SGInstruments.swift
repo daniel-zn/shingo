@@ -141,7 +141,7 @@ public struct SGSteps: View {
             ForEach(steps.indices, id: \.self) { i in
                 Text(steps[i]).sgCap(11)
                     .frame(maxWidth: .infinity, minHeight: 30)
-                    .foregroundStyle(i < current ? SG.ground : (i == current ? SG.inkFixed : SG.groundDim))
+                    .foregroundStyle(i < current ? SG.ground : (i == current ? SG.inkFixed : SG.onGround))
                     .background(ChevronShape(notch: i > 0).fill(i < current ? SG.groundHi : (i == current ? SG.coral : SG.ground3)))
             }
         }
@@ -172,7 +172,7 @@ public struct SGIndexTabs: View {
                     let on = i == selection
                     Text(titles[i]).sgCap(11)
                         .padding(.leading, 18).padding(.trailing, 12).padding(.vertical, 7)
-                        .foregroundStyle(on ? SG.ground : SG.groundDim)
+                        .foregroundStyle(on ? SG.ground : SG.onGround)
                         .background(TabShape().fill(on ? SG.groundHi : SG.ground3))
                         .onTapGesture { selection = i; SGHaptics.tick() }
                         .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)

@@ -413,7 +413,7 @@ S['R'] = fig('R', 'Interval timer', 'A big figure clock with a coral colon is th
         <div><div class="u-label" style="margin-bottom:10px"><span>Rounds</span><span>3 / 8</span></div>{cells(8, 2, hot=2, tall=True)}</div>
         <div><div class="u-label" style="margin-bottom:4px"><span>Intensity</span><span>7</span></div><div class="ruler" style="--v:70%"><div class="ruler-ticks"></div><div class="ruler-labels"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div></div>
         {table(('Round', 'Work', 'Rest', 'Peak HR'), [('01', '00:45', '00:15', '148'), ('02', '00:45', '00:15', '156'), ('03', '00:45', '—', '161')], num=(1, 2, 3))}
-        <button class="keycap" type="button" style="margin-top:auto"><span>Pause</span><small>HOLD 1 S TO END</small><i class="led"></i></button>
+        <button class="keycap" type="button" data-hold="1000" style="margin-top:auto"><span>Pause</span><small>HOLD 1 S TO END</small><i class="led"></i></button>
       </section>"""))
 
 # ---------------------------------------------------------------- S transfer
@@ -426,7 +426,7 @@ S['S'] = fig('S', 'Transfer', 'Slash steps as the hero, packets in flight from a
         <div class="ticket" style="position:relative"><div><div class="sg-cap" style="font-size:11px">To · Lena Sato</div><div class="sg-num" style="font-size:30px;margin-top:6px">€240.00</div><div class="sg-mono" style="margin-top:6px">FRIDAY ROUTE</div></div><div><span class="sg-mono">Nº</span><span class="sg-stencil" style="font-size:20px">0917</span></div>
           <span class="stamp" style="position:absolute;right:116px;bottom:10px;font-size:13px;--gap:var(--sage-hi)">Verified</span></div>
         <div class="spec spec--ground" style="row-gap:9px"><span>From</span><i></i><span>Main ·· 4417</span><span>Arrives</span><i></i><span>Instantly</span><span>Fee</span><i></i><span>€0.00</span><span>Route</span><i></i><span>LIS-04 → OPO-07</span><span>Key</span><i></i><span>C53 · sealed</span></div>
-        <button class="keycap" type="button" style="margin-top:auto"><span>Send €240</span><small>HOLD 1 S</small><i class="led"></i></button>
+        <button class="keycap" type="button" data-hold="1000" style="margin-top:auto"><span>Send €240</span><small>HOLD 1 S</small><i class="led"></i></button>
         <div class="sg-fr u-dim" style="text-align:center;font-size:12px">virement instantané · sans frais</div>
       </section>"""))
 

@@ -1,0 +1,240 @@
+<!doctype html>
+<!--
+  Shingō relay desk: a working app built only from the kit. Built by tools/build.py into dist/desk.html
+  (sprite and templates/desk.js inlined; shingo.css, shingo-chart.js and shingo-live.js linked beside it).
+  The network is a simulation that runs in the page: nothing is sent or fetched.
+  What it is here to show: the console shell, one hero per view, series as impressions, states as shapes,
+  the hold key, the ⌘K palette, menus and sheets, all three modes, and a layout that folds down to a phone.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axiom relay desk</title>
+<script>try { var t = localStorage.getItem('shingo-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<link rel="stylesheet" href="shingo.css">
+<style>
+  /* App-level layout only: everything visual comes from shingo.css */
+  html { background: var(--ground); }
+  body { margin: 0; font-family: var(--f-sans); color: var(--on-ground); -webkit-font-smoothing: antialiased; }
+  .desk .con-main { grid-row: 2 / 4; padding: 0; }
+  .desk .con-rail button { width: 60px; text-transform: uppercase; } .desk .con-rail button[aria-current]::before { left: -6px; }
+  .desk .con-top h1 { margin: 0; font-size: 30px; color: var(--ground-hi); white-space: nowrap; }
+  .desk .con-top .u-code { position: static; }
+  .desk .con-top .u-span { margin: 0; flex: 1; min-width: 0; }
+  .desk .con-top .u-span > * { white-space: nowrap; }
+  .desk-find.search { width: 220px; flex: none; border: 0; background-color: transparent; text-align: left; cursor: pointer; }
+  .desk-find > span { flex: 1; font: 500 11px var(--f-mono); text-transform: uppercase; color: var(--ground-dim); }
+  .view { padding: 18px 24px 28px; }
+  .view[hidden] { display: none; }
+  .view > * + * { margin-top: 18px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+  .half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px 34px; align-items: start; }
+  .stack { display: grid; gap: 12px; min-width: 0; align-content: start; }
+  .sheet-n { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+
+  /* the map: one unit on screen is one unit across and one down, so every slope is 45° */
+  .map { position: relative; margin: 0 -24px; padding: 4px 24px 0; }
+  .map svg { display: block; width: 100%; overflow: visible; }
+  .map .lk { fill: none; stroke: var(--ground-dim); stroke-width: 1.5; }
+  .map .lk.cut { stroke: var(--ground-3); }
+  .map .rt { fill: none; stroke: var(--coral); stroke-width: 7; }
+  .map .rt.held { stroke: var(--ground-dim); }
+  .map .pk { fill: none; stroke: var(--ink-fixed); stroke-width: 3; stroke-dasharray: 6 22; animation: pk 1s linear infinite; }
+  .map .held + .pk { animation: none; stroke-dasharray: 2 6; }
+  @keyframes pk { to { stroke-dashoffset: -28; } }
+  .map .nd { cursor: pointer; outline: 0; }
+  .map .nd .hit { fill: transparent; }
+  .map .nd .bx { fill: var(--ground); stroke: var(--ground-hi); stroke-width: 1.5; }
+  .map .nd.on .bx { fill: var(--ground-hi); }
+  .map .nd .mk { fill: var(--ground-hi); } .map .nd.on .mk { fill: var(--ground); }
+  .map .nd .x { stroke: var(--ground-dim); stroke-width: 3; } .map .nd.fault .x { stroke: var(--coral); }
+  .map .nd.on .x { stroke: var(--ground); } .map .nd.on.fault .bx { fill: var(--ground); } .map .nd.on.fault .x { stroke: var(--coral); }
+  .map .ht { stroke: var(--ground-hi); stroke-width: 1.8; } .map .ht--on { stroke: var(--ground); }
+  .map .nd .br { fill: none; stroke: var(--ground-hi); stroke-width: 1.5; visibility: hidden; }
+  .map .nd.sel .br, .map .nd:hover .br { visibility: visible; }
+  .map .nd:focus-visible .br { visibility: visible; stroke: var(--signal-text); stroke-width: 2.5; }
+  .map text { font: 700 13px var(--f-title); letter-spacing: .05em; text-transform: uppercase; fill: var(--ground-hi); paint-order: stroke; stroke: var(--ground); stroke-width: 5px; stroke-linejoin: miter; }
+  .map text.sub { font: 500 10.5px var(--f-mono); letter-spacing: 0; fill: var(--ground-dim); }
+  .map .fault text.sub { fill: var(--signal-text); }
+
+  /* the side panel: the route in service */
+  .desk .con-side { gap: 14px; overflow-y: auto; overflow-x: hidden; }
+  .rt-t { margin: 0; font: 800 17px/1.1 var(--f-title); letter-spacing: .02em; text-transform: uppercase; color: var(--ground-hi); }
+  .rt-f { display: flex; align-items: baseline; gap: 10px; padding: 8px 0 2px; }
+  .rt-f .sg-fig { font-size: 108px; margin-left: -.03em; }
+  .rt-f small { font: 600 15px var(--f-cap); letter-spacing: .06em; text-transform: uppercase; color: var(--ground-hi); }
+  .rt-s { margin: 0; min-height: 2.8em; font: 500 13.5px/1.4 var(--f-sans); }
+  .hops { margin: 0; padding: 0; list-style: none; display: grid; font: 500 11px var(--f-mono); text-transform: uppercase; color: var(--ground-hi); }
+  .hops li { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 5px 0; position: relative; }
+  .hops li::before { content: ""; width: 11px; height: 11px; background: var(--ground-hi); }
+  .hops li:not(:last-child)::after { content: ""; position: absolute; left: 4.75px; top: calc(50% + 5px); height: calc(100% - 9px); width: 1.5px; background: var(--ground-hi); }
+  .hops li.warn::before { background: repeating-linear-gradient(-45deg, var(--ground-hi) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1.5px var(--ground-hi); }
+  .hops li.fault::before { background: var(--coral); clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+  .hops li.fault { color: var(--signal-text); }
+  .hops b { font: 600 12px var(--f-cap); letter-spacing: .05em; }
+  .hops span { color: var(--ground-dim); font-variant-numeric: tabular-nums; }
+  .go { margin-top: auto; display: grid; gap: 8px; padding-top: 6px; }
+  .go .keycap { padding: 0 18px; gap: 8px; }
+  .go .keycap span { font-size: 19px; white-space: nowrap; }
+
+  .stable th button { all: unset; cursor: pointer; }
+  .stable th button::after { content: ""; display: inline-block; width: 7px; height: 5px; margin-left: 6px; vertical-align: 2px; background: transparent; }
+  .stable th[aria-sort] button::after { background: var(--ground-hi); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .stable th[aria-sort="descending"] button::after { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .stable th button:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 3px; }
+  .stable .cells { width: 104px; }
+  .set-l { display: grid; }
+  .set-l > * { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ground-3); }
+  .set-l b { font: 600 13px var(--f-cap); letter-spacing: .05em; text-transform: uppercase; color: var(--ground-hi); }
+  .set-l p { margin: 0; grid-column: 1; font: 500 13px/1.45 var(--f-sans); max-width: 46ch; }
+  .set-l > * > :last-child { grid-column: 2; grid-row: 1 / 3; }
+  .opts { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+  .none { padding: 26px 0; font: 500 14px var(--f-sans); }
+  .short { display: none; }
+
+  @media (min-width: 1001px) { .desk { height: 100dvh; } .desk .con-main { overflow-y: auto; } }
+  @media (max-width: 1240px) { .pair { grid-template-columns: minmax(0, 1fr); } .desk .con-top .u-span span:first-child { display: none; } }
+  @media (max-width: 1000px) {
+    .desk > .con-side { grid-row: 2; border-top: 0; border-bottom: var(--hair) solid var(--ground-hi); overflow: visible; }
+    .desk > .con-main { grid-row: 3; }
+    .desk:not([data-view="route"]) > .con-side { display: none; }
+    .desk .con-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 28px; }
+    .desk .con-side > .u-label, .desk .con-side > .go { grid-column: 1 / -1; }
+  }
+  @media (max-width: 700px) {
+    .desk > .con-top, .desk > .con-main, .desk > .con-side, .desk > .con-foot { grid-row: auto; }
+    .desk > .con-top { order: -2; } .desk > .con-side { order: -1; }
+    .desk > .con-top { min-height: 66px; gap: 10px; }
+    .desk > .con-main { padding: 0; }
+    .desk .con-top .u-span { display: none; } .desk .con-top h1 { flex: 1; font-size: 25px; }
+    .desk .con-side { grid-template-columns: minmax(0, 1fr); }
+    .desk-find.search { width: 44px; padding: 0; } .desk-find svg { left: 13px; } .desk-find > span, .desk-find > kbd { display: none; }
+    .view { padding: 16px 16px 24px; } .map { margin: 0 -16px; padding: 4px 8px 0; }
+    .half { grid-template-columns: minmax(0, 1fr); }
+    .con-foot { flex-wrap: wrap; padding-block: 14px; } .con-foot .ticker { flex-basis: 100%; }
+    .full { display: none; } .short { display: inline; }
+  }
+  @media (prefers-reduced-motion: reduce) { .map .pk { animation: none; } }
+</style>
+</head>
+<body>
+<!--@SPRITE-->
+<div class="con con--fluid desk tex" id="desk" data-nav data-sg-live data-view="route">
+  <svg class="sg-bg" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><use href="#g-bg-ramp"/></svg>
+
+  <nav class="con-rail" aria-label="Views">
+    <span class="con-mark"><!--@MARK--></span>
+    <button type="button" data-go="route" aria-current="page" aria-label="Route"><svg aria-hidden="true"><use href="#g-i-routes"/></svg><span aria-hidden="true">Route</span></button>
+    <button type="button" data-go="traffic" aria-label="Traffic"><svg aria-hidden="true"><use href="#g-i-stats"/></svg><span aria-hidden="true">Traffic</span></button>
+    <button type="button" data-go="events" aria-label="Events"><svg aria-hidden="true"><use href="#g-i-log"/></svg><span aria-hidden="true">Events</span></button>
+    <button type="button" data-go="policy" aria-label="Policy"><svg aria-hidden="true"><use href="#g-i-grid"/></svg><span aria-hidden="true">Policy</span></button>
+  </nav>
+
+  <header class="con-top">
+    <span class="u-code" id="code">AX·01</span>
+    <h1 class="sg-display" id="title" tabindex="-1" style="outline:0">Route</h1>
+    <div class="u-span"><span class="sg-fr">en service</span><i></i><span id="clock">9:41 AM</span></div>
+    <button class="desk-find search" type="button" id="find" aria-label="Search ⌘K"><svg aria-hidden="true"><use href="#g-i-scan"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+    <button class="btn btn--ghost btn--sm" type="button" id="mode" data-menu="mode-m">Mode</button>
+  </header>
+
+  <main class="con-main" aria-labelledby="title">
+    <!-- 01 -->
+    <section class="view" id="v-route">
+      <div class="map" id="map" role="group" aria-label="Relay map"></div>
+      <div class="hazard"></div>
+      <div class="pair">
+        <div class="stack">
+          <div class="sheet-n"><div class="itabs" role="group" aria-label="Filter the fleet" id="fleet-f" style="flex:1"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="route">On route</button><button type="button" aria-pressed="false" data-f="bad">Needs care</button></div></div>
+          <div class="stable-wrap"><table class="stable" id="fleet">
+            <thead><tr><th><small>C-01</small>Nº</th><th data-s="name"><small>C-02</small><button type="button">Relay</button></th><th class="n" data-s="ms"><small>C-03</small><button type="button">Latency</button></th><th class="opt"><small>C-04</small>Last minute</th><th class="opt" data-s="load"><small>C-05</small><button type="button">Load</button></th><th data-s="state"><small>C-06</small><button type="button">State</button></th></tr></thead>
+            <tbody></tbody></table></div>
+          <p class="none" id="fleet-0" hidden>Every relay is nominal. Nothing needs care.</p>
+        </div>
+        <div class="stack">
+          <div class="u-label"><span id="sel-n">Lyon</span><span id="sel-c">R03</span></div>
+          <div class="spec spec--ground" id="sel-spec"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn--sm" type="button" id="act" data-menu="act-m">Relay actions</button></div>
+          <div class="u-label" style="margin-top:8px"><span>Telex</span><span>live</span></div>
+          <div class="telex-stack" id="feed" data-telex-max="5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="view" id="v-traffic" hidden>
+      <figure id="c-flow" style="--plot-h:250px"></figure>
+      <div class="div-ticks"></div>
+      <div class="half" style="margin-top:22px">
+        <figure id="c-load"></figure>
+        <figure id="c-week"></figure>
+        <figure id="c-stop"></figure>
+        <figure id="c-state"></figure>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="view" id="v-events" hidden>
+      <div class="sheet-n">
+        <div class="itabs" role="group" aria-label="Filter events" id="ev-f"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="fault">Fault</button><button type="button" aria-pressed="false" data-f="warn">Caution</button><button type="button" aria-pressed="false" data-f="ok">Nominal</button></div>
+        <button class="btn btn--ghost btn--sm" type="button" id="export">Save as CSV</button>
+      </div>
+      <label class="search"><svg aria-hidden="true"><use href="#g-i-scan"/></svg><input id="ev-q" placeholder="Filter by relay or word" aria-label="Filter events"></label>
+      <div class="stable-wrap"><table class="stable stable--tight" id="ev"><thead><tr><th>Time</th><th>Relay</th><th>What happened</th><th>State</th></tr></thead><tbody></tbody></table></div>
+      <p class="none" id="ev-0" hidden>No event matches. Clear the filter to see the whole log.</p>
+    </section>
+
+    <!-- 04 -->
+    <section class="view" id="v-policy" hidden>
+      <div class="half">
+        <div class="stack">
+          <div class="u-label"><span>Failure</span><span>01</span></div>
+          <div class="set-l">
+            <label><b>Kill switch</b><p>Hold all traffic when a relay on the route fails, until there is a new route.</p><input class="tgl" type="checkbox" id="p-kill"></label>
+            <label><b>Reroute by itself</b><p>Take the faster route six seconds after the limit is broken. Off, the desk waits for you.</p><input class="tgl" type="checkbox" id="p-auto"></label>
+          </div>
+          <div class="sg-fader-plate" data-value="200" style="margin-top:8px" id="p-limit">
+            <div class="sg-fader__head"><span class="sg-fader__toggle" style="cursor:default"><span class="sg-fader__code">MS</span><span class="sg-fader__label">Latency limit</span></span><span class="sg-fader__val" id="p-limit-v">200</span></div>
+            <div class="sg-fader__track" role="slider" tabindex="0" aria-label="Latency limit in milliseconds" aria-valuemin="120" aria-valuemax="400" aria-valuenow="200"><span class="sg-fader__fill"></span><span class="sg-fader__thumb"></span></div>
+            <div class="sg-fader__foot">Past this, a route counts as slow</div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="u-label"><span>Routing</span><span>02</span></div>
+          <div class="set-l">
+            <div><b>Most hops</b><p>Fewer hops are easier to trace; more hops give the desk more ways round.</p><div class="stepper" data-min="3" data-max="9" id="p-hops"><button type="button" aria-label="Fewer hops">−</button><output>7</output><button type="button" aria-label="More hops">+</button></div></div>
+          </div>
+          <div class="u-label" style="margin-top:12px"><span>Regions in use</span><span>03</span></div>
+          <div class="opts" id="p-reg" style="padding:6px 0"><label class="optrow"><input class="xcheck" type="checkbox" value="eu" checked>Europe</label><label class="optrow"><input class="xcheck" type="checkbox" value="af" checked>Africa</label><label class="optrow"><input class="xcheck" type="checkbox" value="ap" checked>Asia Pacific</label></div>
+          <p class="sg-label" id="p-say" role="status" style="margin:0;font-size:13.5px;line-height:1.45"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="con-side" aria-label="Route in service">
+    <div class="u-label"><span>In service</span><span id="r-hops">6 hops</span></div>
+    <div class="stack">
+      <label class="selectf"><select id="dest" aria-label="Destination"></select></label>
+      <div class="rt-f"><span class="sg-fig sg-fig--tab" id="r-ms" role="img"></span><small>ms</small></div>
+      <p class="rt-s" id="r-say" role="status"></p>
+    </div>
+    <div class="stack"><figure id="c-ms" style="--plot-h:104px"></figure><ol class="hops" id="hops"></ol></div>
+    <div class="go"><button class="keycap" type="button" id="go" data-hold="1000"><span id="go-l">Reroute</span><small id="go-s">HOLD 1 S</small><i class="led"></i></button></div>
+  </aside>
+
+  <footer class="con-foot"><div class="u-foot"><div><b>Axiom signal systems</b><span>Simulated network · no real traffic</span></div><i class="barcode--v"></i></div>
+    <div class="ticker" style="flex:1" aria-hidden="true"><span id="tick"></span></div></footer>
+</div>
+
+<div class="menu arow-list" id="mode-m"><button class="arow" type="button" data-value=""><span class="arow__label">System</span></button><button class="arow" type="button" data-value="light"><span class="arow__label">Light</span><span class="arow__val">ink on sage</span></button><button class="arow" type="button" data-value="dark"><span class="arow__label">Dark</span><span class="arow__val">bone on ink</span></button><button class="arow" type="button" data-value="night"><span class="arow__label">Night</span><span class="arow__val">low blue</span></button></div>
+<div class="menu arow-list" id="act-m"><button class="arow" type="button" data-value="drain"><span class="arow__label" id="act-drain">Drain relay</span><span class="arow__val">D</span></button><button class="arow" type="button" data-value="keys"><span class="arow__label">Rotate keys</span><span class="arow__val">K</span></button><button class="arow" type="button" data-value="log"><span class="arow__label">Show its events</span><span class="arow__val">E</span></button></div>
+
+<script src="shingo-chart.js"></script>
+<script src="shingo-live.js"></script>
+<script>
+<!--@DESKJS-->
+</script>
+</body>
+</html>
